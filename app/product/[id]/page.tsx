@@ -37,7 +37,7 @@ export default function ProductDetailPage({ params }: Props) {
     brand: { "@type": "Brand", name: "Nothing" },
     category: "Mobile Phones",
     sku: id,
-    image: ["https://fatafatsewa.com/images/nothing-demo-phone.webp"],
+    image: ["https://fatafatsewa.com/images/nothing-demo-phone.svg"],
     offers: {
       "@type": "Offer",
       url: `https://fatafatsewa.com/product/${encodeURIComponent(id)}`,
@@ -46,6 +46,16 @@ export default function ProductDetailPage({ params }: Props) {
       seller: { "@type": "Organization", name: "Fatafat Sewa Private Limited" }
     }
   } : null;
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      { "@type": "Question", name: "Can I buy this Nothing phone on EMI in Nepal?", acceptedAnswer: { "@type": "Answer", text: "Use the EMI estimator for an illustration. Actual plans depend on the selected product, eligible card or finance provider, tenure and applicable fees. Confirm final terms before payment." } },
+      { "@type": "Question", name: "Can I exchange my old mobile for a Nothing phone?", acceptedAnswer: { "@type": "Answer", text: "You can enquire about an exchange assessment. Final valuation depends on the old phone model, condition, functionality and ownership verification." } },
+      { "@type": "Question", name: "Does Fatafat Sewa deliver Nothing phones across Nepal?", acceptedAnswer: { "@type": "Answer", text: "Delivery depends on location coverage, product availability and service conditions. Confirm delivery details before ordering." } },
+      { "@type": "Question", name: "Are the specifications on this demo product page final?", acceptedAnswer: { "@type": "Answer", text: "No. This preview includes demo placeholders. Verify the exact Nepal-market variant and official specifications before purchase." } }
+    ]
+  };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -58,6 +68,7 @@ export default function ProductDetailPage({ params }: Props) {
   return <>
     {productJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
     <ProductDetailClient />
   </>;
 }
