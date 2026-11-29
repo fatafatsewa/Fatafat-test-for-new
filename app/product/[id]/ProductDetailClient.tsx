@@ -53,8 +53,21 @@ export default function ProductDetailClient() {
   const [reviewText, setReviewText] = useState("");
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewNotice, setReviewNotice] = useState("");
+  const [exchangeModel, setExchangeModel] = useState("");
+  const [exchangeCondition, setExchangeCondition] = useState("Good");
+  const [exchangePhone, setExchangePhone] = useState("");
+  const [exchangeNotice, setExchangeNotice] = useState("");
+  const [cartCount, setCartCount] = useState(0);
+  const [bundleSelected, setBundleSelected] = useState<string[]>(["demo-earbuds", "demo-charger"]);
+  const [demoReviews, setDemoReviews] = useState<{name:string;text:string;rating:number}[]>([]);
 
   useEffect(() => {
+    try {
+      const cart = JSON.parse(window.localStorage.getItem("fatafat-cart") || "[]");
+      setCartCount(Array.isArray(cart) ? cart.reduce((n, item) => n + Number(item.quantity || 0), 0) : 0);
+      const savedReviews = JSON.parse(window.localStorage.getItem("fatafat-demo-reviews") || "[]");
+      if (Array.isArray(savedReviews)) setDemoReviews(savedReviews);
+    } catch {}
     let active = true;
     fetch("/api/catalog").then(async (response) => {
       const data = await response.json();
@@ -84,18 +97,58 @@ export default function ProductDetailClient() {
   const specs = demo?.specs || (product ? Object.entries(product).filter(([key, value]) => !["products_id","products_name","name","products_price","price","products_image","image","products_description","description","products_slug","slug"].includes(key) && value !== null && value !== "" && typeof value !== "object" && !key.startsWith("_")).slice(0, 12).map(([k,v]) => [k.replace(/^products_/, "").replace(/_/g," "), textValue(v)] as [string,string]) : []);
   const sku = textValue(product?.products_model || product?.sku || product?.products_id || productId);
 
-  const addToCart = () => {
-    const cart = JSON.parse(window.localStorage.getItem("fatafat-cart") || "[]");
-    const id = String(product?.products_id || productId);
-    const existing = cart.find((item: { id: string }) => item.id === id);
-    const next = existing ? cart.map((item: { id: string; quantity: number }) => item.id === id ? { ...item, quantity: item.quantity + quantity } : item) : [...cart, { id, name, price, image, quantity }];
-    window.localStorage.setItem("fatafat-cart", JSON.stringify(next));
-    setAdded(true);
+  const addCartItems = (items: {id:string;name:string;price:number;image:string;quantity:number}[]) => {
+    try {
+      const cart = JSON.parse(window.localStorage.getItem("fatafat-cart") || "[]");
+      const next = Array.isArray(cart) ? [...cart] : [];
+      items.forEach((item) => {
+        const found = next.find((entry: {id:string}) => entry.id === item.id);
+        if (found) found.quantity = Number(found.quantity || 0) + item.quantity;
+        else next.push(item);
+      });
+      window.localStorage.setItem("fatafat-cart", JSON.stringify(next));
+      setCartCount(next.reduce((n, item) => n + Number(item.quantity || 0), 0));
+      setAdded(true);
+    } catch {
+      setAdded(false);
+    }
   };
+
+  const addToCart = () => addCartItems([{id:String(product?.products_id || productId),name,price,image,quantity}]);
+
+  const submitExchange = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const request = {productId, productName:name, oldPhone:exchangeModel, condition:exchangeCondition, phone:exchangePhone, createdAt:new Date().toISOString(), demo:true};
+    const requests = JSON.parse(window.localStorage.getItem("fatafat-demo-exchange") || "[]");
+    window.localStorage.setItem("fatafat-demo-exchange", JSON.stringify([...requests, request]));
+    setExchangeNotice("Demo exchange request saved on this device. No pickup or valuation has been booked.");
+  };
+
+  const related = [
+    {id:"nothing-3a-lite",name:"Nothing Phone 3a Lite",price:54999,image:"/images/nothing-demo-phone.svg",tag:"Nothing"},
+    {id:"nothing-4b",name:"Nothing Phone 4b",price:64999,image:"/images/nothing-demo-phone.svg",tag:"Nothing"},
+    {id:"nothing-3",name:"Nothing Phone 3",price:109999,image:"/images/nothing-demo-phone.svg",tag:"Nothing"}
+  ].filter(item => item.id !== productId);
+  const bundle = [
+    {id:"demo-earbuds",name:"Wireless Earbuds",price:4999,image:"/images/demo-earbuds.svg"},
+    {id:"demo-charger",name:"45W Fast Charger",price:2499,image:"/images/demo-charger.svg"},
+    {id:"demo-powerbank",name:"20,000mAh Power Bank",price:3999,image:"/images/demo-powerbank.svg"}
+  ];
+  const similarBrands = [
+    {id:"demo-samsung",name:"Samsung Galaxy A Series",price:42999,image:"/images/demo-smartwatch.svg",brand:"Samsung"},
+    {id:"demo-xiaomi",name:"Xiaomi Redmi Note Series",price:36999,image:"/images/demo-powerbank.svg",brand:"Xiaomi"},
+    {id:"demo-motorola",name:"Motorola Edge Series",price:52999,image:"/images/demo-earbuds.svg",brand:"Motorola"}
+  ];
+  const bundleTotal = bundle.filter(item => bundleSelected.includes(item.id)).reduce((sum,item)=>sum+item.price,0) + price;
 
   const submitReview = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setReviewNotice("Thanks! Review submission is a demo in this preview; connect the review API to publish customer reviews.");
+    const next = [...demoReviews, {name:reviewName,text:reviewText,rating:reviewRating}];
+    setDemoReviews(next);
+    window.localStorage.setItem("fatafat-demo-reviews", JSON.stringify(next));
+    setReviewName("");
+    setReviewText("");
+    setReviewNotice("Your demo review has been saved on this device.");
   };
 
   if (loading) return <main className="shop"><div className="loading">Preparing your product page…</div></main>;
@@ -166,7 +219,7 @@ export default function ProductDetailClient() {
       @media(max-width:600px){.head{height:58px;padding:0 12px;gap:8px}.logo{min-width:0;font-size:18px}.logo small{font-size:8px}.searchbox{display:none}.headtools{gap:12px}.headtools span{font-size:0}.headtools svg{width:20px;height:20px}.shopnav{display:none}.product{grid-template-columns:1fr;gap:8px}.visual{min-height:340px;padding-left:48px}.gallerythumbs{left:7px;top:48px;gap:6px}.thumb{width:38px;height:48px}.visual img,.visual .demoimg{height:310px}.details{padding:8px 2px}.sidepromo{grid-template-columns:1fr;grid-column:auto}.trustpanel{display:none}.giftpanel .giftitems{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.giftpanel .giftitems>div{padding:8px 6px}.giftpanel .giftitems b{font-size:8px}.giftpanel .giftitems small{font-size:7px}.giftpanel .giftitems strong{font-size:7px;padding:3px 5px}.specstrip{grid-template-columns:repeat(4,1fr);overflow:hidden;padding:8px 3px}.specstrip>div{padding:0 5px;gap:4px}.specstrip>div:nth-child(5){display:none}.specstrip svg{width:17px;height:17px}.specstrip b,.specstrip small{font-size:7px}.producttabs{overflow-x:auto;gap:22px;padding:12px 10px;white-space:nowrap}.producttabs a{font-size:10px}.promoactions{grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.promoactions .actioncard{padding:10px 8px;gap:7px}.promoactions .actionicon{width:30px;height:30px}.promoactions h3{font-size:10px}.promoactions p{font-size:8px}.promoactions a{font-size:8px}.shop{padding-bottom:100px}.promo{font-size:9px}.head{height:56px;padding:0 15px}.logo{font-size:20px}.wrap{padding:14px 12px 45px}.crumb{margin-bottom:12px}.product{gap:12px}.visual{min-height:335px;border-radius:15px}.visual img,.visual .demoimg{height:310px;padding:14px}.demo-tag{top:10px;left:10px;font-size:8px;padding:6px 9px}.wish{top:10px;right:10px;width:36px;height:36px}.gallery-note{font-size:8px}.details{border-radius:15px;padding:17px}.details h1{font-size:26px;margin:9px 0}.sku{font-size:8px}.short{font-size:11px;margin:12px 0}.price{font-size:26px}.pricebox{padding:12px}.gift{margin:13px 0;padding:10px}.buyrow{gap:7px}.primary,.secondary{height:45px;font-size:11px}.assurances{gap:5px}.assurance{padding:8px 5px;gap:4px}.assurance svg{width:15px}.assurance b{font-size:8px}.assurance small{font-size:7px}.quick{padding:13px;margin-top:12px}.quickgrid{grid-template-columns:1fr 1fr}.qspec{padding:10px}.promoactions{grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.promoactions .actioncard{padding:9px 7px;gap:6px}.promoactions .actionicon{width:28px;height:28px}.promoactions h3{font-size:9px}.promoactions p{font-size:7px}.promoactions a{font-size:7px}.actioncard{padding:15px}.emi{grid-template-columns:1fr;gap:14px;padding:18px;margin-top:14px;border-radius:15px}.emi h2{font-size:19px}.below{grid-template-columns:1fr;gap:12px;margin-top:14px}.panel{padding:16px}.panel h2{font-size:16px}.speclist{grid-template-columns:1fr 1fr;gap:0 12px}.reviews{margin-top:14px}.mobilebar{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border-top:1px solid var(--line);padding:8px 9px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #101b3514}.mobilebar small{display:block;color:#8994a5;font-size:7px}.mobilebar b{font-size:13px;color:#e95e17}.mobilebar button,.mobilebar a{border:0;border-radius:9px;padding:12px 10px;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;flex:1;text-decoration:none}.stickycart{background:var(--orange);color:#fff}.stickyemi{background:#075eea;color:#fff}.faq{margin-top:14px}}
     `}</style>
     <div className="promo">FATAFAT SEWA · SHOP SMARTER · EMI OPTIONS · EXCHANGE YOUR OLD PHONE</div>
-    <header className="head"><a className="logo" href="/">Fatafat<em>Sewa</em><small>Buy Now · Pay Later</small></a><div className="searchbox">Search for Mobile, Laptop, Drone and more… <span><Smartphone size={16}/></span></div><div className="headtools"><span><MessageSquare size={17}/> Support</span><span><Heart size={18}/> Wishlist</span><span><ShoppingBag size={18}/> Cart</span></div></header><nav className="shopnav"><a href="/">☰ All Categories</a><span>Mobile⌄</span><span>Laptop⌄</span><span>Gadgets⌄</span><span>Drone⌄</span><span>Appliances⌄</span><span>Brands⌄</span><a href="#emi">◉ EMI Zone</a><a href="#exchange">♻ Exchange</a><a href="#gifts">🎁 Offers</a></nav>
+    <header className="head"><a className="logo" href="/">Fatafat<em>Sewa</em><small>Buy Now · Pay Later</small></a><div className="searchbox">Search for Mobile, Laptop, Drone and more… <span><Smartphone size={16}/></span></div><div className="headtools"><span><MessageSquare size={17}/> Support</span><span><Heart size={18}/> Wishlist</span><a href="#demo-cart" className="headcart"><ShoppingBag size={18}/> Cart ({cartCount})</a></div></header><nav className="shopnav"><a href="/">☰ All Categories</a><span>Mobile⌄</span><span>Laptop⌄</span><span>Gadgets⌄</span><span>Drone⌄</span><span>Appliances⌄</span><span>Brands⌄</span><a href="#emi">◉ EMI Zone</a><a href="#exchange">♻ Exchange</a><a href="#gifts">🎁 Offers</a></nav>
     <div className="wrap">
       <div className="crumb"><a href="/">Home</a>　›　<a href="/brand/nothing-phone-price-in-nepal">Nothing phones</a>　›　{name}</div>
       <section className="product">
@@ -187,7 +240,7 @@ export default function ProductDetailClient() {
           <div className="pricebox"><div className="price">{price > 0 ? money(price) : "Price on request"}</div><div className="pricehint">Listed price · Final availability and terms confirmed before order</div></div>
           <section className="promoactions" aria-label="Payment and exchange options">
             <article className="actioncard emi-card"><span className="actionicon"><CreditCard/></span><div><h3>Buy with EMI</h3><p>Check estimated monthly payments and available bank-card plans.</p><a href="#emi">VIEW EMI OPTIONS　→</a></div></article>
-            <article className="actioncard exchange-card"><span className="actionicon"><RefreshCw/></span><div><h3>Exchange your old phone</h3><p>Get an exchange assessment based on your phone model and condition.</p><a href="https://fatafatsewa.com/contact-us">GET EXCHANGE VALUE　→</a></div></article>
+            <article className="actioncard exchange-card"><span className="actionicon"><RefreshCw/></span><div><h3>Exchange your old phone</h3><p>Get an exchange assessment based on your phone model and condition.</p><a href="#exchange">GET EXCHANGE VALUE　→</a></div></article>
           </section>
           {variants.length > 1 && <><div className="variant-title">Choose RAM & storage</div><div className="variants">{variants.map((v,i) => <button key={v.label} className={"variant " + (variantIndex === i ? "active" : "")} onClick={() => setVariantIndex(i)}>{v.label}</button>)}</div></>}
           <div className="buyrow"><button className="primary" onClick={addToCart}><ShoppingBag size={16}/> Add to cart</button><a className="secondary apply-emi" href="#emi"><CreditCard size={16}/> Apply EMI</a></div>
@@ -208,7 +261,15 @@ export default function ProductDetailClient() {
         <article className="panel" id="specifications"><h2>Full specifications</h2><div className="speclist">{specs.map(([k,v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div></article>
       </section>
 
-      <section className="panel reviews" id="reviews"><div className="sectionhead"><h2>Customer reviews</h2><a href="#write-review">Write a review　＋</a></div><div className="reviewintro"><strong>— / 5</strong><span>No verified customer reviews yet.<br/>Be the first to share your experience after purchase.</span></div><div id="write-review"><h2>Write your review</h2><form className="reviewform" onSubmit={submitReview}><div className="ratingpick" aria-label="Select rating">{[1,2,3,4,5].map(n => <button type="button" key={n} onClick={() => setReviewRating(n)} aria-label={n + " stars"}><Star size={21} fill={n <= reviewRating ? "currentColor" : "none"}/></button>)}</div><input required value={reviewName} onChange={e => setReviewName(e.target.value)} placeholder="Your name"/><textarea required value={reviewText} onChange={e => setReviewText(e.target.value)} placeholder="Share your product experience"/><button className="primary" type="submit">Submit review</button>{reviewNotice && <div className="notice">{reviewNotice}</div>}</form></div></section>
+      <section className="panel reviews" id="reviews"><div className="sectionhead"><h2>Customer reviews</h2><a href="#write-review">Write a review　＋</a></div><div className="reviewintro"><strong>{demoReviews.length ? (demoReviews.reduce((s,r)=>s+r.rating,0)/demoReviews.length).toFixed(1) : "—"} / 5</strong><span>{demoReviews.length ? demoReviews.length+" demo review(s) saved on this device." : "No verified customer reviews yet."}</span></div>{demoReviews.map((review,i)=><div className="demo-review" key={i}><b>{review.name}</b><span>{"★".repeat(review.rating)}{"☆".repeat(5-review.rating)}</span><p>{review.text}</p><small>Demo review · stored on this device</small></div>)}<div id="write-review"><h2>Write your review</h2><form className="reviewform" onSubmit={submitReview}><div className="ratingpick" aria-label="Select rating">{[1,2,3,4,5].map(n => <button type="button" key={n} onClick={() => setReviewRating(n)} aria-label={n + " stars"}><Star size={21} fill={n <= reviewRating ? "currentColor" : "none"}/></button>)}</div><input required value={reviewName} onChange={e => setReviewName(e.target.value)} placeholder="Your name"/><textarea required value={reviewText} onChange={e => setReviewText(e.target.value)} placeholder="Share your product experience"/><button className="primary" type="submit">Submit review</button>{reviewNotice && <div className="notice">{reviewNotice}</div>}</form></div></section>
+
+      <section className="panel" id="exchange"><h2>Exchange your old phone</h2><p className="desc">Enter your old phone details to save a demo exchange enquiry. Final valuation requires a physical/device check.</p><form className="reviewform" onSubmit={submitExchange}><input required value={exchangeModel} onChange={e=>setExchangeModel(e.target.value)} placeholder="Old phone brand and model"/><select value={exchangeCondition} onChange={e=>setExchangeCondition(e.target.value)}><option>Excellent</option><option>Good</option><option>Fair</option><option>Damaged</option></select><input required inputMode="tel" value={exchangePhone} onChange={e=>setExchangePhone(e.target.value)} placeholder="Your contact number"/><button className="primary" type="submit"><RefreshCw size={15}/> Request demo exchange assessment</button>{exchangeNotice && <div className="notice">{exchangeNotice}</div>}</form></section>
+
+      <section className="panel demo-section" id="people-bought"><div className="sectionhead"><h2>People Also Bought Together</h2><span className="demolabel">DEMO PICKS</span></div><p className="desc">Popular add-ons to pair with this phone. Select items and add the bundle to your demo cart.</p><div className="demo-grid bundle-grid">{bundle.map(item=><label className="demo-card" key={item.id}><img src={item.image} alt={item.name}/><span className="democheck"><input type="checkbox" checked={bundleSelected.includes(item.id)} onChange={e=>setBundleSelected(old=>e.target.checked?[...old,item.id]:old.filter(id=>id!==item.id))}/></span><b>{item.name}</b><strong>{money(item.price)}</strong></label>)}</div><div className="bundle-footer"><span>Bundle total <b>{money(bundleTotal)}</b></span><button className="primary" onClick={()=>addCartItems([{id:String(product?.products_id||productId),name,price,image,quantity:1},...bundle.filter(item=>bundleSelected.includes(item.id)).map(item=>({...item,quantity:1}))])}><ShoppingBag size={15}/> Add selected bundle</button></div></section>
+
+      <section className="panel demo-section"><div className="sectionhead"><h2>Related Products</h2><span className="demolabel">DEMO CATALOGUE</span></div><div className="demo-grid">{related.map(item=><article className="demo-card" key={item.id}><a href={"/product/"+item.id}><img src={item.image} alt={item.name}/></a><small>{item.tag}</small><b>{item.name}</b><strong>{money(item.price)}</strong><button className="demo-add" onClick={()=>addCartItems([{...item,quantity:1}])}>Add to Cart</button></article>)}</div></section>
+
+      <section className="panel demo-section"><div className="sectionhead"><h2>Similar Products from Other Brands</h2><span className="demolabel">DEMO CATALOGUE</span></div><div className="demo-grid">{similarBrands.map(item=><article className="demo-card" key={item.id}><img src={item.image} alt={item.name}/><small>{item.brand}</small><b>{item.name}</b><strong>{money(item.price)}</strong><button className="demo-add" onClick={()=>addCartItems([{...item,quantity:1}])}>Add to Cart</button></article>)}</div></section>
 
       <section className="panel faq"><h2>Frequently asked questions</h2><details><summary>Can I apply for EMI on this phone?</summary><p>Use the estimator to plan an illustrative instalment. Actual plans depend on bank, card eligibility, tenure and applicable charges.</p></details><details><summary>Can I exchange my old phone?</summary><p>Yes, you can request an assessment. Final valuation depends on the old phone's model, condition and verification.</p></details><details><summary>Are gifts included with this phone?</summary><p>Gift offers must be confirmed for the selected model and current promotion. The gift panel on this preview is a design placeholder.</p></details><details><summary>Are these specifications verified?</summary><p>Demo models show placeholder technical details. Confirm exact regional model specifications, warranty and availability before purchase.</p></details></section>
     </div>
