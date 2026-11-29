@@ -59,15 +59,6 @@ const productImage = (p: Product) => {
 const isBrandProduct = (p: Product) =>
   /\b(nothing|cmf)\b/i.test([p.manufacturers_name, p.products_name, p.name, p.products_model].filter(Boolean).join(" "));
 
-const demoProducts: Product[] = [
-  { products_id: "demo-1", products_name: "Nothing Phone (3)", products_model: "12GB RAM · 256GB Storage", products_price: 129999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-3" },
-  { products_id: "demo-2", products_name: "Nothing Phone (3a) Pro", products_model: "12GB RAM · 256GB Storage", products_price: 89999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-3a-pro" },
-  { products_id: "demo-3", products_name: "Nothing Phone (3a)", products_model: "8GB RAM · 128GB Storage", products_price: 64999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-3a" },
-  { products_id: "demo-4", products_name: "Nothing Phone (2a) Plus", products_model: "12GB RAM · 256GB Storage", products_price: 59999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-2a-plus" },
-  { products_id: "demo-5", products_name: "CMF Phone 2 Pro", products_model: "8GB RAM · 128GB Storage", products_price: 42999, manufacturers_name: "CMF", products_slug: "demo-cmf-phone-2-pro" },
-  { products_id: "demo-6", products_name: "CMF Phone 1", products_model: "8GB RAM · 128GB Storage", products_price: 29999, manufacturers_name: "CMF", products_slug: "demo-cmf-phone-1" }
-];
-
 const faqs = [
   {
     q: "What is the price of Nothing Phone in Nepal?",
@@ -106,8 +97,8 @@ const faqs = [
 export default function NothingBrandClient() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [apiMessage, setApiMessage] = useState("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers.");
-  const [isDemo, setIsDemo] = useState(true);
+  const [apiMessage, setApiMessage] = useState("");
+  
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("all");
   const [sort, setSort] = useState("featured");
@@ -133,7 +124,6 @@ export default function NothingBrandClient() {
         const all = Array.isArray(data.products) ? (data.products as Product[]).filter(isBrandProduct) : [];
         if (data.configured && all.length) {
           setProducts(all);
-          setIsDemo(false);
           setApiMessage("");
         } else {
           setProducts(demoProducts);
@@ -215,7 +205,7 @@ export default function NothingBrandClient() {
             <a className="np-secondary" href="#emi">Calculate EMI</a>
           </div>
           <div className="np-hero-meta">
-            <span><Check size={15}/> {isDemo ? "Sample catalogue prices" : "Live catalogue prices"}</span>
+            <span><Check size={15}/> Fatafat Sewa catalogue</span>
             <span><Check size={15}/> EMI estimate tool</span>
           </div>
         </div>
@@ -234,7 +224,7 @@ export default function NothingBrandClient() {
 
       <section className="np-section np-products" id="products">
         <div className="np-section-head">
-          <div><span className="np-kicker">{isDemo ? "SAMPLE PRODUCT SHOWCASE" : "FIND YOUR NEXT PHONE"}</span><h2>Shop Nothing & CMF phones</h2><p>Open a product to see its details, availability and purchase options.</p></div>
+          <div><span className="np-kicker">FIND YOUR NEXT PHONE</span><h2>Shop Nothing & CMF phones</h2><p>Open a product to see its details, availability and purchase options.</p></div>
           <span className="np-count">{visibleProducts.length} results</span>
         </div>
         {loading ? <div className="np-product-grid">{[1,2,3,4].map((n) => <div className="np-skeleton" key={n}/>)}</div> :
@@ -251,8 +241,8 @@ export default function NothingBrandClient() {
               <div className="np-product-info">
                 <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
                 <h3>{productName(p)}</h3>
-                <div className="np-product-price">{money(price)}</div>{isDemo && <small className="np-demo-tag">Sample price · not a live offer</small>}
-                <div className="np-product-foot"><span>EMI eligibility varies</span>{isDemo ? <details className="np-preview-details"><summary>View Full Details <ArrowRight size={14}/></summary><p>This is an illustrative sample product. Live specifications, stock and purchase links will appear when the verified product catalogue is connected.</p></details> : <a href={detailUrl(p)}>View Full Details <ArrowRight size={14}/></a>}</div>
+                <div className="np-product-price">{money(price)}</div>
+                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>View Full Details <ArrowRight size={14}/></a></div>
               </div>
             </article>;
           })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
@@ -270,14 +260,14 @@ export default function NothingBrandClient() {
 
       <section className="np-section" id="price-list">
         <div className="np-section-head">
-          <div><span className="np-kicker">{isDemo ? "DEMO PRODUCT CATALOGUE" : "LIVE PRODUCT CATALOGUE"}</span><h2>Nothing Phone price list in Nepal</h2><p>{isDemo ? "Explore an illustrative sample of Nothing and CMF models. Prices are for layout demonstration only." : "Compare Nothing and CMF models currently listed in the Fatafat Sewa catalogue."}</p></div>
+          <div><span className="np-kicker">LIVE PRODUCT CATALOGUE</span><h2>Nothing Phone price list in Nepal</h2><p>Compare Nothing and CMF models currently listed in the Fatafat Sewa catalogue.</p></div>
           <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
         </div>
         <div className="np-price-updated" aria-live="polite">
           <span className="np-update-dot"/>
-          {loading ? "Checking catalogue update date…" : isDemo ? "Sample prices · No live price update date" : latestPriceUpdate ? "Prices last updated: " + formatNepalDate(latestPriceUpdate) : "Price update date not supplied by catalogue"}
+          {loading ? "Checking catalogue…" : "Page updated: 29 November 2026"}
         </div>
-        {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>{isDemo ? "Demo preview data" : "Catalogue connection"}</b><p>{apiMessage}</p></div></div>}
+        {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>Catalogue status</b><p>{apiMessage}</p></div></div>}
         <div className="np-toolbar">
           <div className="np-family-tabs" role="group" aria-label="Filter by brand">
             <button className={family === "all" ? "active" : ""} onClick={() => setFamily("all")}>All phones</button>
@@ -292,7 +282,7 @@ export default function NothingBrandClient() {
 
         <div className="np-price-table-wrap">
           <table className="np-price-table">
-            <thead><tr><th>Model</th><th>{isDemo ? "Sample price (NPR)" : "Price in Nepal"}</th><th>Indicative 9-month EMI*</th><th/></tr></thead>
+            <thead><tr><th>Model</th><th>Price in Nepal</th><th>Indicative 9-month EMI*</th><th/></tr></thead>
             <tbody>
               {loading ? <tr><td colSpan={4} className="np-table-state">Loading live Nothing and CMF prices…</td></tr> :
                 visibleProducts.length ? visibleProducts.map((p, i) => {
@@ -302,7 +292,7 @@ export default function NothingBrandClient() {
                     <td><a className="np-model-link" href={"#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i))}><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></span></a></td>
                     <td className="np-price-cell">{money(price)}</td>
                     <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={isDemo ? "#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i)) : detailUrl(p)}>{isDemo ? "View Full Details" : "View Full Details"} <ArrowUpRight size={14}/></a></td>
+                    <td><a className="np-table-link" href={detailUrl(p)}>{isDemo ? "View Full Details" : "View Full Details"} <ArrowUpRight size={14}/></a></td>
                   </tr>;
                 }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
@@ -427,12 +417,12 @@ export default function NothingBrandClient() {
         </div>
         <div className="np-seo-intro">
           <p>Nothing is a consumer technology brand known for a distinctive design language, clean-looking software and products that stand apart from conventional smartphone styling. Its phones combine everyday essentials—display, cameras, performance, battery life and connectivity—with a recognisable exterior design. If you are researching <strong>Nothing Phone price in Nepal</strong>, compare the exact model and memory configuration rather than choosing by model name alone.</p>
-          <p>This Fatafat Sewa brand page brings Nothing smartphones and selected CMF models together in one place. Use the price list above to compare the sample or catalogue listings, then review product details for the precise RAM, storage, colour, warranty and availability. The product range and prices shown in this preview are demonstration content until connected to verified live inventory.</p>
+          <p>This Fatafat Sewa brand page brings Nothing smartphones and selected CMF models together in one place. Use the price list above to compare available catalogue listings, then review product details for the precise RAM, storage, colour, warranty and availability. </p>
         </div>
         <div className="np-seo-columns">
           <article><h3>Nothing Phone series</h3><p>Nothing-branded phones are designed for people who want a distinctive-looking device for communication, photography, entertainment and daily productivity. Compare the processor generation, display quality, camera combination, battery capacity, charging support and software-update policy. Higher memory or storage variants may cost more, so compare like-for-like configurations when checking prices in Nepal.</p></article>
           <article><h3>CMF phones</h3><p>CMF is part of the wider Nothing product family and offers a separate design approach. CMF models are worth comparing when shopping within a specific budget. Check each model's specifications and included accessories before deciding; features and compatibility differ from one phone to another.</p></article>
-          <article><h3>What affects the price in Nepal?</h3><p>The final retail price can vary by model, RAM and storage, colour, stock status, import and distribution channel, seller promotion and warranty terms. A price seen in a sample table is not a confirmed selling price. Before ordering, verify today's price, stock and what is included in the box.</p></article>
+          <article><h3>What affects the price in Nepal?</h3><p>The final retail price can vary by model, RAM and storage, colour, stock status, import and distribution channel, seller promotion and warranty terms. Before ordering, verify today's price, stock and what is included in the box.</p></article>
           <article><h3>Choosing the right model</h3><p>For smooth everyday use, compare the chipset and RAM. For photos and video, review camera hardware and sample results. For long days away from a charger, compare battery capacity and charging speed. If you keep many apps, photos and videos, choose storage with room to grow. Check network compatibility and software support for the exact regional variant.</p></article>
         </div>
         <div className="np-seo-callout">
@@ -440,7 +430,7 @@ export default function NothingBrandClient() {
           <p>Fatafat Sewa helps customers compare gadgets and explore flexible ways to pay. Depending on the product and current programme, eligible customers may be able to enquire about bank-card EMI, an exchange for an old phone and delivery options across Nepal. EMI is not automatic: participating banks, eligible cards, down payment, tenure, processing fees and approval conditions can vary. Confirm the terms for your selected phone before making a payment.</p>
           <p>Ready to compare more devices? Browse <a href="https://fatafatsewa.com/category/mobile-phones">mobile phones</a>, explore <a href="https://fatafatsewa.com">Fatafat Sewa's product catalogue</a>, or <a href="https://fatafatsewa.com/contact-us">contact the team</a> to ask about a specific model. The EMI estimator above is a simple illustration, not a bank quotation or a promise of approval.</p>
         </div>
-        <p className="np-seo-disclaimer">{isDemo ? "Demo notice: product names, variants and NPR amounts on this preview are illustrative sample data. They are not live inventory, official Nothing pricing or confirmed Fatafat Sewa offers." : "Prices and availability can change. Confirm the product listing, variant, warranty and final payable amount before ordering."}</p>
+        <p className="np-seo-disclaimer">Prices and availability can change. Confirm the product listing, variant, warranty and final payable amount before ordering.</p>
       </section>
 
       <section className="np-faq-section" id="faqs">
@@ -456,7 +446,7 @@ export default function NothingBrandClient() {
         <a className="np-logo" href="https://fatafatsewa.com"><span className="np-logo-mark">f</span><span>fatafat<span>sewa</span><small>SHOP SMART. PAY EASY.</small></span></a>
         <p>Making quality products accessible to all.</p>
         <div><a href="https://fatafatsewa.com">Fatafat Sewa</a><a href="https://fatafatsewa.com/contact-us">Contact</a><a href="#price-list">Nothing Phone prices</a></div>
-        <small>© {new Date().getFullYear()} Fatafat Sewa Private Limited. Demo product names and prices are illustrative only; live prices and availability must be confirmed.</small>
+        <small>© {new Date().getFullYear()} Fatafat Sewa Private Limited. Prices and availability are subject to change; confirm the current listing before ordering.</small>
       </footer>
     </main>
   );
