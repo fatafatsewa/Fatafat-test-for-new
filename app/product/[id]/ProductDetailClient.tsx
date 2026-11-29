@@ -48,7 +48,7 @@ export default function ProductDetailClient() {
   const [downPayment, setDownPayment] = useState(40);
   const [added, setAdded] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [variantIndex, setVariantIndex] = useState(0);
+  const [variantIndex, setVariantIndex] = useState(productId === "nothing-4a" ? 2 : 0);
   const [reviewName, setReviewName] = useState("");
   const [reviewText, setReviewText] = useState("");
   const [reviewRating, setReviewRating] = useState(5);
@@ -76,7 +76,7 @@ export default function ProductDetailClient() {
   const variants = product?.variants || [];
   const price = Number(variants[variantIndex]?.price || product?.products_price || product?.price || 0);
   const rawImage = textValue(product?.products_image || product?.image);
-  const image = rawImage ? (rawImage.startsWith("http") ? rawImage : (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "https://fatafatsewa.com/") + rawImage.replace(/^\//, "")) : "";
+  const image = rawImage ? (rawImage.startsWith("http") ? rawImage : (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "https://fatafatsewa.com/") + rawImage.replace(/^\//, "")) : (productId === "nothing-4a" ? "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/nothing/494743287/0/iP5WWr4pOU-mcz3JwCc2-NothingPhone4a-494743287-i-1.jpg" : "");
   const demo = demoContent[productId];
   const financed = price * (1 - downPayment / 100);
   const monthly = tenure > 0 ? financed / tenure : 0;
@@ -172,10 +172,10 @@ export default function ProductDetailClient() {
       <section className="product">
         <div className="visual">
           <div className="gallerythumbs"><button className="thumb active">{image ? <img src={image} alt="Product front"/> : <img src="/images/nothing-demo-phone.svg" alt="Product front"/>}</button><button className="thumb">{image ? <img src={image} alt="Product rear"/> : <img src="/images/nothing-demo-phone.svg" alt="Product rear"/>}</button><button className="thumb"><Smartphone size={22}/></button><button className="thumb"><span>▶ 360°</span></button></div>
-          <span className="demo-tag">{demo ? "DEMO PRODUCT VISUAL" : "PRODUCT IMAGE"}</span>
+          <span className="demo-tag">{image ? "PRODUCT PHOTO" : "DEMO PRODUCT VISUAL"}</span>
           <button className={"wish " + (saved ? "on" : "")} onClick={() => setSaved(!saved)} aria-label="Add to wishlist"><Heart size={19} fill={saved ? "currentColor" : "none"}/></button>
           {image ? <img src={image} alt={name}/> : <img className="demoimg" src="/images/nothing-demo-phone.svg" alt={name + " illustrative demo phone image"}/>}
-          {demo && <small className="gallery-note">Illustrative demo artwork · not official product photography</small>}
+          {demo && !image && <small className="gallery-note">Illustrative demo artwork · not official product photography</small>}
           <span className="watchvideo"><Zap size={13}/> Watch Video</span>
         </div>
         <div className="details">
