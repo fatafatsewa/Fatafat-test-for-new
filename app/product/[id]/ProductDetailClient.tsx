@@ -258,6 +258,24 @@ export default function ProductDetailClient() {
         .producttabs a{flex:0 0 auto!important;font-size:10px!important}
         .emi{margin-top:12px!important;padding:18px!important;gap:14px!important}
       }
+      /* Enforce a true single-column phone layout at device viewport widths */
+      @media(max-width:767px){
+        .head{height:58px!important;padding:0 12px!important;gap:8px!important}
+        .searchbox,.shopnav{display:none!important}
+        .headtools{gap:12px!important}
+        .wrap{width:100%!important;max-width:100%!important;padding:12px 12px 110px!important}
+        .product{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+        .visual{width:100%!important;min-height:340px!important;height:340px!important;position:relative!important;top:auto!important}
+        .details{width:100%!important;min-width:0!important;padding:10px 2px!important}
+        .sidepromo{width:100%!important;grid-column:auto!important;grid-template-columns:minmax(0,1fr)!important}
+        .giftpanel .giftitems{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+        .giftpanel .giftitems>div{flex:0 0 calc((100% - 8px)/2)!important}
+        .specstrip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        .producttabs{overflow-x:auto!important;white-space:nowrap!important}
+        .emi{grid-template-columns:minmax(0,1fr)!important}
+        .below{grid-template-columns:minmax(0,1fr)!important}
+        .mobilebar{display:flex!important}
+      }
     `}</style>
     <div className="promo">FATAFAT SEWA · SHOP SMARTER · EMI OPTIONS · EXCHANGE YOUR OLD PHONE</div>
     <header className="head"><a className="logo" href="/">Fatafat<em>Sewa</em><small>Buy Now · Pay Later</small></a><div className="searchbox">Search for Mobile, Laptop, Drone and more… <span><Smartphone size={16}/></span></div><div className="headtools"><span><MessageSquare size={17}/> Support</span><span><Heart size={18}/> Wishlist</span><a href="#demo-cart" className="headcart"><ShoppingBag size={18}/> Cart ({cartCount})</a></div></header><nav className="shopnav"><a href="/">☰ All Categories</a><span>Mobile⌄</span><span>Laptop⌄</span><span>Gadgets⌄</span><span>Drone⌄</span><span>Appliances⌄</span><span>Brands⌄</span><a href="#emi">◉ EMI Zone</a><a href="#exchange">♻ Exchange</a><a href="#gifts">🎁 Offers</a></nav>
