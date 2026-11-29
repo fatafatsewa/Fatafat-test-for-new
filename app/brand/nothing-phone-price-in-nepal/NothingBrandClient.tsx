@@ -72,6 +72,14 @@ const faqs = [
     a: "Fatafat Sewa offers delivery across Nepal, subject to service coverage and product availability. Confirm the delivery details when ordering."
   },
   {
+    q: "How does citizenship-based EMI work?",
+    a: "You can enquire about financing through the available Fatafat Sewa finance programme. Citizenship is an identity document, not automatic approval. The finance provider may request additional documents and checks; down payment, fees, tenure and approval depend on its current terms."
+  },
+  {
+    q: "How does the old-phone exchange process work?",
+    a: "Share your old phone's model and condition for an initial enquiry. If it is eligible, the device is inspected and a final valuation is provided. If you accept the valuation and terms, the approved exchange amount can be applied to your new purchase as confirmed by Fatafat Sewa."
+  },
+  {
     q: "Are CMF phones included on this page?",
     a: "Yes. This page groups Nothing and CMF smartphones so you can compare the available models in one place."
   }
@@ -276,6 +284,16 @@ export default function NothingBrandClient() {
         <p className="np-disclaimer">*9-month figure is an illustration using 40% down payment and the remaining 60% divided equally over 9 months, before bank fees or interest. Actual EMI availability and payable amount depend on the selected product and eligible bank card.</p>
       </section>
 
+      <section className="np-section np-model-guide" id="compare-nothing">
+        <div className="np-section-head"><div><span className="np-kicker">CHOOSE WITH CONFIDENCE</span><h2>Which Nothing phone should you choose?</h2><p>Compare the priorities that matter before choosing a model and storage variant.</p></div></div>
+        <div className="np-model-guide-grid">
+          <article><span className="np-model-guide-icon"><Smartphone size={21}/></span><h3>Nothing Phone series</h3><p>Compare the exact Phone model for its performance tier, camera system, display, battery, software support and design. Check the full specification sheet for the variant sold in Nepal.</p><a href="#price-list">Compare listed models <ArrowRight size={14}/></a></article>
+          <article><span className="np-model-guide-icon"><Wallet size={21}/></span><h3>CMF by Nothing</h3><p>Consider CMF models when value and everyday essentials are your priority. Compare chipset, camera setup, display, charging and storage against similarly priced phones.</p><a href="#price-list">Explore CMF options <ArrowRight size={14}/></a></article>
+          <article><span className="np-model-guide-icon"><CreditCard size={21}/></span><h3>Buying on a budget</h3><p>Compare the total payable price, not only the monthly instalment. Check down payment, tenure, processing fees, interest (if any) and whether your chosen card or finance plan is eligible.</p><a href="#emi">Estimate your EMI <ArrowRight size={14}/></a></article>
+        </div>
+        <div className="np-comparison-note"><b>Before comparing prices:</b> Match the exact model, RAM, storage, colour, warranty and seller conditions. A lower price for a different variant is not a like-for-like comparison.</div>
+      </section>
+
       <section className="np-emi-band" id="emi">
         <div className="np-emi-copy">
           <span className="np-kicker np-kicker-light">PLAN YOUR PURCHASE</span>
@@ -340,10 +358,29 @@ export default function NothingBrandClient() {
         <p className="np-terms-note">{banksNote}</p>
       </section>
 
-      <section className="np-exchange" id="exchange">
-        <div className="np-exchange-icon"><RefreshCw size={28}/></div>
-        <div><span className="np-kicker">UPGRADE WITH YOUR OLD PHONE</span><h2>Thinking about switching to Nothing?</h2><p>Ask Fatafat Sewa about the exchange process and the valuation of your current phone.</p></div>
-        <a href="https://fatafatsewa.com/contact-us" className="np-primary">Enquire about exchange <ArrowRight size={16}/></a>
+      <section className="np-section np-exchange-section" id="exchange">
+        <div className="np-section-head"><div><span className="np-kicker">TRADE IN · UPGRADE · SAVE</span><h2>Exchange your old phone for a Nothing Phone</h2><p>Have a phone you no longer use? Enquire about exchanging it and applying an approved valuation towards your next purchase.</p></div></div>
+        <div className="np-exchange-layout">
+          <div className="np-exchange-steps">
+            <article><span>01</span><div><b>Tell us about your old phone</b><p>Share the brand, model, storage, age and a brief description of its condition.</p></div></article>
+            <article><span>02</span><div><b>Get an initial exchange estimate</b><p>Our team reviews the details and explains whether the device may qualify for an exchange assessment.</p></div></article>
+            <article><span>03</span><div><b>Device inspection and final valuation</b><p>The phone is checked for physical condition, display, functions and other relevant factors. The final value may differ from an initial estimate.</p></div></article>
+            <article><span>04</span><div><b>Confirm your new phone</b><p>If you accept the final value and terms, the approved exchange amount can be applied to the purchase as confirmed by our team.</p></div></article>
+          </div>
+          <aside className="np-exchange-aside">
+            <div className="np-exchange-icon"><RefreshCw size={25}/></div>
+            <h3>Get ready for an exchange</h3>
+            <ul>
+              <li>Keep your old phone available for inspection.</li>
+              <li>Know the correct model and storage variant.</li>
+              <li>Be ready to share the IMEI and requested ownership details.</li>
+              <li>Back up your data before handing over the device.</li>
+              <li>Remove personal accounts and factory-reset the phone only after the exchange is approved and you are ready to hand it over.</li>
+            </ul>
+            <p className="np-exchange-caveat">Exchange is subject to device eligibility, inspection, ownership verification, final valuation and current programme terms. Not every device or condition may qualify.</p>
+            <a href="https://fatafatsewa.com/contact-us" className="np-primary">Request an exchange assessment <ArrowRight size={16}/></a>
+          </aside>
+        </div>
       </section>
 
       <section className="np-section np-buying">
