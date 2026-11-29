@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Check, ChevronRight, CreditCard, Heart, Minus, Plus, RefreshCw, ShieldCheck, ShoppingBag, Smartphone, Truck } from "lucide-react";
 
-type Product = {\n  variants?: { label: string; price: number }[];
+type Product = {
+  variants?: { label: string; price: number }[];
   products_id?: number | string;
   products_name?: string;
   name?: string;
@@ -17,7 +18,15 @@ type Product = {\n  variants?: { label: string; price: number }[];
   [key: string]: unknown;
 };
 
-const fallbackProducts: Product[] = [\n  { products_id: "nothing-3a-lite", products_name: "Nothing Phone 3a Lite", products_price: 54999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 54999 }] },\n  { products_id: "nothing-4b", products_name: "Nothing Phone 4b", products_price: 64999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 64999 }] },\n  { products_id: "nothing-4a", products_name: "Nothing Phone 4a", products_price: 69999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 69999 }, { label: "8GB / 256GB", price: 79999 }, { label: "12GB / 256GB", price: 83999 }] },\n  { products_id: "nothing-4a-pro", products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "12GB / 256GB", price: 109999 }] },\n  { products_id: "nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "16GB / 512GB", price: 109999 }] },\n];\n\nconst money = (value: number) => "Rs. " + Math.round(value).toLocaleString("en-IN");
+const fallbackProducts: Product[] = [
+  { products_id: "nothing-3a-lite", products_name: "Nothing Phone 3a Lite", products_price: 54999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 54999 }] },
+  { products_id: "nothing-4b", products_name: "Nothing Phone 4b", products_price: 64999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 64999 }] },
+  { products_id: "nothing-4a", products_name: "Nothing Phone 4a", products_price: 69999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 69999 }, { label: "8GB / 256GB", price: 79999 }, { label: "12GB / 256GB", price: 83999 }] },
+  { products_id: "nothing-4a-pro", products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "12GB / 256GB", price: 109999 }] },
+  { products_id: "nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "16GB / 512GB", price: 109999 }] },
+];
+
+const money = (value: number) => "Rs. " + Math.round(value).toLocaleString("en-IN");
 const textValue = (value: unknown) => typeof value === "string" || typeof value === "number" ? String(value) : "";
 
 export default function ProductDetailPage() {
@@ -30,7 +39,8 @@ export default function ProductDetailPage() {
   const [tenure, setTenure] = useState(9);
   const [downPayment, setDownPayment] = useState(40);
   const [added, setAdded] = useState(false);
-  const [saved, setSaved] = useState(false);\n  const [variantIndex, setVariantIndex] = useState(0);
+  const [saved, setSaved] = useState(false);
+  const [variantIndex, setVariantIndex] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -52,7 +62,8 @@ export default function ProductDetailPage() {
   ), [products, productId]);
 
   const name = textValue(product?.products_name || product?.name) || "Product";
-  const variants = product?.variants || [];\n  const price = Number(variants[variantIndex]?.price || product?.products_price || product?.price || 0);
+  const variants = product?.variants || [];
+  const price = Number(variants[variantIndex]?.price || product?.products_price || product?.price || 0);
   const rawImage = textValue(product?.products_image || product?.image);
   const image = rawImage ? (rawImage.startsWith("http") ? rawImage : (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "https://fatafatsewa.com/") + rawImage.replace(/^\//, "")) : "";
   const financed = price * (1 - downPayment / 100);
@@ -131,7 +142,8 @@ export default function ProductDetailPage() {
           <span className="pdp-label">{textValue(product?.manufacturers_name) || "FATAFAT SEWA"} · PRODUCT DETAILS</span>
           <h1>{name}</h1>
           <p className="pdp-sub">Check product information, payment options and availability before placing your order.</p>
-          <div className="pdp-price">{price > 0 ? money(price) : "Price on request"}</div>\n          {variants.length > 1 && <div className="pdp-variant-picker"><b>Choose RAM & storage</b><div>{variants.map((variant, index) => <button key={variant.label} className={variantIndex === index ? "selected" : ""} onClick={() => setVariantIndex(index)}>{variant.label}</button>)}</div></div>}
+          <div className="pdp-price">{price > 0 ? money(price) : "Price on request"}</div>
+          {variants.length > 1 && <div className="pdp-variant-picker"><b>Choose RAM & storage</b><div>{variants.map((variant, index) => <button key={variant.label} className={variantIndex === index ? "selected" : ""} onClick={() => setVariantIndex(index)}>{variant.label}</button>)}</div></div>}
           <div className="pdp-stock"><Check size={14}/> Genuine product · Availability confirmed before order</div>
           <div className="pdp-rule"/>
           <div className="pdp-qty-row"><b>Quantity</b><div className="pdp-qty"><button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity"><Minus size={14}/></button><span>{quantity}</span><button onClick={() => setQuantity(quantity + 1)} aria-label="Increase quantity"><Plus size={14}/></button></div></div>
