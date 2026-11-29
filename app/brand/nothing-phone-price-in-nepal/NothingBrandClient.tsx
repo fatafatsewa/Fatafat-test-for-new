@@ -86,8 +86,8 @@ export default function NothingBrandClient() {
   const [family, setFamily] = useState("all");
   const [sort, setSort] = useState("featured");
   const [selectedId, setSelectedId] = useState("");
-  const [tenure, setTenure] = useState(18);
-  const [downPayment, setDownPayment] = useState(20);
+  const [tenure, setTenure] = useState(9);
+  const [downPayment, setDownPayment] = useState(40);
   const [mobileNav, setMobileNav] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   const [showAll, setShowAll] = useState(false);
@@ -210,7 +210,7 @@ export default function NothingBrandClient() {
             const id = String(p.products_id || p.products_slug || i);
             const image = productImage(p);
             const price = productPrice(p);
-            return <article className="np-product-card" key={id}>
+            return <article className="np-product-card" id={"product-" + encodeURIComponent(id)} key={id}>
               <div className="np-product-image">
                 {image ? <img src={image} alt={productName(p)} loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }}/> : <div className="np-product-placeholder"><Smartphone size={42}/><span>NOTHING</span></div>}
                 <button className={saved.includes(id) ? "np-save saved" : "np-save"} onClick={() => toggleSaved(p)} aria-label="Save product"><Heart size={17} fill={saved.includes(id) ? "currentColor" : "none"}/></button>
@@ -220,7 +220,7 @@ export default function NothingBrandClient() {
                 <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
                 <h3>{productName(p)}</h3>
                 <div className="np-product-price">{money(price)}</div>{isDemo && <small className="np-demo-tag">Sample price · not a live offer</small>}
-                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>{isDemo ? "Demo item" : "View details"} <ArrowRight size={14}/></a></div>
+                <div className="np-product-foot"><span>EMI eligibility varies</span>{isDemo ? <details className="np-preview-details"><summary>View Full Details <ArrowRight size={14}/></summary><p>This is an illustrative sample product. Live specifications, stock and purchase links will appear when the verified product catalogue is connected.</p></details> : <a href={detailUrl(p)}>View Full Details <ArrowRight size={14}/></a>}</div>
               </div>
             </article>;
           })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
@@ -256,23 +256,23 @@ export default function NothingBrandClient() {
 
         <div className="np-price-table-wrap">
           <table className="np-price-table">
-            <thead><tr><th>Model</th><th>{isDemo ? "Sample price (NPR)" : "Price in Nepal"}</th><th>Indicative 18-month EMI*</th><th/></tr></thead>
+            <thead><tr><th>Model</th><th>{isDemo ? "Sample price (NPR)" : "Price in Nepal"}</th><th>Indicative 9-month EMI*</th><th/></tr></thead>
             <tbody>
               {loading ? <tr><td colSpan={4} className="np-table-state">Loading live Nothing and CMF prices…</td></tr> :
                 visibleProducts.length ? visibleProducts.map((p, i) => {
                   const price = productPrice(p);
-                  const monthlyEstimate = price > 0 ? price / 18 : 0;
+                  const monthlyEstimate = price > 0 ? (price * 0.6) / 9 : 0;
                   return <tr key={String(p.products_id || p.products_slug || i)}>
-                    <td><div className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></div></td>
+                    <td><a className="np-model-link" href={"#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i))}><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></span></a></td>
                     <td className="np-price-cell">{money(price)}</td>
                     <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={detailUrl(p)}>{isDemo ? "Demo" : "View"} <ArrowUpRight size={14}/></a></td>
+                    <td><a className="np-table-link" href={isDemo ? "#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i)) : detailUrl(p)}>{isDemo ? "Preview" : "View details"} <ArrowUpRight size={14}/></a></td>
                   </tr>;
                 }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
           </table>
         </div>
-        <p className="np-disclaimer">*18-month figure is a simple price ÷ 18 illustration before down payment, bank fees or interest. Actual EMI availability and payable amount depend on the selected product and eligible bank card.</p>
+        <p className="np-disclaimer">*9-month figure is an illustration using 40% down payment and the remaining 60% divided equally over 9 months, before bank fees or interest. Actual EMI availability and payable amount depend on the selected product and eligible bank card.</p>
       </section>
 
       <section className="np-emi-band" id="emi">
