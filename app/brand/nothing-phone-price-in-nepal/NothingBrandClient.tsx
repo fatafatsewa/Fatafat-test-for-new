@@ -277,7 +277,7 @@ export default function NothingBrandClient() {
 
       <section className="np-section" id="price-list">
         <div className="np-section-head">
-          <div><span className="np-kicker">NOTHING PHONE PRICES</span><h2>Nothing Phone price list in Nepal</h2><p>Compare Nothing phone models and prices in Nepal.</p></div>
+          <div><span className="np-kicker">NOTHING PHONE PRICES</span><h2>Nothing Phone price list in Nepal</h2><p>Compare phone prices and estimated monthly EMI in one place.</p></div>
           <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
         </div>
         <div className="np-price-updated" aria-live="polite">
@@ -299,20 +299,22 @@ export default function NothingBrandClient() {
 
         <div className="np-price-table-wrap">
           <table className="np-price-table">
-            <thead><tr><th>Nothing Mobile</th><th>Price in Nepal</th></tr></thead>
+            <thead><tr><th>Nothing Mobile</th><th>Price in Nepal</th><th>Monthly EMI</th></tr></thead>
             <tbody>
-              {loading ? <tr><td colSpan={2} className="np-table-state">Loading Nothing phone prices…</td></tr> :
+              {loading ? <tr><td colSpan={3} className="np-table-state">Loading Nothing phone prices…</td></tr> :
                 visibleProducts.length ? visibleProducts.flatMap((p, i) => {
                   const variants = p.variants?.length ? p.variants : [{ label: String(p.products_model || "Standard variant"), price: productPrice(p) }];
                   return variants.map((variant, variantIndex) => (
                     <tr key={String(p.products_id || p.products_slug || i) + "-" + variantIndex}>
                       <td><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{variant.label}</small></span></span></td>
                       <td className="np-price-cell">{money(variant.price)}</td>
+                      <td className="np-price-cell">{money((variant.price * 0.6) / 9)}<small className="np-emi-table-note">/ month</small></td>
                     </tr>
                   ));
-                }) : <tr><td colSpan={2} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
+                }) : <tr><td colSpan={3} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
           </table>
+        <p className="np-table-caption">Monthly EMI is an estimate based on 40% down payment and 9 months at 0% interest. Actual bank or finance terms may vary.</p>
         </div>
       </section>
 
