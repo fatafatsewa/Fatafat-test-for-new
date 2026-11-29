@@ -127,10 +127,10 @@ export default function NothingBrandClient() {
         const all = Array.isArray(data.products) ? (data.products as Product[]).filter(isBrandProduct) : [];
         const merged = [...all.filter((p) => !referenceProducts.some((reference) => productName(p).toLowerCase() === productName(reference).toLowerCase())), ...referenceProducts];
         setProducts(merged);
-        setApiMessage("Prices shown for these Nothing models are confirmed by Fatafat Sewa. Please contact us to confirm current stock and delivery.");
+        setApiMessage("");
       })
       .catch((error) => {
-        if (active) { setProducts(referenceProducts); setApiMessage("Prices shown for these Nothing models are confirmed by Fatafat Sewa. Please contact us to confirm current stock and delivery."); }
+        if (active) { setProducts(referenceProducts); setApiMessage(""); }
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -259,7 +259,7 @@ export default function NothingBrandClient() {
                 <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
                 <h3>{productName(p)}</h3>
                 <div className="np-product-price">{p.variants?.map((v) => money(v.price) + " (" + v.label + ")").join(" · ") || money(price)}</div>
-                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>{p.products_slug ? "View Full Details" : "Price confirmed"} <ArrowRight size={14}/></a></div>
+                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>View Full Details <ArrowRight size={14}/></a></div>
               </div>
             </article>;
           })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
@@ -277,12 +277,12 @@ export default function NothingBrandClient() {
 
       <section className="np-section" id="price-list">
         <div className="np-section-head">
-          <div><span className="np-kicker">NOTHING PHONE PRICES</span><h2>Nothing Phone price list in Nepal</h2><p>Compare Nothing phone models and confirmed Fatafat Sewa prices.</p></div>
+          <div><span className="np-kicker">NOTHING PHONE PRICES</span><h2>Nothing Phone price list in Nepal</h2><p>Compare Nothing phone models and prices in Nepal.</p></div>
           <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
         </div>
         <div className="np-price-updated" aria-live="polite">
           <span className="np-update-dot"/>
-          {loading ? "Checking catalogue…" : "Prices confirmed by Fatafat Sewa · 29 November 2026"}
+          {loading ? "Checking catalogue…" : "Last updated: 29 November 2026"}
         </div>
         {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>Catalogue status</b><p>{apiMessage}</p></div></div>}
         <div className="np-toolbar">
@@ -307,9 +307,9 @@ export default function NothingBrandClient() {
                   const monthlyEstimate = price > 0 ? (price * 0.6) / 9 : 0;
                   return <tr key={String(p.products_id || p.products_slug || i)}>
                     <td><a className="np-model-link" href={"#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i))}><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></span></a></td>
-                    <td className="np-price-cell">{p.variants?.map((v) => money(v.price) + " (" + v.label + ")").join(" · ") || money(price)}<small>Confirmed Fatafat Sewa price</small></td>
+                    <td className="np-price-cell">{p.variants?.map((v) => money(v.price) + " (" + v.label + ")").join(" · ") || money(price)}</td>
                     <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={detailUrl(p)}>{p.products_slug ? "View Full Details" : "Price confirmed"} <ArrowUpRight size={14}/></a></td>
+                    <td><a className="np-table-link" href={detailUrl(p)}>View Full Details <ArrowUpRight size={14}/></a></td>
                   </tr>;
                 }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
