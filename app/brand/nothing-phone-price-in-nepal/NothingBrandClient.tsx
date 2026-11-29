@@ -299,7 +299,7 @@ export default function NothingBrandClient() {
 
         <div className="np-price-table-wrap">
           <table className="np-price-table">
-            <thead><tr><th>Model / RAM / Storage</th><th>Price in Nepal (NPR)</th></tr></thead>
+            <thead><tr><th>Nothing Mobile</th><th>Price in Nepal</th></tr></thead>
             <tbody>
               {loading ? <tr><td colSpan={2} className="np-table-state">Loading Nothing phone prices…</td></tr> :
                 visibleProducts.length ? visibleProducts.flatMap((p, i) => {
