@@ -266,7 +266,7 @@ export default function NothingBrandClient() {
                     <td><a className="np-model-link" href={"#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i))}><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></span></a></td>
                     <td className="np-price-cell">{money(price)}</td>
                     <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={isDemo ? "#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i)) : detailUrl(p)}>{isDemo ? "Preview" : "View details"} <ArrowUpRight size={14}/></a></td>
+                    <td><a className="np-table-link" href={isDemo ? "#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i)) : detailUrl(p)}>{isDemo ? "View Full Details" : "View Full Details"} <ArrowUpRight size={14}/></a></td>
                   </tr>;
                 }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
