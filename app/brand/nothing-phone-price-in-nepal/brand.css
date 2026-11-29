@@ -155,3 +155,128 @@
 
 .np-price-updated{display:flex;align-items:center;gap:8px;margin:-12px 0 18px;color:#788497;font-size:10px;font-weight:600}
 .np-update-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#16a36a;box-shadow:0 0 0 3px #16a36a18}
+
+
+/* Readability and semantic SEO refinement */
+.np-page { font-size: 16px; }
+.np-topline { font-size: 12px; }
+.np-hero-copy>p { font-size: 16px; line-height: 1.75; }
+.np-hero h1 { font-size: clamp(42px, 5.1vw, 68px); letter-spacing: -2.8px; line-height: 1.04; }
+.np-eyebrow, .np-kicker { font-size: 11px; letter-spacing: 1.25px; }
+.np-section-head h2, .np-faq-inner h2 { line-height: 1.25; }
+.np-section-head p { font-size: 14px; line-height: 1.7; }
+.np-count { font-size: 12px; }
+.np-product-brand { font-size: 11px; }
+.np-product-info h3 { font-size: 15px; line-height: 1.45; min-height: 44px; }
+.np-product-price { font-size: 19px; }
+.np-demo-tag { font-size: 11px; }
+.np-product-foot span, .np-product-foot a { font-size: 11px; }
+.np-price-updated { font-size: 13px; line-height: 1.5; }
+.np-api-note b { font-size: 13px; }
+.np-api-note p { font-size: 13px; line-height: 1.6; }
+.np-price-table { min-width: 700px; }
+.np-price-table th { font-size: 12px; padding: 16px; }
+.np-price-table td { font-size: 14px; padding: 16px; }
+.np-model-cell b { font-size: 14px; }
+.np-model-cell small { font-size: 12px; }
+.np-price-cell { font-size: 16px; }
+.np-emi-cell { font-size: 13px; }
+.np-table-link { font-size: 12px; }
+.np-disclaimer, .np-terms-note { font-size: 11px; line-height: 1.7; }
+.np-emi-copy>p { font-size: 15px; line-height: 1.75; }
+.np-emi-benefits { font-size: 13px; }
+.np-calc-top span { font-size: 11px; }
+.np-calc-top b { font-size: 18px; }
+.np-field-label { font-size: 13px; }
+.np-calc-select { font-size: 14px; height: 44px; }
+.np-calc-row b { font-size: 14px; }
+.np-calc-row b small { font-size: 12px; }
+.np-range-labels { font-size: 11px; }
+.np-tenures button { font-size: 12px; padding: 11px 5px; }
+.np-calc-result span { font-size: 12px; }
+.np-calc-result small { font-size: 11px; }
+.np-calc-disclaimer { font-size: 11px; line-height: 1.65; }
+.np-emi-option>p { font-size: 14px; line-height: 1.7; }
+.np-option-kicker { font-size: 10px; }
+.np-emi-option ol li b { font-size: 13px; }
+.np-emi-option ol li span { font-size: 12px; line-height: 1.6; }
+.np-bank-panel>b { font-size: 13px; }
+.np-bank-panel>p { font-size: 12px; }
+.np-bank-chips span { font-size: 11px; }
+.np-finance-note span { font-size: 12px; }
+.np-emi-contact { font-size: 12px; }
+.np-emi-bottom-note p { font-size: 12px; line-height: 1.7; }
+.np-model-guide-grid h3, .np-exchange-aside h3 { font-size: 17px; }
+.np-model-guide-grid p, .np-exchange-steps p, .np-exchange-aside li { font-size: 13px; line-height: 1.7; }
+.np-model-guide-grid a { font-size: 12px; }
+.np-comparison-note { font-size: 13px; line-height: 1.7; }
+.np-exchange-steps b { font-size: 14px; }
+.np-exchange-caveat { font-size: 11px; line-height: 1.7; }
+.np-guide-grid b { font-size: 14px; }
+.np-guide-grid p { font-size: 13px; line-height: 1.7; }
+.np-seo-intro p, .np-seo-columns p, .np-seo-callout p { font-size: 15px; line-height: 1.8; }
+.np-seo-columns h3, .np-seo-callout h3 { font-size: 17px; }
+.np-seo-disclaimer { font-size: 12px; line-height: 1.7; }
+.np-faq-inner>div:first-child>p { font-size: 14px; line-height: 1.75; }
+.np-faq-inner>div:first-child>a { font-size: 12px; }
+.np-faq-list summary { font-size: 15px; line-height: 1.5; }
+.np-faq-list details p { font-size: 14px; line-height: 1.8; }
+.np-last-cta p { font-size: 13px; line-height: 1.7; }
+.np-light-btn { font-size: 12px; }
+.np-footer>p, .np-footer>div { font-size: 12px; }
+.np-footer>small { font-size: 11px; line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .np-hero { grid-template-columns: 1fr; gap: 18px; padding: 30px 6% 26px; }
+  .np-hero h1 { font-size: clamp(38px, 8vw, 52px); letter-spacing: -2px; }
+  .np-hero-copy>p { font-size: 15px; line-height: 1.7; }
+  .np-hero-visual { height: 220px; }
+  .np-hero-meta { display: flex; font-size: 11px; }
+  .np-section-head h2 { font-size: 26px; }
+  .np-section-head p { font-size: 13px; }
+  .np-product-info h3 { font-size: 14px; min-height: 42px; }
+  .np-product-price { font-size: 17px; }
+  .np-product-foot span, .np-product-foot a { font-size: 10px; }
+  .np-emi-copy h2 { font-size: 35px; }
+  .np-emi-copy>p { font-size: 14px; }
+  .np-steps b, .np-guide-grid b { font-size: 13px; }
+  .np-steps p, .np-guide-grid p { font-size: 12px; line-height: 1.65; }
+  .np-faq-list summary { font-size: 14px; }
+  .np-faq-list details p { font-size: 13px; }
+}
+@media (max-width: 600px) {
+  .np-topline { font-size: 10px; }
+  .np-hero { display: block; padding: 25px 7% 22px; }
+  .np-hero h1 { font-size: clamp(36px, 9vw, 44px); letter-spacing: -1.8px; }
+  .np-hero-copy>p { font-size: 14px; }
+  .np-hero-visual { display: none; }
+  .np-hero-actions .np-primary, .np-hero-actions .np-secondary { font-size: 12px; }
+  .np-hero-meta { font-size: 10px; }
+  .np-trust b { font-size: 11px; }
+  .np-trust small { font-size: 10px; }
+  .np-section-head h2 { font-size: 23px; }
+  .np-section-head p { font-size: 12px; }
+  .np-count { font-size: 10px; }
+  .np-product-info { padding: 12px; }
+  .np-product-info h3 { font-size: 13px; }
+  .np-product-price { font-size: 16px; }
+  .np-product-foot span, .np-product-foot a { font-size: 9px; }
+  .np-family-tabs button { font-size: 12px; }
+  .np-search input, .np-sort select { font-size: 12px; }
+  .np-emi-band { padding: 26px 18px; }
+  .np-emi-option>p { font-size: 13px; }
+  .np-emi-option ol li b { font-size: 13px; }
+  .np-emi-option ol li span { font-size: 12px; }
+  .np-bank-chips span { font-size: 10px; }
+  .np-emi-bottom-note p { font-size: 11px; }
+  .np-model-guide-grid p, .np-exchange-steps p, .np-exchange-aside li { font-size: 12px; }
+  .np-guide-grid b { font-size: 12px; }
+  .np-guide-grid p { font-size: 11px; }
+  .np-seo-intro p, .np-seo-columns p, .np-seo-callout p { font-size: 13px; }
+  .np-seo-disclaimer { font-size: 11px; }
+  .np-faq-inner h2 { font-size: 27px; }
+  .np-faq-list summary { font-size: 13px; }
+  .np-faq-list details p { font-size: 12px; }
+  .np-last-cta p { font-size: 12px; }
+  .np-footer>p, .np-footer>div { font-size: 11px; }
+}
