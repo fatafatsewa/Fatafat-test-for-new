@@ -108,12 +108,6 @@ export default function NothingBrandClient() {
   const [mobileNav, setMobileNav] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   const [showAll, setShowAll] = useState(false);
-  const latestPriceUpdate = useMemo(() => {
-    if (isDemo) return "";
-    const dates = products.map(productPriceUpdatedAt).filter(Boolean).sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
-    return dates[0] || "";
-  }, [products, isDemo]);
-
   useEffect(() => {
     let active = true;
     fetch("/api/catalog")
@@ -126,13 +120,12 @@ export default function NothingBrandClient() {
           setProducts(all);
           setApiMessage("");
         } else {
-          setProducts(demoProducts);
-          setIsDemo(true);
-          setApiMessage("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers.");
+          setProducts([]);
+          setApiMessage("The live product catalogue is currently unavailable. Please check again shortly.");
         }
       })
       .catch((error) => {
-        if (active) { setProducts(demoProducts); setIsDemo(true); setApiMessage("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers."); }
+        if (active) { setProducts([]); setApiMessage("The live product catalogue is currently unavailable. Please check again shortly."); }
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -292,7 +285,7 @@ export default function NothingBrandClient() {
                     <td><a className="np-model-link" href={"#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i))}><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></span></a></td>
                     <td className="np-price-cell">{money(price)}</td>
                     <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={detailUrl(p)}>{isDemo ? "View Full Details" : "View Full Details"} <ArrowUpRight size={14}/></a></td>
+                    <td><a className="np-table-link" href={detailUrl(p)}>View Full Details <ArrowUpRight size={14}/></a></td>
                   </tr>;
                 }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
