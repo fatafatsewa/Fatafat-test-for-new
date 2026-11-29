@@ -165,6 +165,9 @@ export default function NothingBrandClient() {
   const principal = selectedPrice * (1 - downPayment / 100);
   const monthly = tenure > 0 ? principal / tenure : 0;
   const startingPrice = products.map(productPrice).filter((p) => p > 0).sort((a, b) => a - b)[0];
+  const detailUrl = (p: Product) => p.source_url || (p.products_slug
+    ? "https://fatafatsewa.com/product-detail/" + encodeURIComponent(String(p.products_slug))
+    : "https://fatafatsewa.com");
   const displayed = showAll ? visibleProducts : visibleProducts.slice(0, 8);
   const itemListSchema = {
     "@context": "https://schema.org",
@@ -187,9 +190,6 @@ export default function NothingBrandClient() {
     const id = String(p.products_id || p.products_slug || productName(p));
     setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
   };
-  const detailUrl = (p: Product) => p.source_url || (p.products_slug
-    ? "https://fatafatsewa.com/product-detail/" + encodeURIComponent(String(p.products_slug))
-    : "https://fatafatsewa.com");
   const banksNote = "Bank eligibility, available tenure, interest, processing fees and other charges vary by product and card. Confirm the final terms before purchase.";
 
   return (
