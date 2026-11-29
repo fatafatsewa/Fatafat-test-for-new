@@ -107,6 +107,7 @@ export default function ProductDetailPage() {
   return <main className="pdp-shell">
     <style jsx global>{`
       
+.pdp-demo-phone img{width:min(100%,420px);height:390px;object-fit:contain}.pdp-demo-phone{display:grid;justify-items:center;gap:10px;color:#8994a5;font-size:10px;text-align:center}
 .pdp-demo-notice{margin:14px 0;padding:10px 12px;border:1px solid #f4d7c2;background:#fff8f2;color:#9a4b1c;border-radius:7px;font-size:10px;line-height:1.5}
 .pdp-demo-phone{display:grid;justify-items:center;gap:14px;color:#8994a5;font-size:10px;text-align:center}
 .pdp-phone-frame{width:205px;height:390px;border:7px solid #20242b;border-radius:30px;background:linear-gradient(145deg,#f3f4f5,#dfe2e5);position:relative;box-shadow:18px 20px 35px #101b3525}
@@ -165,7 +166,7 @@ export default function ProductDetailPage() {
       <div className="pdp-crumb"><a href="/">Home</a> <ChevronRight size={12} style={{display:"inline"}}/> <a href="/brand/nothing-phone-price-in-nepal">Nothing phones</a> <ChevronRight size={12} style={{display:"inline"}}/> {name}</div>
       <section className="pdp-main">
         <div className="pdp-gallery">
-          {image ? <img src={image} alt={name}/> : <div className="pdp-demo-phone" role="img" aria-label={name + " illustrative demo product image"}><div className="pdp-phone-frame"><span className="pdp-camera one"/><span className="pdp-camera two"/><span className="pdp-camera three"/><span className="pdp-glyph">|||</span><b>NOTHING</b></div><small>Illustrative demo image · not an official product photograph</small></div>}
+          {image ? <img src={image} alt={name}/> : <div className="pdp-demo-phone"><img src="/images/nothing-demo-phone.svg" alt={name + " illustrative demo image, not official product photography"}/><small>Illustrative demo image · not an official product photograph</small></div>}
           <button className={"pdp-wish " + (saved ? "active" : "")} onClick={() => setSaved(!saved)} aria-label="Save product"><Heart fill={saved ? "currentColor" : "none"} size={19}/></button>
         </div>
         <div className="pdp-info">
