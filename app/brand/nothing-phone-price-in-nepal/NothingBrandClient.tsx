@@ -183,7 +183,7 @@ export default function NothingBrandClient() {
             <a className="np-secondary" href="#emi">Calculate EMI</a>
           </div>
           <div className="np-hero-meta">
-            <span><Check size={15}/> Live catalogue prices</span>
+            <span><Check size={15}/> {isDemo ? "Sample catalogue prices" : "Live catalogue prices"}</span>
             <span><Check size={15}/> EMI estimate tool</span>
           </div>
         </div>
@@ -209,7 +209,7 @@ export default function NothingBrandClient() {
 
       <section className="np-section" id="price-list">
         <div className="np-section-head">
-          <div><span className="np-kicker">{isDemo ? "DEMO PRODUCT CATALOGUE" : "LIVE PRODUCT CATALOGUE"}</span><h2>Nothing Phone price list in Nepal</h2><p>Compare current Nothing and CMF models available in the Fatafat Sewa catalogue.</p></div>
+          <div><span className="np-kicker">{isDemo ? "DEMO PRODUCT CATALOGUE" : "LIVE PRODUCT CATALOGUE"}</span><h2>Nothing Phone price list in Nepal</h2><p>{isDemo ? "Explore an illustrative sample of Nothing and CMF models. Prices are for layout demonstration only." : "Compare Nothing and CMF models currently listed in the Fatafat Sewa catalogue."}</p></div>
           <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
         </div>
         {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>{isDemo ? "Demo preview data" : "Catalogue connection"}</b><p>{apiMessage}</p></div></div>}
@@ -321,6 +321,29 @@ export default function NothingBrandClient() {
           <article><span className="np-guide-num">03</span><b>Battery & charging</b><p>Check battery capacity, charging speed and the charger included with the product.</p></article>
           <article><span className="np-guide-num">04</span><b>Software support</b><p>Review the software version and update commitment for the exact model.</p></article>
         </div>
+      </section>
+
+
+      <section className="np-section np-seo-content" id="about-nothing">
+        <div className="np-section-head">
+          <div><span className="np-kicker">BRAND & BUYING GUIDE</span><h2>Explore Nothing phones in Nepal</h2><p>A practical guide to the Nothing and CMF smartphone range, pricing and shopping considerations.</p></div>
+        </div>
+        <div className="np-seo-intro">
+          <p>Nothing is a consumer technology brand known for a distinctive design language, clean-looking software and products that stand apart from conventional smartphone styling. Its phones combine everyday essentials—display, cameras, performance, battery life and connectivity—with a recognisable exterior design. If you are researching <strong>Nothing Phone price in Nepal</strong>, compare the exact model and memory configuration rather than choosing by model name alone.</p>
+          <p>This Fatafat Sewa brand page brings Nothing smartphones and selected CMF models together in one place. Use the price list above to compare the sample or catalogue listings, then review product details for the precise RAM, storage, colour, warranty and availability. The product range and prices shown in this preview are demonstration content until connected to verified live inventory.</p>
+        </div>
+        <div className="np-seo-columns">
+          <article><h3>Nothing Phone series</h3><p>Nothing-branded phones are designed for people who want a distinctive-looking device for communication, photography, entertainment and daily productivity. Compare the processor generation, display quality, camera combination, battery capacity, charging support and software-update policy. Higher memory or storage variants may cost more, so compare like-for-like configurations when checking prices in Nepal.</p></article>
+          <article><h3>CMF phones</h3><p>CMF is part of the wider Nothing product family and offers a separate design approach. CMF models are worth comparing when shopping within a specific budget. Check each model's specifications and included accessories before deciding; features and compatibility differ from one phone to another.</p></article>
+          <article><h3>What affects the price in Nepal?</h3><p>The final retail price can vary by model, RAM and storage, colour, stock status, import and distribution channel, seller promotion and warranty terms. A price seen in a sample table is not a confirmed selling price. Before ordering, verify today's price, stock and what is included in the box.</p></article>
+          <article><h3>Choosing the right model</h3><p>For smooth everyday use, compare the chipset and RAM. For photos and video, review camera hardware and sample results. For long days away from a charger, compare battery capacity and charging speed. If you keep many apps, photos and videos, choose storage with room to grow. Check network compatibility and software support for the exact regional variant.</p></article>
+        </div>
+        <div className="np-seo-callout">
+          <h3>Why shop with Fatafat Sewa?</h3>
+          <p>Fatafat Sewa helps customers compare gadgets and explore flexible ways to pay. Depending on the product and current programme, eligible customers may be able to enquire about bank-card EMI, an exchange for an old phone and delivery options across Nepal. EMI is not automatic: participating banks, eligible cards, down payment, tenure, processing fees and approval conditions can vary. Confirm the terms for your selected phone before making a payment.</p>
+          <p>Ready to compare more devices? Browse <a href="https://fatafatsewa.com/category/mobile-phones">mobile phones</a>, explore <a href="https://fatafatsewa.com">Fatafat Sewa's product catalogue</a>, or <a href="https://fatafatsewa.com/contact-us">contact the team</a> to ask about a specific model. The EMI estimator above is a simple illustration, not a bank quotation or a promise of approval.</p>
+        </div>
+        <p className="np-seo-disclaimer">{isDemo ? "Demo notice: product names, variants and NPR amounts on this preview are illustrative sample data. They are not live inventory, official Nothing pricing or confirmed Fatafat Sewa offers." : "Prices and availability can change. Confirm the product listing, variant, warranty and final payable amount before ordering."}</p>
       </section>
 
       <section className="np-faq-section" id="faqs">
