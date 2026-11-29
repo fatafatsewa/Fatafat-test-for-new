@@ -300,13 +300,43 @@ export default function NothingBrandClient() {
       </section>
 
       <section className="np-section np-process" id="how-to-buy">
-        <div className="np-section-head"><div><span className="np-kicker">SIMPLE PURCHASE JOURNEY</span><h2>How to buy a Nothing Phone on EMI</h2><p>Check your product and bank eligibility before confirming the order.</p></div></div>
-        <div className="np-steps">
-          <div><span>01</span><Smartphone/><b>Choose your phone</b><p>Compare models and select the variant you want.</p></div>
-          <div><span>02</span><CreditCard/><b>Check EMI eligibility</b><p>Review the bank and tenure options available for that product.</p></div>
-          <div><span>03</span><ShieldCheck/><b>Complete verification</b><p>Follow the payment and verification instructions provided.</p></div>
-          <div><span>04</span><PackageCheck/><b>Receive your order</b><p>Confirm delivery coverage and receive your purchase.</p></div>
+        <div className="np-section-head"><div><span className="np-kicker">FLEXIBLE PAYMENT OPTIONS</span><h2>How EMI works at Fatafat Sewa</h2><p>Choose the payment route that suits you. All applications and card transactions are subject to provider and bank approval.</p></div></div>
+        <div className="np-emi-options">
+          <article className="np-emi-option np-card-option">
+            <div className="np-option-icon"><CreditCard size={23}/></div>
+            <span className="np-option-kicker">OPTION 01 · BANK CREDIT CARD</span>
+            <h3>EMI with a credit card</h3>
+            <p>Already have an eligible credit card? Select a supported bank and available tenure for your chosen phone.</p>
+            <ol>
+              <li><b>Choose your phone</b><span>Select the model and variant you want.</span></li>
+              <li><b>Check your card</b><span>Confirm that your bank card and product are eligible.</span></li>
+              <li><b>Select a tenure</b><span>Choose an available EMI period and review the final payable amount.</span></li>
+              <li><b>Complete payment</b><span>Follow the bank's transaction and conversion instructions.</span></li>
+            </ol>
+            <div className="np-bank-panel">
+              <b>Bank partners to check</b>
+              <p>Availability can vary by card, product and tenure.</p>
+              <div className="np-bank-chips">
+                {["Nabil Bank","Himalayan Bank","Kumari Bank","Global IME Bank","NIC ASIA Bank","NMB Bank","NIMB","Laxmi Sunrise Bank","Standard Chartered","Prabhu Bank","Machhapuchchhre Bank","Citizens Bank","Prime Commercial Bank"].map((bank) => <span key={bank}>{bank}</span>)}
+              </div>
+            </div>
+          </article>
+          <article className="np-emi-option np-citizenship-option">
+            <div className="np-option-icon"><ShieldCheck size={23}/></div>
+            <span className="np-option-kicker">OPTION 02 · FINANCING APPLICATION</span>
+            <h3>EMI with citizenship</h3>
+            <p>Don't have a credit card? You can enquire about a citizenship-based financing option through Fatafat Sewa's Hulas Finserv arrangement.</p>
+            <ol>
+              <li><b>Choose your phone</b><span>Tell us the model and price you want to finance.</span></li>
+              <li><b>Submit your details</b><span>Provide your citizenship and any additional documents requested by the finance provider.</span></li>
+              <li><b>Complete verification</b><span>The provider reviews your application, eligibility and repayment terms.</span></li>
+              <li><b>Confirm your plan</b><span>Proceed only after approval and reviewing the down payment, instalments and applicable charges.</span></li>
+            </ol>
+            <div className="np-finance-note"><b>Hulas Finserv</b><span>Financing partner enquiry · Approval and terms depend on the provider's assessment.</span></div>
+            <a className="np-emi-contact" href="https://fatafatsewa.com/contact-us">Ask about citizenship EMI <ArrowRight size={15}/></a>
+          </article>
         </div>
+        <div className="np-emi-bottom-note"><ShieldCheck size={17}/><p><b>Please note:</b> Citizenship is an identification document, not automatic EMI approval. Additional documents, income or eligibility checks, down payment, fees, tenure and approval conditions may apply. Confirm the current requirements and final repayment schedule with Fatafat Sewa before applying.</p></div>
         <p className="np-terms-note">{banksNote}</p>
       </section>
 
