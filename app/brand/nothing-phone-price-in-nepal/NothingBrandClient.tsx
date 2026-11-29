@@ -161,9 +161,7 @@ export default function NothingBrandClient() {
   const principal = selectedPrice * (1 - downPayment / 100);
   const monthly = tenure > 0 ? principal / tenure : 0;
   const startingPrice = products.map(productPrice).filter((p) => p > 0).sort((a, b) => a - b)[0];
-  const detailUrl = (p: Product) => p.products_slug
-    ? "https://fatafatsewa.com/product-detail/" + encodeURIComponent(String(p.products_slug))
-    : "#price-list";
+  const detailUrl = (p: Product) => "/product/" + encodeURIComponent(String(p.products_id || p.products_slug || productName(p)));
   const displayed = showAll ? visibleProducts : visibleProducts.slice(0, 8);
   const itemListSchema = {
     "@context": "https://schema.org",
