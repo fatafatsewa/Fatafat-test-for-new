@@ -55,11 +55,19 @@ export default function ProductDetailPage() {
     return () => { active = false; };
   }, []);
 
-  const product = useMemo(() => products.find((item) =>
-    String(item.products_id || "") === productId ||
-    String(item.products_slug || "") === productId ||
-    String(item.slug || "") === productId
-  ), [products, productId]);
+  const product = useMemo(() => {
+    const liveProduct = products.find((item) =>
+      String(item.products_id || "") === productId ||
+      String(item.products_slug || "") === productId ||
+      String(item.slug || "") === productId
+    );
+    if (liveProduct) return liveProduct;
+    return fallbackProducts.find((item) =>
+      String(item.products_id || "") === productId ||
+      String(item.products_slug || "") === productId ||
+      String(item.slug || "") === productId
+    );
+  }, [products, productId]);
 
   const name = textValue(product?.products_name || product?.name) || "Product";
   const variants = product?.variants || [];
