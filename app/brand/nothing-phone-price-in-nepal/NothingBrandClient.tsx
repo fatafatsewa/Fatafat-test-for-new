@@ -80,7 +80,8 @@ const faqs = [
 export default function NothingBrandClient() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [apiMessage, setApiMessage] = useState("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers.");\n  const [isDemo, setIsDemo] = useState(true);
+  const [apiMessage, setApiMessage] = useState("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers.");
+  const [isDemo, setIsDemo] = useState(true);
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("all");
   const [sort, setSort] = useState("featured");
