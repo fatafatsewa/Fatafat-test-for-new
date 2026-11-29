@@ -1,0 +1,328 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight,
+  CreditCard, Filter, Heart, Menu, PackageCheck, RefreshCw, Search,
+  ShieldCheck, Smartphone, Truck, Wallet, X
+} from "lucide-react";
+
+type Product = {
+  products_id?: number | string;
+  products_name?: string;
+  name?: string;
+  products_price?: number | string;
+  price?: number | string;
+  discount_price?: number | string;
+  products_image?: string;
+  image?: string;
+  products_slug?: string;
+  manufacturers_name?: string;
+  products_model?: string;
+  products_type?: number | string;
+  defaultStock?: number | string;
+  [key: string]: unknown;
+};
+
+const IMAGE_BASE = process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "https://fatafatsewa.com/";
+const money = (value: unknown) => {
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount > 0
+    ? "Rs. " + Math.round(amount).toLocaleString("en-IN")
+    : "Price on request";
+};
+const productPrice = (p: Product) => Number(p.discount_price || p.products_price || p.price || 0);
+const productName = (p: Product) => String(p.products_name || p.name || "Nothing product");
+const productImage = (p: Product) => {
+  const path = String(p.products_image || p.image || "");
+  if (!path) return "";
+  return /^https?:\/\//i.test(path) ? path : IMAGE_BASE.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
+};
+const isBrandProduct = (p: Product) =>
+  /\b(nothing|cmf)\b/i.test([p.manufacturers_name, p.products_name, p.name, p.products_model].filter(Boolean).join(" "));
+
+const faqs = [
+  {
+    q: "What is the price of Nothing Phone in Nepal?",
+    a: "Nothing Phone prices depend on the model, storage variant and current availability. The live product list on this page uses the Fatafat Sewa product catalogue; check the product card for the latest listed price."
+  },
+  {
+    q: "Can I buy Nothing Phone on EMI in Nepal?",
+    a: "EMI may be available on eligible products through supported bank credit cards. Available banks, tenure, down payment and charges depend on the selected product and your card eligibility. Confirm the exact plan at checkout before placing an order."
+  },
+  {
+    q: "Which EMI tenures can I choose?",
+    a: "The calculator lets you estimate 3, 6, 9 or 18 monthly instalments. It is an illustrative calculation; the actual tenure options and final payable amount are the ones confirmed for your product and bank."
+  },
+  {
+    q: "Can I exchange my old phone for a Nothing Phone?",
+    a: "You can enquire about the Fatafat Sewa mobile exchange service. Exchange eligibility and valuation depend on the old phone's model, condition and verification."
+  },
+  {
+    q: "Does Fatafat Sewa deliver Nothing Phones outside Kathmandu?",
+    a: "Fatafat Sewa offers delivery across Nepal, subject to service coverage and product availability. Confirm the delivery details when ordering."
+  },
+  {
+    q: "Are CMF phones included on this page?",
+    a: "Yes. This page groups Nothing and CMF smartphones so you can compare the available models in one place."
+  }
+];
+
+export default function NothingBrandClient() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [apiMessage, setApiMessage] = useState("");
+  const [query, setQuery] = useState("");
+  const [family, setFamily] = useState("all");
+  const [sort, setSort] = useState("featured");
+  const [selectedId, setSelectedId] = useState("");
+  const [tenure, setTenure] = useState(18);
+  const [downPayment, setDownPayment] = useState(20);
+  const [mobileNav, setMobileNav] = useState(false);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/catalog")
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "The product catalogue could not be loaded.");
+        if (!active) return;
+        const all = Array.isArray(data.products) ? data.products as Product[] : [];
+        setProducts(all.filter(isBrandProduct));
+        if (!data.configured) setApiMessage("Live product prices will appear after the Laravel catalogue credentials are configured in the test project.");
+        else if (data.message && !all.length) setApiMessage(data.message);
+        else if (!all.some(isBrandProduct)) setApiMessage("The live catalogue is connected, but no Nothing or CMF products were returned.");
+      })
+      .catch((error) => {
+        if (active) setApiMessage(error instanceof Error ? error.message : "The catalogue is temporarily unavailable.");
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const visibleProducts = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    let list = products.filter((p) => {
+      const name = productName(p).toLowerCase();
+      const model = String(p.products_model || "").toLowerCase();
+      const familyMatch = family === "all" || (family === "cmf" ? /\bcmf\b/i.test(name + " " + model) : /\bnothing\b/i.test(name + " " + model));
+      return familyMatch && (!term || (name + " " + model).includes(term));
+    });
+    if (sort === "low") list = [...list].sort((a, b) => productPrice(a) - productPrice(b));
+    if (sort === "high") list = [...list].sort((a, b) => productPrice(b) - productPrice(a));
+    if (sort === "name") list = [...list].sort((a, b) => productName(a).localeCompare(productName(b)));
+    return list;
+  }, [products, query, family, sort]);
+
+  useEffect(() => {
+    if (visibleProducts.length && !visibleProducts.some((p) => String(p.products_id || p.products_slug) === selectedId)) {
+      setSelectedId(String(visibleProducts[0].products_id || visibleProducts[0].products_slug || ""));
+    }
+  }, [visibleProducts, selectedId]);
+
+  const selectedProduct = visibleProducts.find((p) => String(p.products_id || p.products_slug || "") === selectedId) || visibleProducts[0];
+  const selectedPrice = selectedProduct ? productPrice(selectedProduct) : 0;
+  const principal = selectedPrice * (1 - downPayment / 100);
+  const monthly = tenure > 0 ? principal / tenure : 0;
+  const startingPrice = products.map(productPrice).filter((p) => p > 0).sort((a, b) => a - b)[0];
+  const displayed = showAll ? visibleProducts : visibleProducts.slice(0, 8);
+
+  const toggleSaved = (p: Product) => {
+    const id = String(p.products_id || p.products_slug || productName(p));
+    setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
+  };
+  const detailUrl = (p: Product) => p.products_slug
+    ? "https://fatafatsewa.com/product-detail/" + encodeURIComponent(String(p.products_slug))
+    : "https://fatafatsewa.com";
+  const banksNote = "Bank eligibility, available tenure, interest, processing fees and other charges vary by product and card. Confirm the final terms before purchase.";
+
+  return (
+    <main className="np-page">
+      <div className="np-topline">Free delivery across Nepal <span>•</span> Flexible EMI options <span>•</span> Genuine products</div>
+      <header className="np-header">
+        <a className="np-logo" href="https://fatafatsewa.com" aria-label="Fatafat Sewa home">
+          <span className="np-logo-mark">f</span><span>fatafat<span>sewa</span><small>SHOP SMART. PAY EASY.</small></span>
+        </a>
+        <nav className={mobileNav ? "np-nav np-nav-open" : "np-nav"}>
+          <a href="#price-list" onClick={() => setMobileNav(false)}>Price list</a>
+          <a href="#emi" onClick={() => setMobileNav(false)}>EMI options</a>
+          <a href="#exchange" onClick={() => setMobileNav(false)}>Exchange</a>
+          <a href="#faqs" onClick={() => setMobileNav(false)}>FAQs</a>
+        </nav>
+        <div className="np-header-actions">
+          <a className="np-wishlist" href="#products" aria-label="Saved products"><Heart size={18}/><span>{saved.length}</span></a>
+          <a className="np-shop-btn" href="#products">Shop phones <ArrowUpRight size={16}/></a>
+          <button className="np-menu" onClick={() => setMobileNav(!mobileNav)} aria-label="Toggle navigation">{mobileNav ? <X/> : <Menu/>}</button>
+        </div>
+      </header>
+
+      <section className="np-hero">
+        <div className="np-hero-copy">
+          <div className="np-eyebrow"><span/> NOTHING × CMF COLLECTION</div>
+          <h1>Nothing Phone<br/><em>Price in Nepal.</em></h1>
+          <p>Explore Nothing and CMF smartphones, compare available models and check current prices. Find your next phone with convenient shopping and eligible EMI options from Fatafat Sewa.</p>
+          <div className="np-hero-actions">
+            <a className="np-primary" href="#price-list">Explore phones <ArrowRight size={17}/></a>
+            <a className="np-secondary" href="#emi">Calculate EMI</a>
+          </div>
+          <div className="np-hero-meta">
+            <span><Check size={15}/> Live catalogue prices</span>
+            <span><Check size={15}/> EMI estimate tool</span>
+          </div>
+        </div>
+        <div className="np-hero-visual">
+          <div className="np-visual-orb"/>
+          <div className="np-glyph">✳</div>
+          {products[0] && productImage(products[0]) ? (
+            <img className="np-hero-product" src={productImage(products[0])} alt={productName(products[0])} />
+          ) : (
+            <div className="np-phone-art"><div className="np-phone-camera"/><div className="np-phone-glyph">◉</div><span>NOTHING</span></div>
+          )}
+          <div className="np-float-card"><b>{products.length || "—"}</b><span>models listed</span></div>
+          <div className="np-float-label">DESIGNED TO STAND OUT</div>
+        </div>
+      </section>
+
+      <section className="np-trust">
+        <div><Truck/><span><b>Delivery across Nepal</b><small>Coverage-dependent</small></span></div>
+        <div><CreditCard/><span><b>Eligible EMI plans</b><small>Bank and card conditions apply</small></span></div>
+        <div><RefreshCw/><span><b>Exchange enquiry</b><small>Old phone valuation</small></span></div>
+        <div><ShieldCheck/><span><b>Shopping support</b><small>Help when you need it</small></span></div>
+      </section>
+
+      <section className="np-section" id="price-list">
+        <div className="np-section-head">
+          <div><span className="np-kicker">LIVE PRODUCT CATALOGUE</span><h2>Nothing Phone price list in Nepal</h2><p>Compare current Nothing and CMF models available in the Fatafat Sewa catalogue.</p></div>
+          <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
+        </div>
+        {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>Catalogue connection</b><p>{apiMessage}</p></div></div>}
+        <div className="np-toolbar">
+          <div className="np-family-tabs" role="group" aria-label="Filter by brand">
+            <button className={family === "all" ? "active" : ""} onClick={() => setFamily("all")}>All phones</button>
+            <button className={family === "nothing" ? "active" : ""} onClick={() => setFamily("nothing")}>Nothing</button>
+            <button className={family === "cmf" ? "active" : ""} onClick={() => setFamily("cmf")}>CMF</button>
+          </div>
+          <div className="np-tools-right">
+            <label className="np-search"><Search size={16}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search model or variant"/></label>
+            <label className="np-sort"><Filter size={15}/><select value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option></select><ChevronDown size={14}/></label>
+          </div>
+        </div>
+
+        <div className="np-price-table-wrap">
+          <table className="np-price-table">
+            <thead><tr><th>Model</th><th>Price in Nepal</th><th>Indicative 18-month EMI*</th><th/></tr></thead>
+            <tbody>
+              {loading ? <tr><td colSpan={4} className="np-table-state">Loading live Nothing and CMF prices…</td></tr> :
+                visibleProducts.length ? visibleProducts.map((p, i) => {
+                  const price = productPrice(p);
+                  const monthlyEstimate = price > 0 ? price / 18 : 0;
+                  return <tr key={String(p.products_id || p.products_slug || i)}>
+                    <td><div className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></div></td>
+                    <td className="np-price-cell">{money(price)}</td>
+                    <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
+                    <td><a className="np-table-link" href={detailUrl(p)}>View <ArrowUpRight size={14}/></a></td>
+                  </tr>;
+                }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p className="np-disclaimer">*18-month figure is a simple price ÷ 18 illustration before down payment, bank fees or interest. Actual EMI availability and payable amount depend on the selected product and eligible bank card.</p>
+      </section>
+
+      <section className="np-section np-products" id="products">
+        <div className="np-section-head">
+          <div><span className="np-kicker">FIND YOUR NEXT PHONE</span><h2>Shop Nothing & CMF phones</h2><p>Open a product to see its details, availability and purchase options.</p></div>
+          <span className="np-count">{visibleProducts.length} results</span>
+        </div>
+        {loading ? <div className="np-product-grid">{[1,2,3,4].map((n) => <div className="np-skeleton" key={n}/>)}</div> :
+          displayed.length ? <div className="np-product-grid">{displayed.map((p, i) => {
+            const id = String(p.products_id || p.products_slug || i);
+            const image = productImage(p);
+            const price = productPrice(p);
+            return <article className="np-product-card" key={id}>
+              <div className="np-product-image">
+                {image ? <img src={image} alt={productName(p)} loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }}/> : <div className="np-product-placeholder"><Smartphone size={42}/><span>NOTHING</span></div>}
+                <button className={saved.includes(id) ? "np-save saved" : "np-save"} onClick={() => toggleSaved(p)} aria-label="Save product"><Heart size={17} fill={saved.includes(id) ? "currentColor" : "none"}/></button>
+                <span className="np-product-badge">{/\bcmf\b/i.test(productName(p)) ? "CMF" : "NOTHING"}</span>
+              </div>
+              <div className="np-product-info">
+                <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
+                <h3>{productName(p)}</h3>
+                <div className="np-product-price">{money(price)}</div>
+                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>View details <ArrowRight size={14}/></a></div>
+              </div>
+            </article>;
+          })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
+        {visibleProducts.length > 8 && <button className="np-show-more" onClick={() => setShowAll(!showAll)}>{showAll ? "Show fewer" : "Show all " + visibleProducts.length + " models"} <ChevronDown size={16}/></button>}
+      </section>
+
+      <section className="np-emi-band" id="emi">
+        <div className="np-emi-copy">
+          <span className="np-kicker np-kicker-light">PLAN YOUR PURCHASE</span>
+          <h2>Estimate your<br/><em>monthly EMI.</em></h2>
+          <p>Choose a Nothing or CMF phone, set a down payment and explore an indicative monthly instalment.</p>
+          <div className="np-emi-benefits"><span><Check size={15}/> 3, 6, 9 and 18-month estimates</span><span><Check size={15}/> Adjustable down payment</span></div>
+        </div>
+        <div className="np-calculator">
+          <div className="np-calc-top"><div><span>EMI ESTIMATOR</span><b>Build your payment plan</b></div><Wallet size={23}/></div>
+          <label className="np-field-label">Choose your phone</label>
+          <select className="np-calc-select" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
+            {visibleProducts.map((p, i) => <option key={String(p.products_id || p.products_slug || i)} value={String(p.products_id || p.products_slug || "")}>{productName(p)} — {money(productPrice(p))}</option>)}
+          </select>
+          <div className="np-calc-row"><label className="np-field-label">Down payment</label><b>{downPayment}% <small>({money(selectedPrice * downPayment / 100)})</small></b></div>
+          <input className="np-range" type="range" min="0" max="50" step="5" value={downPayment} onChange={(e) => setDownPayment(Number(e.target.value))} aria-label="Down payment percentage"/>
+          <div className="np-range-labels"><span>0%</span><span>50%</span></div>
+          <label className="np-field-label">Installment duration</label>
+          <div className="np-tenures">{[3,6,9,18].map((n) => <button key={n} className={tenure === n ? "selected" : ""} onClick={() => setTenure(n)}>{n} months</button>)}</div>
+          <div className="np-calc-result"><span>Estimated monthly payment</span><strong>{selectedPrice > 0 ? money(monthly) : "—"}</strong><small>Estimated financed amount: {money(principal)}</small></div>
+          <p className="np-calc-disclaimer">Illustrative 0% interest calculation only. This is not a bank quote or approval. {banksNote}</p>
+        </div>
+      </section>
+
+      <section className="np-section np-process" id="how-to-buy">
+        <div className="np-section-head"><div><span className="np-kicker">SIMPLE PURCHASE JOURNEY</span><h2>How to buy a Nothing Phone on EMI</h2><p>Check your product and bank eligibility before confirming the order.</p></div></div>
+        <div className="np-steps">
+          <div><span>01</span><Smartphone/><b>Choose your phone</b><p>Compare models and select the variant you want.</p></div>
+          <div><span>02</span><CreditCard/><b>Check EMI eligibility</b><p>Review the bank and tenure options available for that product.</p></div>
+          <div><span>03</span><ShieldCheck/><b>Complete verification</b><p>Follow the payment and verification instructions provided.</p></div>
+          <div><span>04</span><PackageCheck/><b>Receive your order</b><p>Confirm delivery coverage and receive your purchase.</p></div>
+        </div>
+        <p className="np-terms-note">{banksNote}</p>
+      </section>
+
+      <section className="np-exchange" id="exchange">
+        <div className="np-exchange-icon"><RefreshCw size={28}/></div>
+        <div><span className="np-kicker">UPGRADE WITH YOUR OLD PHONE</span><h2>Thinking about switching to Nothing?</h2><p>Ask Fatafat Sewa about the exchange process and the valuation of your current phone.</p></div>
+        <a href="https://fatafatsewa.com/contact-us" className="np-primary">Enquire about exchange <ArrowRight size={16}/></a>
+      </section>
+
+      <section className="np-section np-buying">
+        <div className="np-section-head"><div><span className="np-kicker">BEFORE YOU DECIDE</span><h2>How to choose a Nothing phone</h2><p>Compare the features that matter most to your everyday use.</p></div></div>
+        <div className="np-guide-grid">
+          <article><span className="np-guide-num">01</span><b>Performance</b><p>Compare the chipset, RAM and storage for the apps, games and multitasking you use.</p></article>
+          <article><span className="np-guide-num">02</span><b>Camera</b><p>Look at camera hardware, video features and independent sample results for your use.</p></article>
+          <article><span className="np-guide-num">03</span><b>Battery & charging</b><p>Check battery capacity, charging speed and the charger included with the product.</p></article>
+          <article><span className="np-guide-num">04</span><b>Software support</b><p>Review the software version and update commitment for the exact model.</p></article>
+        </div>
+      </section>
+
+      <section className="np-faq-section" id="faqs">
+        <div className="np-faq-inner">
+          <div><span className="np-kicker">NEED TO KNOW?</span><h2>Frequently asked<br/>questions.</h2><p>Quick answers about Nothing phones, prices and EMI at Fatafat Sewa.</p><a href="https://fatafatsewa.com/contact-us">Still have a question? Contact us <ArrowUpRight size={15}/></a></div>
+          <div className="np-faq-list">{faqs.map((faq, i) => <details key={faq.q} open={i === 0}><summary>{faq.q}<ChevronDown size={18}/></summary><p>{faq.a}</p></details>)}</div>
+        </div>
+      </section>
+
+      <section className="np-last-cta"><div><span className="np-kicker np-kicker-light">YOUR NEXT PHONE IS CLOSER</span><h2>Find your Nothing.<br/>Make it yours.</h2><p>Compare the live catalogue and choose the phone that fits your needs.</p></div><a href="#price-list" className="np-light-btn">Browse Nothing phones <ArrowUpRight size={17}/></a></section>
+
+      <footer className="np-footer">
+        <a className="np-logo" href="https://fatafatsewa.com"><span className="np-logo-mark">f</span><span>fatafat<span>sewa</span><small>SHOP SMART. PAY EASY.</small></span></a>
+        <p>Making quality products accessible to all.</p>
+        <div><a href="https://fatafatsewa.com">Fatafat Sewa</a><a href="https://fatafatsewa.com/contact-us">Contact</a><a href="#price-list">Nothing Phone prices</a></div>
+        <small>© {new Date().getFullYear()} Fatafat Sewa Private Limited. Product prices and availability may change.</small>
+      </footer>
+    </main>
+  );
+}
