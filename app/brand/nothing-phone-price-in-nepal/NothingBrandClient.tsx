@@ -175,9 +175,10 @@ export default function NothingBrandClient() {
 
       <section className="np-hero">
         <div className="np-hero-copy">
+          <div className="np-brand-lockup" aria-label="Nothing brand"><span className="np-dotmark" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></span><span className="np-wordmark">NOTHING</span></div>
           <div className="np-eyebrow"><span/> NOTHING × CMF COLLECTION</div>
-          <h1>Nothing Phone<br/><em>Price in Nepal.</em></h1>
-          <p>Compare Nothing and CMF phones, see product prices and explore eligible EMI options at Fatafat Sewa.</p>
+          <h1>Different by<br/><em>design.</em></h1>
+          <p>Explore Nothing and CMF phones in Nepal. Compare models, check prices and find flexible EMI options with Fatafat Sewa.</p>
           <div className="np-hero-actions">
             <a className="np-primary" href="#price-list">Explore phones <ArrowRight size={17}/></a>
             <a className="np-secondary" href="#emi">Calculate EMI</a>
