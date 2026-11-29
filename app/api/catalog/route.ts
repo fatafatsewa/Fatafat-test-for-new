@@ -18,7 +18,7 @@ export async function GET() {
     "consumer-device-id": process.env.FATAFAT_CONSUMER_DEVICE_ID || "web-storefront",
     "consumer-ip": process.env.FATAFAT_CONSUMER_IP || "127.0.0.1",
   };
-  const endpoint = base.replace(/\\/$/, "");
+  const endpoint = base.replace(/\/+$/, "");
   const common = { language_id: Number(process.env.FATAFAT_LANGUAGE_ID || 1), currency_code: "NPR", type: "new" };
   try {
     const categoryResponse = await fetch(endpoint + "/allcategories", {
