@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Check, ChevronRight, CreditCard, Heart, Minus, Plus, RefreshCw, ShieldCheck, ShoppingBag, Smartphone, Truck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronRight, CreditCard, Gift, Heart, MessageSquare, Minus, Plus, RefreshCw, ShieldCheck, ShoppingBag, Smartphone, Star, Truck, Zap } from "lucide-react";
 
 type Product = {
   variants?: { label: string; price: number }[];
@@ -23,22 +23,21 @@ const fallbackProducts: Product[] = [
   { products_id: "nothing-4b", products_name: "Nothing Phone 4b", products_price: 64999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 64999 }] },
   { products_id: "nothing-4a", products_name: "Nothing Phone 4a", products_price: 69999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 69999 }, { label: "8GB / 256GB", price: 79999 }, { label: "12GB / 256GB", price: 83999 }] },
   { products_id: "nothing-4a-pro", products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "12GB / 256GB", price: 109999 }] },
-  { products_id: "nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "16GB / 512GB", price: 109999 }] },
+  { products_id: "nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "16GB / 512GB", price: 109999 }] }
 ];
 
-
 const demoContent: Record<string, { description: string; specs: [string,string][]; highlights: string[] }> = {
-  "nothing-3a-lite": { description: "Demo description for the Nothing Phone 3a Lite product page. Compare the listed configuration, review payment estimates and enquire about exchange and delivery. Exact regional specifications, warranty and stock must be verified before purchase.", specs: [["Model","Nothing Phone 3a Lite (demo listing)"],["RAM / Storage","8GB / 128GB (demo listing)"],["Display","Replace with verified official specification"],["Processor","Replace with verified official specification"],["Rear camera","Replace with verified official specification"],["Front camera","Replace with verified official specification"],["Battery","Replace with verified official specification"],["Charging","Replace with verified official specification"],["Software","Confirm current version and update policy"],["Network","Confirm Nepal network compatibility"],["Warranty","Confirm seller / distributor warranty"]], highlights:["Model and memory configuration overview","Illustrative monthly EMI calculator","Old-phone exchange enquiry","Delivery information for Nepal","Warranty and regional-variant checklist","Official specifications pending verification"] },
-  "nothing-4b": { description: "Demo description for the Nothing Phone 4b product page. Review the demo configuration, estimate monthly payments and enquire about exchanging an eligible old phone. Confirm exact Nepal-market specifications, warranty and availability before ordering.", specs: [["Model","Nothing Phone 4b (demo listing)"],["RAM / Storage","8GB / 128GB (demo listing)"],["Display","Replace with verified official specification"],["Processor","Replace with verified official specification"],["Rear camera","Replace with verified official specification"],["Front camera","Replace with verified official specification"],["Battery","Replace with verified official specification"],["Charging","Replace with verified official specification"],["Software","Confirm current version and update policy"],["Network","Confirm Nepal network compatibility"],["Warranty","Confirm seller / distributor warranty"]], highlights:["Model and memory configuration overview","Illustrative monthly EMI calculator","Old-phone exchange enquiry","Delivery information for Nepal","Warranty and regional-variant checklist","Official specifications pending verification"] },
-  "nothing-4a": { description: "Demo description for the Nothing Phone 4a product page. Select a memory configuration, review its listed price and estimate monthly instalments. You can also enquire about an old-phone exchange and delivery. Verify official specifications and current stock before purchase.", specs: [["Model","Nothing Phone 4a (demo listing)"],["RAM / Storage","Choose a listed variant above"],["Display","Replace with verified official specification"],["Processor","Replace with verified official specification"],["Rear camera","Replace with verified official specification"],["Front camera","Replace with verified official specification"],["Battery","Replace with verified official specification"],["Charging","Replace with verified official specification"],["Software","Confirm current version and update policy"],["Network","Confirm Nepal network compatibility"],["Warranty","Confirm seller / distributor warranty"]], highlights:["Multiple memory configurations in this demo","Price changes with selected variant","Adjustable EMI estimate","Old-phone exchange enquiry","Delivery information for Nepal","Official specifications pending verification"] },
-  "nothing-4a-pro": { description: "Demo description for the Nothing Phone 4a Pro product page. Review the demo memory configuration, estimate monthly payments and enquire about exchange and delivery. Replace all placeholders with verified official details for the exact Nepal-market variant before publishing a live offer.", specs: [["Model","Nothing Phone 4a Pro (demo listing)"],["RAM / Storage","12GB / 256GB (demo listing)"],["Display","Replace with verified official specification"],["Processor","Replace with verified official specification"],["Rear camera","Replace with verified official specification"],["Front camera","Replace with verified official specification"],["Battery","Replace with verified official specification"],["Charging","Replace with verified official specification"],["Software","Confirm current version and update policy"],["Network","Confirm Nepal network compatibility"],["Warranty","Confirm seller / distributor warranty"]], highlights:["Model and memory configuration overview","Illustrative monthly EMI calculator","Old-phone exchange enquiry","Delivery information for Nepal","Warranty and regional-variant checklist","Official specifications pending verification"] },
-  "nothing-3": { description: "Demo description for the Nothing Phone 3 product page. Explore the product layout, memory configuration, EMI estimator, exchange enquiry and delivery information. Confirm the exact device specifications, Nepal warranty and current stock before ordering.", specs: [["Model","Nothing Phone 3 (demo listing)"],["RAM / Storage","16GB / 512GB (demo listing)"],["Display","Replace with verified official specification"],["Processor","Replace with verified official specification"],["Rear camera","Replace with verified official specification"],["Front camera","Replace with verified official specification"],["Battery","Replace with verified official specification"],["Charging","Replace with verified official specification"],["Software","Confirm current version and update policy"],["Network","Confirm Nepal network compatibility"],["Warranty","Confirm seller / distributor warranty"]], highlights:["Model and memory configuration overview","Illustrative monthly EMI calculator","Old-phone exchange enquiry","Delivery information for Nepal","Warranty and regional-variant checklist","Official specifications pending verification"] }
+  "nothing-3a-lite": { description: "A demo product detail listing for Nothing Phone 3a Lite. Review the listed memory configuration, explore payment estimates and contact Fatafat Sewa to confirm the exact Nepal-market model, official specifications, warranty and stock.", specs: [["Model","Nothing Phone 3a Lite (demo listing)"],["RAM / Storage","8GB / 128GB (demo listing)"],["Display","Official specification to be verified"],["Processor","Official specification to be verified"],["Rear camera","Official specification to be verified"],["Front camera","Official specification to be verified"],["Battery","Official specification to be verified"],["Charging","Official specification to be verified"],["Software","Confirm current version"],["Warranty","Confirm Nepal warranty"]], highlights:["8GB RAM and 128GB storage demo variant","Monthly EMI estimate calculator","Old-phone exchange enquiry","Delivery enquiry across Nepal","Warranty and authenticity checklist","Official specifications pending verification"] },
+  "nothing-4b": { description: "A demo product detail listing for Nothing Phone 4b. Review the listed memory configuration, explore payment estimates and contact Fatafat Sewa to confirm the exact Nepal-market model, official specifications, warranty and stock.", specs: [["Model","Nothing Phone 4b (demo listing)"],["RAM / Storage","8GB / 128GB (demo listing)"],["Display","Official specification to be verified"],["Processor","Official specification to be verified"],["Rear camera","Official specification to be verified"],["Front camera","Official specification to be verified"],["Battery","Official specification to be verified"],["Charging","Official specification to be verified"],["Software","Confirm current version"],["Warranty","Confirm Nepal warranty"]], highlights:["8GB RAM and 128GB storage demo variant","Monthly EMI estimate calculator","Old-phone exchange enquiry","Delivery enquiry across Nepal","Warranty and authenticity checklist","Official specifications pending verification"] },
+  "nothing-4a": { description: "A demo product detail listing for Nothing Phone 4a. Select a listed memory configuration, compare its price and estimate monthly payments. Contact Fatafat Sewa to confirm official specifications, warranty and current availability.", specs: [["Model","Nothing Phone 4a (demo listing)"],["RAM / Storage","Select a variant above"],["Display","Official specification to be verified"],["Processor","Official specification to be verified"],["Rear camera","Official specification to be verified"],["Front camera","Official specification to be verified"],["Battery","Official specification to be verified"],["Charging","Official specification to be verified"],["Software","Confirm current version"],["Warranty","Confirm Nepal warranty"]], highlights:["Choose from multiple demo memory variants","Price updates with selected variant","Monthly EMI estimate calculator","Old-phone exchange enquiry","Delivery enquiry across Nepal","Official specifications pending verification"] },
+  "nothing-4a-pro": { description: "A demo product detail listing for Nothing Phone 4a Pro. Review the listed memory configuration, explore payment estimates and contact Fatafat Sewa to confirm the exact Nepal-market model, official specifications, warranty and stock.", specs: [["Model","Nothing Phone 4a Pro (demo listing)"],["RAM / Storage","12GB / 256GB (demo listing)"],["Display","Official specification to be verified"],["Processor","Official specification to be verified"],["Rear camera","Official specification to be verified"],["Front camera","Official specification to be verified"],["Battery","Official specification to be verified"],["Charging","Official specification to be verified"],["Software","Confirm current version"],["Warranty","Confirm Nepal warranty"]], highlights:["12GB RAM and 256GB storage demo variant","Monthly EMI estimate calculator","Old-phone exchange enquiry","Delivery enquiry across Nepal","Warranty and authenticity checklist","Official specifications pending verification"] },
+  "nothing-3": { description: "A demo product detail listing for Nothing Phone 3. Review the listed memory configuration, explore payment estimates and contact Fatafat Sewa to confirm the exact Nepal-market model, official specifications, warranty and stock.", specs: [["Model","Nothing Phone 3 (demo listing)"],["RAM / Storage","16GB / 512GB (demo listing)"],["Display","Official specification to be verified"],["Processor","Official specification to be verified"],["Rear camera","Official specification to be verified"],["Front camera","Official specification to be verified"],["Battery","Official specification to be verified"],["Charging","Official specification to be verified"],["Software","Confirm current version"],["Warranty","Confirm Nepal warranty"]], highlights:["16GB RAM and 512GB storage demo variant","Monthly EMI estimate calculator","Old-phone exchange enquiry","Delivery enquiry across Nepal","Warranty and authenticity checklist","Official specifications pending verification"] }
 };
 
 const money = (value: number) => "Rs. " + Math.round(value).toLocaleString("en-IN");
 const textValue = (value: unknown) => typeof value === "string" || typeof value === "number" ? String(value) : "";
 
-export default function ProductDetailPage() {
+export default function ProductDetailClient() {
   const params = useParams<{ id: string }>();
   const productId = decodeURIComponent(String(params.id || ""));
   const [products, setProducts] = useState<Product[]>([]);
@@ -50,156 +49,140 @@ export default function ProductDetailPage() {
   const [added, setAdded] = useState(false);
   const [saved, setSaved] = useState(false);
   const [variantIndex, setVariantIndex] = useState(0);
+  const [reviewName, setReviewName] = useState("");
+  const [reviewText, setReviewText] = useState("");
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewNotice, setReviewNotice] = useState("");
 
   useEffect(() => {
     let active = true;
-    fetch("/api/catalog")
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.message || "Unable to load the product catalogue.");
-        if (active) setProducts(Array.isArray(data.products) ? data.products : []);
-      })
-      .catch((err) => { if (active) setError(err instanceof Error ? err.message : "Product catalogue is unavailable."); })
-      .finally(() => { if (active) setLoading(false); });
+    fetch("/api/catalog").then(async (response) => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "Unable to load the product catalogue.");
+      if (active) setProducts(Array.isArray(data.products) ? data.products : []);
+    }).catch((err) => {
+      if (active) setError(err instanceof Error ? err.message : "Product catalogue is unavailable.");
+    }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
-  const product = useMemo(() => {
-    const liveProduct = products.find((item) =>
-      String(item.products_id || "") === productId ||
-      String(item.products_slug || "") === productId ||
-      String(item.slug || "") === productId
-    );
-    if (liveProduct) return liveProduct;
-    return fallbackProducts.find((item) =>
-      String(item.products_id || "") === productId ||
-      String(item.products_slug || "") === productId ||
-      String(item.slug || "") === productId
-    );
-  }, [products, productId]);
+  const product = useMemo(() => products.find((item) =>
+    String(item.products_id || "") === productId ||
+    String(item.products_slug || "") === productId ||
+    String(item.slug || "") === productId
+  ) || fallbackProducts.find((item) => String(item.products_id || "") === productId), [products, productId]);
 
   const name = textValue(product?.products_name || product?.name) || "Product";
   const variants = product?.variants || [];
   const price = Number(variants[variantIndex]?.price || product?.products_price || product?.price || 0);
   const rawImage = textValue(product?.products_image || product?.image);
   const image = rawImage ? (rawImage.startsWith("http") ? rawImage : (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "https://fatafatsewa.com/") + rawImage.replace(/^\//, "")) : "";
+  const demo = demoContent[productId];
   const financed = price * (1 - downPayment / 100);
   const monthly = tenure > 0 ? financed / tenure : 0;
-  const demo = demoContent[productId];
   const description = textValue(product?.products_description || product?.description).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || demo?.description || "Product details will be updated when verified catalogue information is available.";
-  const excluded = new Set(["products_id","products_name","name","products_price","price","products_image","image","products_description","description","products_slug","slug"]);
-  const specs = product ? Object.entries(product).filter(([key, value]) => !excluded.has(key) && value !== null && value !== "" && typeof value !== "object" && !key.startsWith("_")).slice(0, 12) : [];
+  const specs = demo?.specs || (product ? Object.entries(product).filter(([key, value]) => !["products_id","products_name","name","products_price","price","products_image","image","products_description","description","products_slug","slug"].includes(key) && value !== null && value !== "" && typeof value !== "object" && !key.startsWith("_")).slice(0, 12).map(([k,v]) => [k.replace(/^products_/, "").replace(/_/g," "), textValue(v)] as [string,string]) : []);
+  const sku = textValue(product?.products_model || product?.sku || product?.products_id || productId);
 
   const addToCart = () => {
-    const cart = typeof window !== "undefined" ? JSON.parse(window.localStorage.getItem("fatafat-cart") || "[]") : [];
+    const cart = JSON.parse(window.localStorage.getItem("fatafat-cart") || "[]");
     const id = String(product?.products_id || productId);
     const existing = cart.find((item: { id: string }) => item.id === id);
-    const next = existing
-      ? cart.map((item: { id: string; quantity: number }) => item.id === id ? { ...item, quantity: item.quantity + quantity } : item)
-      : [...cart, { id, name, price, image, quantity }];
+    const next = existing ? cart.map((item: { id: string; quantity: number }) => item.id === id ? { ...item, quantity: item.quantity + quantity } : item) : [...cart, { id, name, price, image, quantity }];
     window.localStorage.setItem("fatafat-cart", JSON.stringify(next));
     setAdded(true);
   };
 
-  if (loading) return <main className="pdp-shell"><div className="pdp-loading">Loading product details…</div></main>;
-  if (!product) return <main className="pdp-shell"><a className="pdp-back" href="/"><ArrowLeft size={17}/> Back to shop</a><div className="pdp-not-found"><Smartphone size={42}/><h1>Product not found</h1><p>{error || "This product may no longer be available in the live catalogue."}</p><a className="pdp-primary" href="/">Browse products</a></div></main>;
+  const submitReview = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setReviewNotice("Thanks! Review submission is a demo in this preview; connect the review API to publish customer reviews.");
+  };
 
-  return <main className="pdp-shell">
+  if (loading) return <main className="shop"><div className="loading">Preparing your product page…</div></main>;
+  if (!product) return <main className="shop"><a href="/" className="back"><ArrowLeft size={16}/> Back to shop</a><div className="notfound"><Smartphone size={42}/><h1>Product not found</h1><p>{error || "This product is not available in the preview catalogue."}</p><a href="/brand/nothing-phone-price-in-nepal">Browse Nothing phones</a></div></main>;
+
+  return <main className="shop">
     <style jsx global>{`
-      
-.pdp-demo-phone img{width:min(100%,420px);height:390px;object-fit:contain}.pdp-demo-phone{display:grid;justify-items:center;gap:10px;color:#8994a5;font-size:10px;text-align:center}
-.pdp-demo-notice{margin:14px 0;padding:10px 12px;border:1px solid #f4d7c2;background:#fff8f2;color:#9a4b1c;border-radius:7px;font-size:10px;line-height:1.5}
-.pdp-demo-phone{display:grid;justify-items:center;gap:14px;color:#8994a5;font-size:10px;text-align:center}
-.pdp-phone-frame{width:205px;height:390px;border:7px solid #20242b;border-radius:30px;background:linear-gradient(145deg,#f3f4f5,#dfe2e5);position:relative;box-shadow:18px 20px 35px #101b3525}
-.pdp-camera{position:absolute;width:43px;height:43px;border:6px solid #30343a;border-radius:50%;background:radial-gradient(circle,#131820 0 38%,#9ba2a8 41% 55%,#20252b 58%)}
-.pdp-camera.one{top:23px;left:22px}.pdp-camera.two{top:77px;left:22px}.pdp-camera.three{top:23px;left:77px;width:23px;height:23px;border-width:4px}
-.pdp-glyph{position:absolute;top:150px;left:50%;transform:translateX(-50%);font-size:55px;letter-spacing:8px;color:#fff;text-shadow:0 0 2px #999}
-.pdp-phone-frame b{position:absolute;bottom:22px;left:0;right:0;font-size:9px;letter-spacing:4px;color:#6b737b}
-.pdp-highlights{margin-top:24px}.pdp-highlights ul{padding-left:19px;display:grid;grid-template-columns:1fr 1fr;gap:10px;color:#526078;font-size:12px;line-height:1.6}
-.pdp-buying{margin-top:24px}.pdp-buy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}.pdp-buy-grid article{border:1px solid #edf0f4;border-radius:9px;padding:18px}.pdp-buy-grid svg{color:#f36b21}.pdp-buy-grid h3{font-size:14px;color:#17223b}.pdp-buy-grid p,.pdp-buy-grid a{font-size:11px;line-height:1.7;color:#69758a}
-.pdp-faq{margin-top:24px}.pdp-faq details{border-top:1px solid #edf0f4;padding:14px 0}.pdp-faq summary{font-size:13px;font-weight:700;color:#26344d;cursor:pointer}.pdp-faq p{font-size:12px;line-height:1.7;color:#69758a}
-
-.pdp-mobile-buy{display:none}.pdp-shell{min-height:100vh;background:#fff;color:#17223b;font-family:Arial,sans-serif}
-      .pdp-top{background:#101b35;color:#e4eaf4;text-align:center;padding:9px 12px;font-size:11px}
-      .pdp-header{height:72px;border-bottom:1px solid #e9edf3;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1160px)/2),5%);gap:16px}
-      .pdp-brand{font-size:21px;font-weight:800;color:#101b35;letter-spacing:-1px}.pdp-brand span{color:#f36b21}
-      .pdp-back{display:inline-flex;align-items:center;gap:8px;color:#68758a;font-size:13px;text-decoration:none}
-      .pdp-wrap{max-width:1160px;margin:auto;padding:28px 20px 70px}
-      .pdp-crumb{font-size:11px;color:#8994a5;margin:0 0 24px}.pdp-crumb a{color:#69758a;text-decoration:none}
-      .pdp-main{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
-      .pdp-gallery{background:#f7f8fa;border:1px solid #edf0f4;border-radius:14px;min-height:470px;display:grid;place-items:center;position:relative;padding:35px}
-      .pdp-gallery img{width:100%;height:390px;object-fit:contain}
-      .pdp-img-placeholder{color:#b8c1ce;display:grid;place-items:center;gap:12px}
-      .pdp-wish{position:absolute;right:18px;top:18px;width:42px;height:42px;border:1px solid #e8ebf0;background:#fff;border-radius:50%;display:grid;place-items:center;color:#69758a}
-      .pdp-wish.active{color:#f36b21}
-      .pdp-info{padding:8px 0}.pdp-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#f36b21}
-      .pdp-info h1{font-size:32px;line-height:1.2;letter-spacing:-1px;color:#101b35;margin:12px 0}
-      .pdp-sub{font-size:13px;line-height:1.7;color:#758196;margin:0 0 22px}
-      .pdp-price{font-size:29px;font-weight:800;color:#101b35}.pdp-variant-picker{margin:18px 0}.pdp-variant-picker>b{display:block;font-size:12px;margin-bottom:10px}.pdp-variant-picker>div{display:flex;gap:8px;flex-wrap:wrap}.pdp-variant-picker button{border:1px solid #e2e7ee;background:#fff;color:#344158;border-radius:7px;padding:10px 12px;font-size:11px}.pdp-variant-picker button.selected{border:1.5px solid #f36b21;background:#fff6f0;color:#c95112;font-weight:700}.pdp-stock{display:inline-flex;align-items:center;gap:6px;color:#21865a;font-size:11px;margin:12px 0 20px}
-      .pdp-rule{height:1px;background:#edf0f4;margin:20px 0}
-      .pdp-qty-row{display:flex;align-items:center;justify-content:space-between;margin:18px 0}.pdp-qty-row b{font-size:12px}
-      .pdp-qty{display:flex;align-items:center;border:1px solid #e5e9ef;border-radius:7px;overflow:hidden}.pdp-qty button{width:34px;height:34px;border:0;background:#f8f9fb;color:#26344d}.pdp-qty span{width:38px;text-align:center;font-size:12px;font-weight:700}
-      .pdp-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pdp-primary,.pdp-secondary{height:48px;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
-      .pdp-primary{border:0;background:#f36b21;color:white}.pdp-secondary{border:1px solid #101b35;background:white;color:#101b35}
-      .pdp-added{margin-top:12px;background:#edf8f1;color:#21734b;padding:11px 13px;border-radius:7px;font-size:12px}
-      .pdp-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
-      .pdp-benefit{border:1px solid #edf0f4;border-radius:8px;padding:12px 9px;display:flex;align-items:center;gap:8px;color:#f36b21}
-      .pdp-benefit b{display:block;color:#27354c;font-size:10px}.pdp-benefit small{display:block;color:#8994a5;font-size:9px;margin-top:3px}
-      .pdp-emi{margin-top:42px;border:1px solid #e9edf3;border-radius:12px;padding:24px;background:#fbfcfd}
-      .pdp-section-title{font-size:20px;color:#101b35;margin:0 0 7px}.pdp-muted{font-size:12px;color:#7b8799;line-height:1.6;margin:0 0 20px}
-      .pdp-field{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:15px 0;font-size:12px;color:#39465c}
-      .pdp-field select{border:1px solid #e1e6ed;border-radius:6px;padding:9px;background:white;color:#27354c}
-      .pdp-range{width:100%;accent-color:#f36b21}
-      .pdp-emi-result{background:#101b35;color:#fff;border-radius:9px;padding:17px;margin-top:20px}
-      .pdp-emi-result small{font-size:10px;color:#c4cede}.pdp-emi-result strong{display:block;font-size:25px;margin:5px 0}
-      .pdp-disclaimer{font-size:10px;color:#8893a4;line-height:1.6;margin:12px 0 0}
-      .pdp-lower{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:45px}
-      .pdp-panel{border:1px solid #e9edf3;border-radius:12px;padding:24px}.pdp-panel h2{font-size:19px;color:#101b35;margin:0 0 16px}
-      .pdp-desc{font-size:13px;line-height:1.8;color:#69758a}
-      .pdp-spec{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.pdp-spec div{padding:11px 0;border-bottom:1px solid #edf0f4;min-width:0}.pdp-spec small{display:block;font-size:9px;color:#929cac;text-transform:capitalize;margin-bottom:5px}.pdp-spec b{font-size:11px;color:#354258;overflow-wrap:anywhere}
-      .pdp-loading,.pdp-not-found{max-width:700px;margin:100px auto;text-align:center;color:#69758a;padding:25px}.pdp-not-found h1{color:#101b35}.pdp-not-found p{font-size:13px}
-      @media(max-width:760px){.pdp-mobile-buy{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e9edf3;padding:10px 15px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;box-shadow:0 -8px 25px #101b3510}.pdp-mobile-buy small{display:block;font-size:9px;color:#8994a5}.pdp-mobile-buy b{font-size:16px;color:#101b35}.pdp-mobile-buy button{border:0;background:#f36b21;color:white;border-radius:7px;padding:12px 18px;font-weight:700;font-size:12px;display:flex;align-items:center;gap:8px}.pdp-wrap{padding-bottom:100px}.pdp-header{height:62px}.pdp-wrap{padding:20px 15px 45px}.pdp-main,.pdp-lower{grid-template-columns:1fr;gap:25px}.pdp-gallery{min-height:330px;padding:20px}.pdp-gallery img{height:290px}.pdp-info h1{font-size:27px}.pdp-benefits{gap:6px}.pdp-benefit{padding:10px 6px}.pdp-benefit svg{width:16px}.pdp-benefit b{font-size:9px}.pdp-benefit small{font-size:8px}.pdp-emi,.pdp-panel{padding:18px}.pdp-buy-grid{grid-template-columns:1fr}.pdp-highlights ul{grid-template-columns:1fr}.pdp-spec{grid-template-columns:1fr 1fr}}
+      .shop{--ink:#111827;--muted:#687386;--orange:#f36b21;--line:#e8ebf0;min-height:100vh;background:#f7f8fa;color:var(--ink);font-family:Arial, sans-serif;padding-bottom:90px}
+      .promo{background:#111b32;color:#f6f7fb;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:.15px}
+      .head{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1240px)/2),4.5%)}
+      .logo{font-weight:900;font-size:22px;letter-spacing:-1px;color:#111b32;text-decoration:none}.logo em{font-style:normal;color:var(--orange)}
+      .back{display:flex;align-items:center;gap:7px;color:#69758a;text-decoration:none;font-size:12px}
+      .wrap{max-width:1240px;margin:auto;padding:22px 22px 70px}
+      .crumb{font-size:11px;color:#929baa;margin:0 0 20px}.crumb a{color:#69758a;text-decoration:none}
+      .product{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:34px;align-items:start}
+      .visual{position:sticky;top:18px;background:linear-gradient(145deg,#fff,#eef1f5);border:1px solid var(--line);border-radius:20px;min-height:570px;display:grid;place-items:center;overflow:hidden}
+      .visual img{width:100%;height:510px;object-fit:contain;padding:24px}
+      .visual .demoimg{width:min(76%,430px);height:500px;object-fit:contain}
+      .demo-tag{position:absolute;left:18px;top:18px;background:#fff;border:1px solid #e8ebf0;border-radius:30px;padding:8px 12px;color:#9a4b1c;font-size:9px;font-weight:800;letter-spacing:.5px}
+      .wish{position:absolute;right:18px;top:18px;width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:50%;display:grid;place-items:center;color:#647084;cursor:pointer}.wish.on{color:#ed4f63}
+      .gallery-note{position:absolute;bottom:14px;left:12px;right:12px;text-align:center;color:#929baa;font-size:9px}
+      .details{background:#fff;border:1px solid var(--line);border-radius:20px;padding:27px}
+      .brandline{display:flex;align-items:center;gap:8px;color:var(--orange);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+      .details h1{font-size:34px;line-height:1.12;letter-spacing:-1.3px;margin:13px 0 9px;color:#111b32}
+      .ratingline{display:flex;align-items:center;gap:8px;font-size:11px;color:#788397}.stars{color:#f5a623;display:flex;gap:2px}.sku{margin-left:auto;color:#8b95a5;font-size:10px}
+      .short{font-size:12px;line-height:1.7;color:#707b8e;margin:17px 0}
+      .pricebox{background:#fff8f3;border:1px solid #ffeadc;border-radius:13px;padding:15px 17px;margin:17px 0}
+      .price{font-size:29px;font-weight:900;color:#111b32;letter-spacing:-.7px}.pricehint{font-size:10px;color:#9b6a4b;margin-top:4px}
+      .variant-title{font-size:11px;font-weight:800;margin:18px 0 9px}.variants{display:flex;gap:8px;flex-wrap:wrap}.variant{padding:10px 12px;border:1px solid #e0e5ec;background:#fff;border-radius:9px;color:#4c586d;font-size:10px;cursor:pointer}.variant.active{border:1.5px solid var(--orange);background:#fff7f1;color:#bd4b12;font-weight:800}
+      .gift{display:flex;align-items:center;gap:12px;border:1px dashed #f3b27e;background:#fffaf5;border-radius:12px;padding:13px;margin:18px 0}.gifticon{width:39px;height:39px;border-radius:10px;background:#ffeadb;color:#ed6a21;display:grid;place-items:center;flex-shrink:0}.gift b{font-size:11px;color:#874115;display:block}.gift small{font-size:9px;color:#9d755c;line-height:1.5}
+      .buyrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.primary,.secondary{height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none}.primary{border:0;background:var(--orange);color:white;box-shadow:0 7px 16px #f36b2133}.secondary{border:1px solid #111b32;color:#111b32;background:#fff}
+      .added{background:#edfaf2;color:#21734b;border-radius:8px;padding:10px;margin-top:10px;font-size:11px}
+      .assurances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.assurance{display:flex;gap:7px;align-items:center;padding:10px 8px;border:1px solid #edf0f4;border-radius:10px;color:var(--orange)}.assurance b{display:block;color:#334057;font-size:9px}.assurance small{display:block;color:#929baa;font-size:8px;margin-top:3px}
+      .quick{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:17px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.sectionhead h2{font-size:17px;margin:0;color:#111b32}.sectionhead a{font-size:10px;color:var(--orange);text-decoration:none;font-weight:700}
+      .quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.qspec{background:#f7f8fa;border-radius:9px;padding:12px 8px;min-width:0}.qspec small{display:block;color:#8a95a6;font-size:9px;margin-bottom:6px}.qspec b{font-size:10px;color:#344057;overflow-wrap:anywhere}
+      .promoactions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.actioncard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start}.actionicon{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#fff0e7;color:var(--orange);display:grid;place-items:center}.actioncard h3{margin:0 0 7px;font-size:14px;color:#17223b}.actioncard p{margin:0 0 10px;color:#778296;font-size:10px;line-height:1.65}.actioncard a{font-size:10px;font-weight:800;color:var(--orange);text-decoration:none}
+      .emi{margin-top:24px;background:#111b32;color:#fff;border-radius:18px;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}.eyebrow{font-size:9px;color:#ffad7a;font-weight:800;letter-spacing:1.4px}.emi h2{font-size:22px;margin:9px 0}.emi p{font-size:11px;color:#c4ccda;line-height:1.7;margin:0}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;margin:12px 0;color:#e2e7ef}.field select{background:#26324a;border:1px solid #46516a;border-radius:8px;padding:9px;color:white}.range{width:100%;accent-color:#ff8a4c}.result{background:#26324a;border:1px solid #46516a;border-radius:12px;padding:16px;margin-top:14px}.result small{font-size:9px;color:#c4ccda}.result strong{display:block;font-size:27px;margin:5px 0;color:#fff}.disclaimer{font-size:9px;color:#aab4c4;line-height:1.6;margin-top:10px}
+      .below{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.panel h2{font-size:18px;color:#111b32;margin:0 0 14px}.desc{font-size:12px;line-height:1.8;color:#6d788b}.speclist{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.speclist div{border-bottom:1px solid #edf0f4;padding:11px 0}.speclist small{display:block;font-size:9px;color:#8e98a7;text-transform:capitalize;margin-bottom:5px}.speclist b{font-size:10px;color:#344057}
+      .reviews{margin-top:24px}.reviewintro{display:flex;align-items:center;gap:12px;background:#f8f9fb;padding:14px;border-radius:12px;margin-bottom:15px}.reviewintro strong{font-size:24px;color:#111b32}.reviewintro span{font-size:10px;color:#7d8899}.reviewform{display:grid;gap:10px;margin-top:15px}.reviewform input,.reviewform textarea{width:100%;border:1px solid #e2e7ee;border-radius:9px;padding:12px;font:inherit;font-size:11px}.reviewform textarea{min-height:90px;resize:vertical}.ratingpick{display:flex;gap:5px;color:#f5a623}.ratingpick button{border:0;background:none;color:inherit;padding:2px;cursor:pointer}.notice{background:#fff7ef;color:#92501f;border-radius:8px;padding:10px;font-size:10px;line-height:1.5}
+      .faq{margin-top:24px}.faq details{border-top:1px solid #edf0f4;padding:14px 0}.faq summary{font-size:12px;font-weight:800;cursor:pointer;color:#26344d}.faq details p{font-size:11px;line-height:1.7;color:#6f7b8e}
+      .mobilebar{display:none}.loading,.notfound{max-width:680px;margin:100px auto;text-align:center;padding:25px;color:#687386}.notfound h1{color:#111b32}
+      @media(max-width:900px){.product{grid-template-columns:1fr;gap:16px}.visual{position:relative;top:auto;min-height:450px}.visual img,.visual .demoimg{height:420px}.details{padding:22px}.promoactions{grid-template-columns:1fr 1fr}}
+      @media(max-width:600px){.shop{padding-bottom:90px}.promo{font-size:9px}.head{height:56px;padding:0 15px}.logo{font-size:20px}.wrap{padding:14px 12px 45px}.crumb{margin-bottom:12px}.product{gap:12px}.visual{min-height:335px;border-radius:15px}.visual img,.visual .demoimg{height:310px;padding:14px}.demo-tag{top:10px;left:10px;font-size:8px;padding:6px 9px}.wish{top:10px;right:10px;width:36px;height:36px}.gallery-note{font-size:8px}.details{border-radius:15px;padding:17px}.details h1{font-size:26px;margin:9px 0}.sku{font-size:8px}.short{font-size:11px;margin:12px 0}.price{font-size:26px}.pricebox{padding:12px}.gift{margin:13px 0;padding:10px}.buyrow{gap:7px}.primary,.secondary{height:45px;font-size:11px}.assurances{gap:5px}.assurance{padding:8px 5px;gap:4px}.assurance svg{width:15px}.assurance b{font-size:8px}.assurance small{font-size:7px}.quick{padding:13px;margin-top:12px}.quickgrid{grid-template-columns:1fr 1fr}.qspec{padding:10px}.promoactions{grid-template-columns:1fr;gap:9px;margin-top:13px}.actioncard{padding:15px}.emi{grid-template-columns:1fr;gap:14px;padding:18px;margin-top:14px;border-radius:15px}.emi h2{font-size:19px}.below{grid-template-columns:1fr;gap:12px;margin-top:14px}.panel{padding:16px}.panel h2{font-size:16px}.speclist{grid-template-columns:1fr 1fr;gap:0 12px}.reviews{margin-top:14px}.mobilebar{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-top:1px solid var(--line);padding:9px 13px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #101b3514}.mobilebar small{display:block;color:#8994a5;font-size:8px}.mobilebar b{font-size:15px;color:#111b32}.mobilebar button{background:var(--orange);color:white;border:0;border-radius:9px;padding:12px 18px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:7px}.faq{margin-top:14px}}
     `}</style>
-    <div className="pdp-top">Free delivery across Nepal <span> · </span> Flexible EMI options <span> · </span> Genuine products</div>
-    <header className="pdp-header"><a href="/" className="pdp-brand">fatafat<span>sewa</span></a><a href="/" className="pdp-back"><ArrowLeft size={16}/> Continue shopping</a></header>
-    <div className="pdp-wrap">
-      <div className="pdp-crumb"><a href="/">Home</a> <ChevronRight size={12} style={{display:"inline"}}/> <a href="/brand/nothing-phone-price-in-nepal">Nothing phones</a> <ChevronRight size={12} style={{display:"inline"}}/> {name}</div>
-      <section className="pdp-main">
-        <div className="pdp-gallery">
-          {image ? <img src={image} alt={name}/> : <div className="pdp-demo-phone"><img src="/images/nothing-demo-phone.svg" alt={name + " illustrative demo image, not official product photography"}/><small>Illustrative demo image · not an official product photograph</small></div>}
-          <button className={"pdp-wish " + (saved ? "active" : "")} onClick={() => setSaved(!saved)} aria-label="Save product"><Heart fill={saved ? "currentColor" : "none"} size={19}/></button>
+    <div className="promo">FATAFAT SEWA · SHOP SMARTER · EMI OPTIONS · EXCHANGE YOUR OLD PHONE</div>
+    <header className="head"><a className="logo" href="/">fatafat<em>sewa</em></a><a className="back" href="/brand/nothing-phone-price-in-nepal"><ArrowLeft size={15}/> All Nothing phones</a></header>
+    <div className="wrap">
+      <div className="crumb"><a href="/">Home</a>　›　<a href="/brand/nothing-phone-price-in-nepal">Nothing phones</a>　›　{name}</div>
+      <section className="product">
+        <div className="visual">
+          <span className="demo-tag">{demo ? "DEMO PRODUCT VISUAL" : "PRODUCT IMAGE"}</span>
+          <button className={"wish " + (saved ? "on" : "")} onClick={() => setSaved(!saved)} aria-label="Add to wishlist"><Heart size={19} fill={saved ? "currentColor" : "none"}/></button>
+          {image ? <img src={image} alt={name}/> : <img className="demoimg" src="/images/nothing-demo-phone.svg" alt={name + " illustrative demo phone image"}/>}
+          {demo && <small className="gallery-note">Illustrative demo artwork · not official product photography</small>}
         </div>
-        <div className="pdp-info">
-          <span className="pdp-label">{textValue(product?.manufacturers_name) || "FATAFAT SEWA"} · PRODUCT DETAILS</span>
+        <div className="details">
+          <div className="brandline"><BadgeCheck size={14}/> Nothing · Mobile phone</div>
           <h1>{name}</h1>
-          <p className="pdp-sub">Explore the model, compare its configuration, estimate monthly payments and enquire about exchanging your old phone. Confirm current stock and final terms before ordering.</p>{demo && <div className="pdp-demo-notice">DEMO CONTENT — image and specification placeholders. Verify official model details before publishing.</div>}
-          <div className="pdp-price">{price > 0 ? money(price) : "Price on request"}</div>
-          {variants.length > 1 && <div className="pdp-variant-picker"><b>Choose RAM & storage</b><div>{variants.map((variant, index) => <button key={variant.label} className={variantIndex === index ? "selected" : ""} onClick={() => setVariantIndex(index)}>{variant.label}</button>)}</div></div>}
-          <div className="pdp-stock"><Check size={14}/> Genuine product · Availability confirmed before order</div>
-          <div className="pdp-rule"/>
-          <div className="pdp-qty-row"><b>Quantity</b><div className="pdp-qty"><button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity"><Minus size={14}/></button><span>{quantity}</span><button onClick={() => setQuantity(quantity + 1)} aria-label="Increase quantity"><Plus size={14}/></button></div></div>
-          <div className="pdp-actions"><button className="pdp-primary" onClick={addToCart}><ShoppingBag size={17}/> Add to cart</button><a className="pdp-secondary" href="https://fatafatsewa.com/contact-us">Enquire to buy</a></div>
-          {added && <div className="pdp-added">Added to your cart on this device. Checkout is not connected in this test storefront yet.</div>}
-          <div className="pdp-benefits">
-            <div className="pdp-benefit"><Truck size={19}/><span><b>Delivery</b><small>Across Nepal</small></span></div>
-            <div className="pdp-benefit"><CreditCard size={19}/><span><b>EMI options</b><small>Eligibility applies</small></span></div>
-            <div className="pdp-benefit"><RefreshCw size={19}/><span><b>Exchange</b><small>Ask for an estimate</small></span></div>
-          </div>
+          <div className="ratingline"><span className="stars"><Star size={13} fill="currentColor"/><Star size={13} fill="currentColor"/><Star size={13} fill="currentColor"/><Star size={13} fill="currentColor"/><Star size={13}/></span><span>No verified reviews yet</span><span className="sku">SKU: {sku}</span></div>
+          <p className="short">{description}</p>
+          {demo && <div className="notice">Preview content: listed specifications and offers are demo placeholders until verified by the product team.</div>}
+          <div className="pricebox"><div className="price">{price > 0 ? money(price) : "Price on request"}</div><div className="pricehint">Listed price · Final availability and terms confirmed before order</div></div>
+          {variants.length > 1 && <><div className="variant-title">Choose RAM & storage</div><div className="variants">{variants.map((v,i) => <button key={v.label} className={"variant " + (variantIndex === i ? "active" : "")} onClick={() => setVariantIndex(i)}>{v.label}</button>)}</div></>}
+          <div className="gift"><span className="gifticon"><Gift size={21}/></span><span><b>Special gift offers</b><small>Gift bundle area — add verified Free Wiz / accessory gift and eligibility details before making an offer live.</small></span></div>
+          <div className="buyrow"><button className="primary" onClick={addToCart}><ShoppingBag size={16}/> Add to cart</button><a className="secondary" href="https://fatafatsewa.com/contact-us"><MessageSquare size={15}/> Enquire now</a></div>
+          {added && <div className="added">Added to this device's demo cart. Checkout is not connected in this preview.</div>}
+          <div className="assurances"><div className="assurance"><Truck size={18}/><span><b>Delivery</b><small>Across Nepal*</small></span></div><div className="assurance"><ShieldCheck size={18}/><span><b>Warranty</b><small>Verify terms</small></span></div><div className="assurance"><RefreshCw size={18}/><span><b>Exchange</b><small>Old phone</small></span></div></div>
+          <div className="quick"><div className="sectionhead"><h2>Quick specifications</h2><a href="#specifications">View all specs <ArrowRight size={11} style={{display:"inline"}}/></a></div><div className="quickgrid">{specs.slice(0,4).map(([k,v]) => <div className="qspec" key={k}><small>{k}</small><b>{v}</b></div>)}</div></div>
         </div>
       </section>
-      <section className="pdp-emi" id="emi">
-        <span className="pdp-label">PLAN YOUR PAYMENT</span><h2 className="pdp-section-title">Estimate your monthly EMI</h2>
-        <p className="pdp-muted">Adjust your down payment and tenure to see an illustrative monthly estimate.</p>
-        <div className="pdp-field"><b>Down payment</b><strong>{downPayment}% · {money(price * downPayment / 100)}</strong></div>
-        <input className="pdp-range" type="range" min="0" max="80" step="5" value={downPayment} onChange={e => setDownPayment(Number(e.target.value))}/>
-        <div className="pdp-field"><b>Installment duration</b><select value={tenure} onChange={e => setTenure(Number(e.target.value))}><option value={3}>3 months</option><option value={6}>6 months</option><option value={9}>9 months</option><option value={18}>18 months</option></select></div>
-        <div className="pdp-emi-result"><small>Estimated monthly payment · 0% interest illustration</small><strong>{price > 0 ? money(monthly) : "Price unavailable"}</strong><small>Financed amount: {money(financed)}</small></div>
-        <p className="pdp-disclaimer">This is an estimate, not a bank quotation or approval. Participating banks, eligible cards, available tenures, fees and final repayment amounts depend on the selected product and provider. Confirm current terms before payment.</p>
+
+      <section className="promoactions">
+        <article className="actioncard"><span className="actionicon"><CreditCard/></span><div><h3>Apply for EMI</h3><p>Estimate monthly payments and enquire about eligible bank-card EMI plans, down payment and tenure.</p><a href="#emi">CALCULATE EMI　→</a></div></article>
+        <article className="actioncard"><span className="actionicon"><RefreshCw/></span><div><h3>Exchange your old mobile</h3><p>Tell us your old phone model and condition to request an exchange assessment.</p><a href="https://fatafatsewa.com/contact-us">REQUEST EXCHANGE　→</a></div></article>
       </section>
-      <section className="pdp-panel pdp-highlights"><h2>Key highlights</h2><ul>{(demo?.highlights || ["Product overview","Price and variant information","EMI payment estimate","Exchange enquiry","Delivery information","Warranty details to confirm"]).map((item) => <li key={item}>{item}</li>)}</ul></section><section className="pdp-panel pdp-buying" id="exchange"><span className="pdp-label">BUY WITH CONFIDENCE</span><h2>EMI, exchange and delivery</h2><div className="pdp-buy-grid"><article><CreditCard/><h3>EMI options</h3><p>Use the calculator above to estimate 3, 6, 9 or 18 monthly instalments. Bank-card eligibility, available tenure, processing fees and final payable amount must be confirmed before payment.</p></article><article><RefreshCw/><h3>Exchange your old phone</h3><p>Enquire about an exchange assessment. Final valuation depends on model, condition, functionality and ownership verification.</p><a href="https://fatafatsewa.com/contact-us">Request exchange assessment</a></article><article><Truck/><h3>Delivery across Nepal</h3><p>Delivery depends on service coverage, stock and address. Confirm delivery charges and estimated arrival time before ordering.</p><a href="https://fatafatsewa.com/contact-us">Ask about delivery</a></article><article><ShieldCheck/><h3>Warranty and authenticity</h3><p>Confirm the exact regional variant, seller warranty, distributor coverage, included accessories and invoice details before purchase.</p></article></div></section><section className="pdp-lower">
-        <article className="pdp-panel"><h2>Product description</h2><p className="pdp-desc">{description || "Detailed product description will appear here when it is provided by the Fatafat Sewa product catalogue."}</p></article>
-        <article className="pdp-panel"><h2>Product specifications</h2>{demo?.specs ? <div className="pdp-spec">{demo.specs.map(([key,value]) => <div key={key}><small>{key}</small><b>{value}</b></div>)}</div> : specs.length ? <div className="pdp-spec">{specs.map(([key,value]) => <div key={key}><small>{key.replace(/^products_/, "").replace(/_/g," ")}</small><b>{textValue(value)}</b></div>)}</div> : <p className="pdp-desc">Additional specifications will appear when verified catalogue data is available.</p>}</article>
-      </section><section className="pdp-panel pdp-faq"><h2>Frequently asked questions</h2><details><summary>Can I buy this phone on EMI in Nepal?</summary><p>Use the EMI estimator for an illustration. Actual plans depend on product, eligible card or finance provider, tenure and applicable fees.</p></details><details><summary>Can I exchange my old mobile?</summary><p>You can enquire about an exchange assessment. Final value is confirmed after checking model, condition, functionality and ownership.</p></details><details><summary>Does Fatafat Sewa deliver outside Kathmandu?</summary><p>Delivery is subject to location coverage and product availability. Confirm delivery details before ordering.</p></details><details><summary>Are these demo specifications final?</summary><p>No. This preview uses placeholders. Verify the exact Nepal-market variant and official specifications before purchase.</p></details></section>
+
+      <section className="emi" id="emi"><div><span className="eyebrow">PAY YOUR WAY</span><h2>Make it yours with monthly EMI</h2><p>Adjust your down payment and instalment duration to see an indicative monthly amount. This is a planning estimate, not a bank approval or final quotation.</p></div><div><div className="field"><b>Down payment · {downPayment}%</b><strong>{money(price * downPayment / 100)}</strong></div><input className="range" type="range" min="0" max="80" step="5" value={downPayment} onChange={e => setDownPayment(Number(e.target.value))}/><div className="field"><b>Tenure</b><select value={tenure} onChange={e => setTenure(Number(e.target.value))}><option value={3}>3 months</option><option value={6}>6 months</option><option value={9}>9 months</option><option value={18}>18 months</option></select></div><div className="result"><small>Estimated monthly payment · 0% interest illustration</small><strong>{money(monthly)}</strong><small>Financed amount: {money(financed)}</small></div><div className="disclaimer">Actual EMI availability, participating banks, card eligibility, processing fees and final repayment schedule must be confirmed with Fatafat Sewa and the bank.</div></div></section>
+
+      <section className="below">
+        <article className="panel"><h2>About {name}</h2><p className="desc">{description}</p><h2 style={{marginTop:22}}>Why shop with Fatafat Sewa?</h2><p className="desc">Compare product details, ask about bank EMI, request an old-phone exchange assessment and confirm delivery and warranty information before ordering.</p></article>
+        <article className="panel" id="specifications"><h2>Full specifications</h2><div className="speclist">{specs.map(([k,v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div></article>
+      </section>
+
+      <section className="panel reviews"><div className="sectionhead"><h2>Customer reviews</h2><a href="#write-review">Write a review　＋</a></div><div className="reviewintro"><strong>— / 5</strong><span>No verified customer reviews yet.<br/>Be the first to share your experience after purchase.</span></div><div id="write-review"><h2>Write your review</h2><form className="reviewform" onSubmit={submitReview}><div className="ratingpick" aria-label="Select rating">{[1,2,3,4,5].map(n => <button type="button" key={n} onClick={() => setReviewRating(n)} aria-label={n + " stars"}><Star size={21} fill={n <= reviewRating ? "currentColor" : "none"}/></button>)}</div><input required value={reviewName} onChange={e => setReviewName(e.target.value)} placeholder="Your name"/><textarea required value={reviewText} onChange={e => setReviewText(e.target.value)} placeholder="Share your product experience"/><button className="primary" type="submit">Submit review</button>{reviewNotice && <div className="notice">{reviewNotice}</div>}</form></div></section>
+
+      <section className="panel faq"><h2>Frequently asked questions</h2><details><summary>Can I apply for EMI on this phone?</summary><p>Use the estimator to plan an illustrative instalment. Actual plans depend on bank, card eligibility, tenure and applicable charges.</p></details><details><summary>Can I exchange my old phone?</summary><p>Yes, you can request an assessment. Final valuation depends on the old phone's model, condition and verification.</p></details><details><summary>Are gifts included with this phone?</summary><p>Gift offers must be confirmed for the selected model and current promotion. The gift panel on this preview is a design placeholder.</p></details><details><summary>Are these specifications verified?</summary><p>Demo models show placeholder technical details. Confirm exact regional model specifications, warranty and availability before purchase.</p></details></section>
     </div>
+    <div className="mobilebar"><span><small>PRICE</small><b>{money(price)}</b></span><button onClick={addToCart}><ShoppingBag size={15}/> Add to cart</button></div>
   </main>;
 }
