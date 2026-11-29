@@ -21,6 +21,8 @@ type Product = {
   products_model?: string;
   products_type?: number | string;
   defaultStock?: number | string;
+  source_url?: string;
+  variants?: { label: string; price: number }[];
   [key: string]: unknown;
 };
 
@@ -58,6 +60,14 @@ const productImage = (p: Product) => {
 };
 const isBrandProduct = (p: Product) =>
   /\b(nothing|cmf)\b/i.test([p.manufacturers_name, p.products_name, p.name, p.products_model].filter(Boolean).join(" "));
+const referenceProducts: Product[] = [
+  { products_id: "ref-nothing-3a-lite", products_name: "Nothing Phone 3a Lite", products_price: 54999, manufacturers_name: "Nothing", source_url: "https://www.gadgetbytenepal.com/product/nothing-phone-3a-lite/", variants: [{ label: "8GB / 128GB", price: 54999 }] },
+  { products_id: "ref-nothing-4b", products_name: "Nothing Phone 4b", products_price: 64999, manufacturers_name: "Nothing", source_url: "https://www.gadgetbytenepal.com/product/nothing-phone-4b/", variants: [{ label: "8GB / 128GB", price: 64999 }] },
+  { products_id: "ref-nothing-4a", products_name: "Nothing Phone 4a", products_price: 69999, manufacturers_name: "Nothing", source_url: "https://www.gadgetbytenepal.com/product/nothing-phone-4a/", variants: [{ label: "8GB / 128GB", price: 69999 }, { label: "8GB / 256GB", price: 79999 }, { label: "12GB / 256GB", price: 83999 }] },
+  { products_id: "ref-nothing-4a-pro", products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", source_url: "https://www.gadgetbytenepal.com/product/nothing-phone-4a-pro/", variants: [{ label: "12GB / 256GB", price: 109999 }] },
+  { products_id: "ref-nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", source_url: "https://www.gadgetbytenepal.com/product/nothing-phone-3/", variants: [{ label: "16GB / 512GB", price: 109999 }] }
+];
+
 
 const faqs = [
   {
@@ -116,16 +126,15 @@ export default function NothingBrandClient() {
         if (!response.ok) throw new Error(data.message || "The product catalogue could not be loaded.");
         if (!active) return;
         const all = Array.isArray(data.products) ? (data.products as Product[]).filter(isBrandProduct) : [];
-        if (data.configured && all.length) {
-          setProducts(all);
-          setApiMessage("");
-        } else {
-          setProducts([]);
-          setApiMessage("The live product catalogue is currently unavailable. Please check again shortly.");
+        const merged = [...all];
+        for (const reference of referenceProducts) {
+          if (!merged.some((p) => productName(p).toLowerCase() === productName(reference).toLowerCase())) merged.push(reference);
         }
+        setProducts(merged);
+        setApiMessage("Some entries are temporary reference prices from Gadgetbyte Nepal, not confirmed Fatafat Sewa selling prices. Verify final price and availability before purchase.");
       })
       .catch((error) => {
-        if (active) { setProducts([]); setApiMessage("The live product catalogue is currently unavailable. Please check again shortly."); }
+        if (active) { setProducts(referenceProducts); setApiMessage("Showing temporary reference prices from Gadgetbyte Nepal. These are not confirmed Fatafat Sewa selling prices; verify price and availability before purchase."); }
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -165,7 +174,7 @@ export default function NothingBrandClient() {
     "itemListOrder": "https://schema.org/ItemListOrderAscending",
     "numberOfItems": products.length,
     "itemListElement": products
-      .filter((p) => Boolean(p.products_slug))
+      .filter((p) => Boolean(p.products_slug || p.source_url))
       .map((p, index) => ({
         "@type": "ListItem",
         "position": index + 1,
@@ -178,9 +187,9 @@ export default function NothingBrandClient() {
     const id = String(p.products_id || p.products_slug || productName(p));
     setSaved((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
   };
-  const detailUrl = (p: Product) => p.products_slug
+  const detailUrl = (p: Product) => p.source_url || (p.products_slug
     ? "https://fatafatsewa.com/product-detail/" + encodeURIComponent(String(p.products_slug))
-    : "https://fatafatsewa.com";
+    : "https://fatafatsewa.com");
   const banksNote = "Bank eligibility, available tenure, interest, processing fees and other charges vary by product and card. Confirm the final terms before purchase.";
 
   return (
@@ -251,10 +260,10 @@ export default function NothingBrandClient() {
                 <span className="np-product-badge">{/\bcmf\b/i.test(productName(p)) ? "CMF" : "NOTHING"}</span>
               </div>
               <div className="np-product-info">
-                <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
+                <span className="np-product-brand">{p.source_url ? "REFERENCE LISTING · GADGETBYTE NEPAL" : (p.manufacturers_name || "FATAFAT SEWA")}</span>
                 <h3>{productName(p)}</h3>
-                <div className="np-product-price">{money(price)}</div>
-                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>View Full Details <ArrowRight size={14}/></a></div>
+                <div className="np-product-price">{p.variants?.map((v) => money(v.price) + " (" + v.label + ")").join(" · ") || money(price)}</div>
+                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>{p.source_url ? "View Source Price" : "View Full Details"} <ArrowRight size={14}/></a></div>
               </div>
             </article>;
           })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
@@ -272,12 +281,12 @@ export default function NothingBrandClient() {
 
       <section className="np-section" id="price-list">
         <div className="np-section-head">
-          <div><span className="np-kicker">LIVE PRODUCT CATALOGUE</span><h2>Nothing Phone price list in Nepal</h2><p>Compare Nothing and CMF models currently listed in the Fatafat Sewa catalogue.</p></div>
+          <div><span className="np-kicker">NOTHING PHONE PRICE REFERENCES</span><h2>Nothing Phone price list in Nepal</h2><p>Compare Nothing and CMF models, including temporary reference prices from Gadgetbyte Nepal.</p></div>
           <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
         </div>
         <div className="np-price-updated" aria-live="polite">
           <span className="np-update-dot"/>
-          {loading ? "Checking catalogue…" : "Page updated: 29 November 2026"}
+          {loading ? "Checking catalogue…" : "Reference prices added: 29 November 2026"}
         </div>
         {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>Catalogue status</b><p>{apiMessage}</p></div></div>}
         <div className="np-toolbar">
@@ -302,9 +311,9 @@ export default function NothingBrandClient() {
                   const monthlyEstimate = price > 0 ? (price * 0.6) / 9 : 0;
                   return <tr key={String(p.products_id || p.products_slug || i)}>
                     <td><a className="np-model-link" href={"#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i))}><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></span></a></td>
-                    <td className="np-price-cell">{money(price)}</td>
+                    <td className="np-price-cell">{p.variants?.map((v) => money(v.price) + " (" + v.label + ")").join(" · ") || money(price)}<small>Reference price · Gadgetbyte Nepal</small></td>
                     <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={detailUrl(p)}>View Full Details <ArrowUpRight size={14}/></a></td>
+                    <td><a className="np-table-link" href={detailUrl(p)}>{p.source_url ? "View Source Price" : "View Full Details"} <ArrowUpRight size={14}/></a></td>
                   </tr>;
                 }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
