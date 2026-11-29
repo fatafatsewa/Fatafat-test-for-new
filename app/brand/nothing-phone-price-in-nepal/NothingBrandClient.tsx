@@ -41,6 +41,15 @@ const productImage = (p: Product) => {
 const isBrandProduct = (p: Product) =>
   /\b(nothing|cmf)\b/i.test([p.manufacturers_name, p.products_name, p.name, p.products_model].filter(Boolean).join(" "));
 
+const demoProducts: Product[] = [
+  { products_id: "demo-1", products_name: "Nothing Phone (3)", products_model: "12GB RAM · 256GB Storage", products_price: 129999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-3" },
+  { products_id: "demo-2", products_name: "Nothing Phone (3a) Pro", products_model: "12GB RAM · 256GB Storage", products_price: 89999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-3a-pro" },
+  { products_id: "demo-3", products_name: "Nothing Phone (3a)", products_model: "8GB RAM · 128GB Storage", products_price: 64999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-3a" },
+  { products_id: "demo-4", products_name: "Nothing Phone (2a) Plus", products_model: "12GB RAM · 256GB Storage", products_price: 59999, manufacturers_name: "Nothing", products_slug: "demo-nothing-phone-2a-plus" },
+  { products_id: "demo-5", products_name: "CMF Phone 2 Pro", products_model: "8GB RAM · 128GB Storage", products_price: 42999, manufacturers_name: "CMF", products_slug: "demo-cmf-phone-2-pro" },
+  { products_id: "demo-6", products_name: "CMF Phone 1", products_model: "8GB RAM · 128GB Storage", products_price: 29999, manufacturers_name: "CMF", products_slug: "demo-cmf-phone-1" }
+];
+
 const faqs = [
   {
     q: "What is the price of Nothing Phone in Nepal?",
@@ -71,7 +80,7 @@ const faqs = [
 export default function NothingBrandClient() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [apiMessage, setApiMessage] = useState("");
+  const [apiMessage, setApiMessage] = useState("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers.");\n  const [isDemo, setIsDemo] = useState(true);
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("all");
   const [sort, setSort] = useState("featured");
@@ -89,14 +98,19 @@ export default function NothingBrandClient() {
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "The product catalogue could not be loaded.");
         if (!active) return;
-        const all = Array.isArray(data.products) ? data.products as Product[] : [];
-        setProducts(all.filter(isBrandProduct));
-        if (!data.configured) setApiMessage("Live product prices will appear after the Laravel catalogue credentials are configured in the test project.");
-        else if (data.message && !all.length) setApiMessage(data.message);
-        else if (!all.some(isBrandProduct)) setApiMessage("The live catalogue is connected, but no Nothing or CMF products were returned.");
+        const all = Array.isArray(data.products) ? (data.products as Product[]).filter(isBrandProduct) : [];
+        if (data.configured && all.length) {
+          setProducts(all);
+          setIsDemo(false);
+          setApiMessage("");
+        } else {
+          setProducts(demoProducts);
+          setIsDemo(true);
+          setApiMessage("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers.");
+        }
       })
       .catch((error) => {
-        if (active) setApiMessage(error instanceof Error ? error.message : "The catalogue is temporarily unavailable.");
+        if (active) { setProducts(demoProducts); setIsDemo(true); setApiMessage("Demo catalogue is active. Product names and prices below are sample content, not confirmed Fatafat Sewa offers."); }
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -194,10 +208,10 @@ export default function NothingBrandClient() {
 
       <section className="np-section" id="price-list">
         <div className="np-section-head">
-          <div><span className="np-kicker">LIVE PRODUCT CATALOGUE</span><h2>Nothing Phone price list in Nepal</h2><p>Compare current Nothing and CMF models available in the Fatafat Sewa catalogue.</p></div>
+          <div><span className="np-kicker">{isDemo ? "DEMO PRODUCT CATALOGUE" : "LIVE PRODUCT CATALOGUE"}</span><h2>Nothing Phone price list in Nepal</h2><p>Compare current Nothing and CMF models available in the Fatafat Sewa catalogue.</p></div>
           <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
         </div>
-        {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>Catalogue connection</b><p>{apiMessage}</p></div></div>}
+        {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>{isDemo ? "Demo preview data" : "Catalogue connection"}</b><p>{apiMessage}</p></div></div>}
         <div className="np-toolbar">
           <div className="np-family-tabs" role="group" aria-label="Filter by brand">
             <button className={family === "all" ? "active" : ""} onClick={() => setFamily("all")}>All phones</button>
@@ -212,7 +226,7 @@ export default function NothingBrandClient() {
 
         <div className="np-price-table-wrap">
           <table className="np-price-table">
-            <thead><tr><th>Model</th><th>Price in Nepal</th><th>Indicative 18-month EMI*</th><th/></tr></thead>
+            <thead><tr><th>Model</th><th>{isDemo ? "Sample price (NPR)" : "Price in Nepal"}</th><th>Indicative 18-month EMI*</th><th/></tr></thead>
             <tbody>
               {loading ? <tr><td colSpan={4} className="np-table-state">Loading live Nothing and CMF prices…</td></tr> :
                 visibleProducts.length ? visibleProducts.map((p, i) => {
@@ -222,7 +236,7 @@ export default function NothingBrandClient() {
                     <td><div className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></div></td>
                     <td className="np-price-cell">{money(price)}</td>
                     <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={detailUrl(p)}>View <ArrowUpRight size={14}/></a></td>
+                    <td><a className="np-table-link" href={detailUrl(p)}>{isDemo ? "Demo" : "View"} <ArrowUpRight size={14}/></a></td>
                   </tr>;
                 }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
@@ -233,7 +247,7 @@ export default function NothingBrandClient() {
 
       <section className="np-section np-products" id="products">
         <div className="np-section-head">
-          <div><span className="np-kicker">FIND YOUR NEXT PHONE</span><h2>Shop Nothing & CMF phones</h2><p>Open a product to see its details, availability and purchase options.</p></div>
+          <div><span className="np-kicker">{isDemo ? "SAMPLE PRODUCT SHOWCASE" : "FIND YOUR NEXT PHONE"}</span><h2>Shop Nothing & CMF phones</h2><p>Open a product to see its details, availability and purchase options.</p></div>
           <span className="np-count">{visibleProducts.length} results</span>
         </div>
         {loading ? <div className="np-product-grid">{[1,2,3,4].map((n) => <div className="np-skeleton" key={n}/>)}</div> :
@@ -250,8 +264,8 @@ export default function NothingBrandClient() {
               <div className="np-product-info">
                 <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
                 <h3>{productName(p)}</h3>
-                <div className="np-product-price">{money(price)}</div>
-                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>View details <ArrowRight size={14}/></a></div>
+                <div className="np-product-price">{money(price)}</div>{isDemo && <small className="np-demo-tag">Sample price · not a live offer</small>}
+                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>{isDemo ? "Demo item" : "View details"} <ArrowRight size={14}/></a></div>
               </div>
             </article>;
           })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
@@ -321,7 +335,7 @@ export default function NothingBrandClient() {
         <a className="np-logo" href="https://fatafatsewa.com"><span className="np-logo-mark">f</span><span>fatafat<span>sewa</span><small>SHOP SMART. PAY EASY.</small></span></a>
         <p>Making quality products accessible to all.</p>
         <div><a href="https://fatafatsewa.com">Fatafat Sewa</a><a href="https://fatafatsewa.com/contact-us">Contact</a><a href="#price-list">Nothing Phone prices</a></div>
-        <small>© {new Date().getFullYear()} Fatafat Sewa Private Limited. Product prices and availability may change.</small>
+        <small>© {new Date().getFullYear()} Fatafat Sewa Private Limited. Demo product names and prices are illustrative only; live prices and availability must be confirmed.</small>
       </footer>
     </main>
   );
