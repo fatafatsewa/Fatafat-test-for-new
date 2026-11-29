@@ -32,6 +32,24 @@ const money = (value: unknown) => {
     : "Price on request";
 };
 const productPrice = (p: Product) => Number(p.discount_price || p.products_price || p.price || 0);
+const productPriceUpdatedAt = (p: Product): string => {
+  const keys = ["price_updated_at", "price_updated_on", "products_price_updated_at", "updated_at", "date_modified", "last_updated", "updatedAt", "modified_at"];
+  for (const key of keys) {
+    const value = p[key];
+    if (typeof value === "string" && value.trim()) {
+      const parsed = new Date(value);
+      if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+    }
+    if (typeof value === "number" && Number.isFinite(value)) {
+      const parsed = new Date(value < 1e12 ? value * 1000 : value);
+      if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+    }
+  }
+  return "";
+};
+const formatNepalDate = (value: string) => new Intl.DateTimeFormat("en-NP", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kathmandu"
+}).format(new Date(value));
 const productName = (p: Product) => String(p.products_name || p.name || "Nothing product");
 const productImage = (p: Product) => {
   const path = String(p.products_image || p.image || "");
@@ -99,6 +117,11 @@ export default function NothingBrandClient() {
   const [mobileNav, setMobileNav] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
   const [showAll, setShowAll] = useState(false);
+  const latestPriceUpdate = useMemo(() => {
+    if (isDemo) return "";
+    const dates = products.map(productPriceUpdatedAt).filter(Boolean).sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
+    return dates[0] || "";
+  }, [products, isDemo]);
 
   useEffect(() => {
     let active = true;
@@ -249,6 +272,10 @@ export default function NothingBrandClient() {
         <div className="np-section-head">
           <div><span className="np-kicker">{isDemo ? "DEMO PRODUCT CATALOGUE" : "LIVE PRODUCT CATALOGUE"}</span><h2>Nothing Phone price list in Nepal</h2><p>{isDemo ? "Explore an illustrative sample of Nothing and CMF models. Prices are for layout demonstration only." : "Compare Nothing and CMF models currently listed in the Fatafat Sewa catalogue."}</p></div>
           <span className="np-count">{loading ? "Loading…" : products.length + " models"}</span>
+        </div>
+        <div className="np-price-updated" aria-live="polite">
+          <span className="np-update-dot"/>
+          {loading ? "Checking catalogue update date…" : isDemo ? "Sample prices · No live price update date" : latestPriceUpdate ? "Prices last updated: " + formatNepalDate(latestPriceUpdate) : "Price update date not supplied by catalogue"}
         </div>
         {apiMessage && <div className="np-api-note"><span className="np-note-icon">i</span><div><b>{isDemo ? "Demo preview data" : "Catalogue connection"}</b><p>{apiMessage}</p></div></div>}
         <div className="np-toolbar">
