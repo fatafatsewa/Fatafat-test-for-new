@@ -299,23 +299,21 @@ export default function NothingBrandClient() {
 
         <div className="np-price-table-wrap">
           <table className="np-price-table">
-            <thead><tr><th>Model</th><th>Price in Nepal</th><th>Indicative 9-month EMI*</th><th/></tr></thead>
+            <thead><tr><th>Model / RAM / Storage</th><th>Price in Nepal (NPR)</th></tr></thead>
             <tbody>
-              {loading ? <tr><td colSpan={4} className="np-table-state">Loading live Nothing and CMF prices…</td></tr> :
-                visibleProducts.length ? visibleProducts.map((p, i) => {
-                  const price = productPrice(p);
-                  const monthlyEstimate = price > 0 ? (price * 0.6) / 9 : 0;
-                  return <tr key={String(p.products_id || p.products_slug || i)}>
-                    <td><a className="np-model-link" href={"#product-" + encodeURIComponent(String(p.products_id || p.products_slug || i))}><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{String(p.products_model || p.manufacturers_name || "Official catalogue listing")}</small></span></span></a></td>
-                    <td className="np-price-cell">{p.variants?.map((v) => money(v.price) + " (" + v.label + ")").join(" · ") || money(price)}</td>
-                    <td className="np-emi-cell">{price > 0 ? money(monthlyEstimate) + "/mo" : "Check availability"}</td>
-                    <td><a className="np-table-link" href={detailUrl(p)}>View Full Details <ArrowUpRight size={14}/></a></td>
-                  </tr>;
-                }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
+              {loading ? <tr><td colSpan={2} className="np-table-state">Loading Nothing phone prices…</td></tr> :
+                visibleProducts.length ? visibleProducts.flatMap((p, i) => {
+                  const variants = p.variants?.length ? p.variants : [{ label: String(p.products_model || "Standard variant"), price: productPrice(p) }];
+                  return variants.map((variant, variantIndex) => (
+                    <tr key={String(p.products_id || p.products_slug || i) + "-" + variantIndex}>
+                      <td><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{variant.label}</small></span></span></td>
+                      <td className="np-price-cell">{money(variant.price)}</td>
+                    </tr>
+                  ));
+                }) : <tr><td colSpan={2} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
           </table>
         </div>
-        <p className="np-disclaimer">*9-month figure is an illustration using 40% down payment and the remaining 60% divided equally over 9 months, before bank fees or interest. Actual EMI availability and payable amount depend on the selected product and eligible bank card.</p>
       </section>
 
       <section className="np-section np-model-guide" id="compare-nothing">
