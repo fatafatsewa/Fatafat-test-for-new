@@ -177,7 +177,7 @@ export default function NothingBrandClient() {
         <div className="np-hero-copy">
           <div className="np-eyebrow"><span/> NOTHING × CMF COLLECTION</div>
           <h1>Nothing Phone<br/><em>Price in Nepal.</em></h1>
-          <p>Explore Nothing and CMF smartphones, compare available models and check current prices. Find your next phone with convenient shopping and eligible EMI options from Fatafat Sewa.</p>
+          <p>Compare Nothing and CMF phones, see product prices and explore eligible EMI options at Fatafat Sewa.</p>
           <div className="np-hero-actions">
             <a className="np-primary" href="#price-list">Explore phones <ArrowRight size={17}/></a>
             <a className="np-secondary" href="#emi">Calculate EMI</a>
@@ -200,12 +200,41 @@ export default function NothingBrandClient() {
         </div>
       </section>
 
+      <section className="np-section np-products" id="products">
+        <div className="np-section-head">
+          <div><span className="np-kicker">{isDemo ? "SAMPLE PRODUCT SHOWCASE" : "FIND YOUR NEXT PHONE"}</span><h2>Shop Nothing & CMF phones</h2><p>Open a product to see its details, availability and purchase options.</p></div>
+          <span className="np-count">{visibleProducts.length} results</span>
+        </div>
+        {loading ? <div className="np-product-grid">{[1,2,3,4].map((n) => <div className="np-skeleton" key={n}/>)}</div> :
+          displayed.length ? <div className="np-product-grid">{displayed.map((p, i) => {
+            const id = String(p.products_id || p.products_slug || i);
+            const image = productImage(p);
+            const price = productPrice(p);
+            return <article className="np-product-card" key={id}>
+              <div className="np-product-image">
+                {image ? <img src={image} alt={productName(p)} loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }}/> : <div className="np-product-placeholder"><Smartphone size={42}/><span>NOTHING</span></div>}
+                <button className={saved.includes(id) ? "np-save saved" : "np-save"} onClick={() => toggleSaved(p)} aria-label="Save product"><Heart size={17} fill={saved.includes(id) ? "currentColor" : "none"}/></button>
+                <span className="np-product-badge">{/\bcmf\b/i.test(productName(p)) ? "CMF" : "NOTHING"}</span>
+              </div>
+              <div className="np-product-info">
+                <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
+                <h3>{productName(p)}</h3>
+                <div className="np-product-price">{money(price)}</div>{isDemo && <small className="np-demo-tag">Sample price · not a live offer</small>}
+                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>{isDemo ? "Demo item" : "View details"} <ArrowRight size={14}/></a></div>
+              </div>
+            </article>;
+          })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
+        {visibleProducts.length > 8 && <button className="np-show-more" onClick={() => setShowAll(!showAll)}>{showAll ? "Show fewer" : "Show all " + visibleProducts.length + " models"} <ChevronDown size={16}/></button>}
+      </section>
+
+
       <section className="np-trust">
         <div><Truck/><span><b>Delivery across Nepal</b><small>Coverage-dependent</small></span></div>
         <div><CreditCard/><span><b>Eligible EMI plans</b><small>Bank and card conditions apply</small></span></div>
         <div><RefreshCw/><span><b>Exchange enquiry</b><small>Old phone valuation</small></span></div>
         <div><ShieldCheck/><span><b>Shopping support</b><small>Help when you need it</small></span></div>
       </section>
+
 
       <section className="np-section" id="price-list">
         <div className="np-section-head">
@@ -244,33 +273,6 @@ export default function NothingBrandClient() {
           </table>
         </div>
         <p className="np-disclaimer">*18-month figure is a simple price ÷ 18 illustration before down payment, bank fees or interest. Actual EMI availability and payable amount depend on the selected product and eligible bank card.</p>
-      </section>
-
-      <section className="np-section np-products" id="products">
-        <div className="np-section-head">
-          <div><span className="np-kicker">{isDemo ? "SAMPLE PRODUCT SHOWCASE" : "FIND YOUR NEXT PHONE"}</span><h2>Shop Nothing & CMF phones</h2><p>Open a product to see its details, availability and purchase options.</p></div>
-          <span className="np-count">{visibleProducts.length} results</span>
-        </div>
-        {loading ? <div className="np-product-grid">{[1,2,3,4].map((n) => <div className="np-skeleton" key={n}/>)}</div> :
-          displayed.length ? <div className="np-product-grid">{displayed.map((p, i) => {
-            const id = String(p.products_id || p.products_slug || i);
-            const image = productImage(p);
-            const price = productPrice(p);
-            return <article className="np-product-card" key={id}>
-              <div className="np-product-image">
-                {image ? <img src={image} alt={productName(p)} loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }}/> : <div className="np-product-placeholder"><Smartphone size={42}/><span>NOTHING</span></div>}
-                <button className={saved.includes(id) ? "np-save saved" : "np-save"} onClick={() => toggleSaved(p)} aria-label="Save product"><Heart size={17} fill={saved.includes(id) ? "currentColor" : "none"}/></button>
-                <span className="np-product-badge">{/\bcmf\b/i.test(productName(p)) ? "CMF" : "NOTHING"}</span>
-              </div>
-              <div className="np-product-info">
-                <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
-                <h3>{productName(p)}</h3>
-                <div className="np-product-price">{money(price)}</div>{isDemo && <small className="np-demo-tag">Sample price · not a live offer</small>}
-                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>{isDemo ? "Demo item" : "View details"} <ArrowRight size={14}/></a></div>
-              </div>
-            </article>;
-          })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
-        {visibleProducts.length > 8 && <button className="np-show-more" onClick={() => setShowAll(!showAll)}>{showAll ? "Show fewer" : "Show all " + visibleProducts.length + " models"} <ChevronDown size={16}/></button>}
       </section>
 
       <section className="np-emi-band" id="emi">
