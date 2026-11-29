@@ -157,6 +157,22 @@ export default function NothingBrandClient() {
   const monthly = tenure > 0 ? principal / tenure : 0;
   const startingPrice = products.map(productPrice).filter((p) => p > 0).sort((a, b) => a - b)[0];
   const displayed = showAll ? visibleProducts : visibleProducts.slice(0, 8);
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": "https://fatafatsewa.com/brand/nothing-phone-price-in-nepal#nothing-phone-list",
+    "name": "Nothing and CMF phones available at Fatafat Sewa",
+    "itemListOrder": "https://schema.org/ItemListOrderAscending",
+    "numberOfItems": products.length,
+    "itemListElement": products
+      .filter((p) => Boolean(p.products_slug))
+      .map((p, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": productName(p),
+        "url": detailUrl(p)
+      }))
+  };
 
   const toggleSaved = (p: Product) => {
     const id = String(p.products_id || p.products_slug || productName(p));
@@ -169,6 +185,9 @@ export default function NothingBrandClient() {
 
   return (
     <main className="np-page">
+      {products.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      )}
       <div className="np-topline">Free delivery across Nepal <span>•</span> Flexible EMI options <span>•</span> Genuine products</div>
       <header className="np-header">
         <a className="np-logo" href="https://fatafatsewa.com" aria-label="Fatafat Sewa home">
