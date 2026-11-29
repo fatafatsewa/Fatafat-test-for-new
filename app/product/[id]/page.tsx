@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Check, ChevronRight, CreditCard, Heart, Minus, Plus, RefreshCw, ShieldCheck, ShoppingBag, Smartphone, Truck } from "lucide-react";
 
-type Product = {
+type Product = {\n  variants?: { label: string; price: number }[];
   products_id?: number | string;
   products_name?: string;
   name?: string;
@@ -17,7 +17,7 @@ type Product = {
   [key: string]: unknown;
 };
 
-const money = (value: number) => "Rs. " + Math.round(value).toLocaleString("en-IN");
+const fallbackProducts: Product[] = [\n  { products_id: "nothing-3a-lite", products_name: "Nothing Phone 3a Lite", products_price: 54999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 54999 }] },\n  { products_id: "nothing-4b", products_name: "Nothing Phone 4b", products_price: 64999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 64999 }] },\n  { products_id: "nothing-4a", products_name: "Nothing Phone 4a", products_price: 69999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 69999 }, { label: "8GB / 256GB", price: 79999 }, { label: "12GB / 256GB", price: 83999 }] },\n  { products_id: "nothing-4a-pro", products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "12GB / 256GB", price: 109999 }] },\n  { products_id: "nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "16GB / 512GB", price: 109999 }] },\n];\n\nconst money = (value: number) => "Rs. " + Math.round(value).toLocaleString("en-IN");
 const textValue = (value: unknown) => typeof value === "string" || typeof value === "number" ? String(value) : "";
 
 export default function ProductDetailPage() {
@@ -30,7 +30,7 @@ export default function ProductDetailPage() {
   const [tenure, setTenure] = useState(9);
   const [downPayment, setDownPayment] = useState(40);
   const [added, setAdded] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState(false);\n  const [variantIndex, setVariantIndex] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -52,7 +52,7 @@ export default function ProductDetailPage() {
   ), [products, productId]);
 
   const name = textValue(product?.products_name || product?.name) || "Product";
-  const price = Number(product?.products_price || product?.price || 0);
+  const variants = product?.variants || [];\n  const price = Number(variants[variantIndex]?.price || product?.products_price || product?.price || 0);
   const rawImage = textValue(product?.products_image || product?.image);
   const image = rawImage ? (rawImage.startsWith("http") ? rawImage : (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "https://fatafatsewa.com/") + rawImage.replace(/^\//, "")) : "";
   const financed = price * (1 - downPayment / 100);
@@ -77,7 +77,7 @@ export default function ProductDetailPage() {
 
   return <main className="pdp-shell">
     <style jsx global>{`
-      .pdp-shell{min-height:100vh;background:#fff;color:#17223b;font-family:Arial,sans-serif}
+      .pdp-mobile-buy{display:none}.pdp-shell{min-height:100vh;background:#fff;color:#17223b;font-family:Arial,sans-serif}
       .pdp-top{background:#101b35;color:#e4eaf4;text-align:center;padding:9px 12px;font-size:11px}
       .pdp-header{height:72px;border-bottom:1px solid #e9edf3;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1160px)/2),5%);gap:16px}
       .pdp-brand{font-size:21px;font-weight:800;color:#101b35;letter-spacing:-1px}.pdp-brand span{color:#f36b21}
@@ -93,7 +93,7 @@ export default function ProductDetailPage() {
       .pdp-info{padding:8px 0}.pdp-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#f36b21}
       .pdp-info h1{font-size:32px;line-height:1.2;letter-spacing:-1px;color:#101b35;margin:12px 0}
       .pdp-sub{font-size:13px;line-height:1.7;color:#758196;margin:0 0 22px}
-      .pdp-price{font-size:29px;font-weight:800;color:#101b35}.pdp-stock{display:inline-flex;align-items:center;gap:6px;color:#21865a;font-size:11px;margin:12px 0 20px}
+      .pdp-price{font-size:29px;font-weight:800;color:#101b35}.pdp-variant-picker{margin:18px 0}.pdp-variant-picker>b{display:block;font-size:12px;margin-bottom:10px}.pdp-variant-picker>div{display:flex;gap:8px;flex-wrap:wrap}.pdp-variant-picker button{border:1px solid #e2e7ee;background:#fff;color:#344158;border-radius:7px;padding:10px 12px;font-size:11px}.pdp-variant-picker button.selected{border:1.5px solid #f36b21;background:#fff6f0;color:#c95112;font-weight:700}.pdp-stock{display:inline-flex;align-items:center;gap:6px;color:#21865a;font-size:11px;margin:12px 0 20px}
       .pdp-rule{height:1px;background:#edf0f4;margin:20px 0}
       .pdp-qty-row{display:flex;align-items:center;justify-content:space-between;margin:18px 0}.pdp-qty-row b{font-size:12px}
       .pdp-qty{display:flex;align-items:center;border:1px solid #e5e9ef;border-radius:7px;overflow:hidden}.pdp-qty button{width:34px;height:34px;border:0;background:#f8f9fb;color:#26344d}.pdp-qty span{width:38px;text-align:center;font-size:12px;font-weight:700}
@@ -116,23 +116,23 @@ export default function ProductDetailPage() {
       .pdp-desc{font-size:13px;line-height:1.8;color:#69758a}
       .pdp-spec{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.pdp-spec div{padding:11px 0;border-bottom:1px solid #edf0f4;min-width:0}.pdp-spec small{display:block;font-size:9px;color:#929cac;text-transform:capitalize;margin-bottom:5px}.pdp-spec b{font-size:11px;color:#354258;overflow-wrap:anywhere}
       .pdp-loading,.pdp-not-found{max-width:700px;margin:100px auto;text-align:center;color:#69758a;padding:25px}.pdp-not-found h1{color:#101b35}.pdp-not-found p{font-size:13px}
-      @media(max-width:760px){.pdp-header{height:62px}.pdp-wrap{padding:20px 15px 45px}.pdp-main,.pdp-lower{grid-template-columns:1fr;gap:25px}.pdp-gallery{min-height:330px;padding:20px}.pdp-gallery img{height:290px}.pdp-info h1{font-size:27px}.pdp-benefits{gap:6px}.pdp-benefit{padding:10px 6px}.pdp-benefit svg{width:16px}.pdp-benefit b{font-size:9px}.pdp-benefit small{font-size:8px}.pdp-emi,.pdp-panel{padding:18px}.pdp-spec{grid-template-columns:1fr 1fr}}
+      @media(max-width:760px){.pdp-mobile-buy{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e9edf3;padding:10px 15px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;box-shadow:0 -8px 25px #101b3510}.pdp-mobile-buy small{display:block;font-size:9px;color:#8994a5}.pdp-mobile-buy b{font-size:16px;color:#101b35}.pdp-mobile-buy button{border:0;background:#f36b21;color:white;border-radius:7px;padding:12px 18px;font-weight:700;font-size:12px;display:flex;align-items:center;gap:8px}.pdp-wrap{padding-bottom:100px}.pdp-header{height:62px}.pdp-wrap{padding:20px 15px 45px}.pdp-main,.pdp-lower{grid-template-columns:1fr;gap:25px}.pdp-gallery{min-height:330px;padding:20px}.pdp-gallery img{height:290px}.pdp-info h1{font-size:27px}.pdp-benefits{gap:6px}.pdp-benefit{padding:10px 6px}.pdp-benefit svg{width:16px}.pdp-benefit b{font-size:9px}.pdp-benefit small{font-size:8px}.pdp-emi,.pdp-panel{padding:18px}.pdp-spec{grid-template-columns:1fr 1fr}}
     `}</style>
     <div className="pdp-top">Free delivery across Nepal <span> · </span> Flexible EMI options <span> · </span> Genuine products</div>
     <header className="pdp-header"><a href="/" className="pdp-brand">fatafat<span>sewa</span></a><a href="/" className="pdp-back"><ArrowLeft size={16}/> Continue shopping</a></header>
     <div className="pdp-wrap">
-      <div className="pdp-crumb"><a href="/">Home</a> <ChevronRight size={12} style={{display:"inline"}}/> Product details</div>
+      <div className="pdp-crumb"><a href="/">Home</a> <ChevronRight size={12} style={{display:"inline"}}/> <a href="/brand/nothing-phone-price-in-nepal">Nothing phones</a> <ChevronRight size={12} style={{display:"inline"}}/> {name}</div>
       <section className="pdp-main">
         <div className="pdp-gallery">
           {image ? <img src={image} alt={name}/> : <div className="pdp-img-placeholder"><Smartphone size={68}/><span>Product image</span></div>}
           <button className={"pdp-wish " + (saved ? "active" : "")} onClick={() => setSaved(!saved)} aria-label="Save product"><Heart fill={saved ? "currentColor" : "none"} size={19}/></button>
         </div>
         <div className="pdp-info">
-          <span className="pdp-label">FATAFAT SEWA · PRODUCT DETAILS</span>
+          <span className="pdp-label">{textValue(product?.manufacturers_name) || "FATAFAT SEWA"} · PRODUCT DETAILS</span>
           <h1>{name}</h1>
           <p className="pdp-sub">Check product information, payment options and availability before placing your order.</p>
-          <div className="pdp-price">{price > 0 ? money(price) : "Price on request"}</div>
-          <div className="pdp-stock"><Check size={14}/> Check final stock and delivery availability at order confirmation</div>
+          <div className="pdp-price">{price > 0 ? money(price) : "Price on request"}</div>\n          {variants.length > 1 && <div className="pdp-variant-picker"><b>Choose RAM & storage</b><div>{variants.map((variant, index) => <button key={variant.label} className={variantIndex === index ? "selected" : ""} onClick={() => setVariantIndex(index)}>{variant.label}</button>)}</div></div>}
+          <div className="pdp-stock"><Check size={14}/> Genuine product · Availability confirmed before order</div>
           <div className="pdp-rule"/>
           <div className="pdp-qty-row"><b>Quantity</b><div className="pdp-qty"><button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity"><Minus size={14}/></button><span>{quantity}</span><button onClick={() => setQuantity(quantity + 1)} aria-label="Increase quantity"><Plus size={14}/></button></div></div>
           <div className="pdp-actions"><button className="pdp-primary" onClick={addToCart}><ShoppingBag size={17}/> Add to cart</button><a className="pdp-secondary" href="https://fatafatsewa.com/contact-us">Enquire to buy</a></div>
@@ -144,7 +144,7 @@ export default function ProductDetailPage() {
           </div>
         </div>
       </section>
-      <section className="pdp-emi">
+      <section className="pdp-emi" id="emi">
         <span className="pdp-label">PLAN YOUR PAYMENT</span><h2 className="pdp-section-title">Estimate your monthly EMI</h2>
         <p className="pdp-muted">Adjust your down payment and tenure to see an illustrative monthly estimate.</p>
         <div className="pdp-field"><b>Down payment</b><strong>{downPayment}% · {money(price * downPayment / 100)}</strong></div>
