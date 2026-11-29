@@ -228,6 +228,36 @@ export default function ProductDetailClient() {
         .bundle-grid>.demo-card b,.demo-grid>.demo-card b{font-size:10px!important;line-height:1.35!important}
         .bundle-grid>.demo-card strong,.demo-grid>.demo-card strong{font-size:12px!important}
       }
+      /* Mobile layout repair based on the supplied device screenshot */
+      @media(max-width:700px){
+        .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+        .qspec{padding:10px!important;min-height:88px!important;overflow:hidden!important}
+        .qspec small{font-size:9px!important;line-height:1.3!important}
+        .qspec b{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;font-size:10px!important;line-height:1.45!important}
+        .giftpanel{padding:12px!important;border-color:#f2d8c9!important;background:#fffaf7!important}
+        .giftpanel .gifthead{align-items:center!important;gap:10px!important}
+        .giftpanel .gifthead strong{font-size:21px!important;color:#f36b21!important}
+        .giftpanel .gifthead b{font-size:12px!important;color:#18243a!important}
+        .giftpanel .gifthead small{font-size:8px!important;color:#7a8494!important}
+        .giftpanel .gifticon{width:42px!important;height:42px!important;flex-shrink:0!important;background:#fff0e7!important;color:#f36b21!important}
+        .giftpanel .giftitems{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;padding:2px 1px 8px!important;margin-top:10px!important}
+        .giftpanel .giftitems>div{display:flex!important;flex:0 0 calc((100% - 8px)/2)!important;min-width:0!important;min-height:78px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:4px!important;padding:10px!important;border:1px solid #e8eaf0!important;border-radius:11px!important;background:#fff!important;box-shadow:0 2px 8px #18243a08!important;scroll-snap-align:start!important}
+        .giftpanel .giftitems b{font-size:10px!important;line-height:1.3!important;color:#26344b!important}
+        .giftpanel .giftitems small{font-size:8px!important;color:#778195!important}
+        .giftpanel .giftitems strong{position:static!important;display:inline-flex!important;align-self:flex-start!important;margin-top:2px!important;padding:3px 7px!important;border-radius:5px!important;background:#edf7f1!important;color:#16834b!important;font-size:8px!important}
+        .specstrip{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;padding:7px!important;overflow:hidden!important;background:#fffaf6!important}
+        .specstrip>div{min-width:0!important;overflow:hidden!important;padding:9px 7px!important;gap:7px!important;border-right:1px solid #eee4de!important;border-bottom:1px solid #eee4de!important}
+        .specstrip>div:nth-child(2n){border-right:0!important}
+        .specstrip>div:nth-last-child(-n+2){border-bottom:0!important}
+        .specstrip>div:nth-child(5){display:none!important}
+        .specstrip svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+        .specstrip b{font-size:9px!important;line-height:1.25!important}
+        .specstrip small{font-size:8px!important;line-height:1.25!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;overflow-wrap:anywhere!important}
+        .producttabs{display:flex!important;gap:22px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;padding:12px 10px!important}
+        .producttabs::-webkit-scrollbar{display:none!important}
+        .producttabs a{flex:0 0 auto!important;font-size:10px!important}
+        .emi{margin-top:12px!important;padding:18px!important;gap:14px!important}
+      }
     `}</style>
     <div className="promo">FATAFAT SEWA · SHOP SMARTER · EMI OPTIONS · EXCHANGE YOUR OLD PHONE</div>
     <header className="head"><a className="logo" href="/">Fatafat<em>Sewa</em><small>Buy Now · Pay Later</small></a><div className="searchbox">Search for Mobile, Laptop, Drone and more… <span><Smartphone size={16}/></span></div><div className="headtools"><span><MessageSquare size={17}/> Support</span><span><Heart size={18}/> Wishlist</span><a href="#demo-cart" className="headcart"><ShoppingBag size={18}/> Cart ({cartCount})</a></div></header><nav className="shopnav"><a href="/">☰ All Categories</a><span>Mobile⌄</span><span>Laptop⌄</span><span>Gadgets⌄</span><span>Drone⌄</span><span>Appliances⌄</span><span>Brands⌄</span><a href="#emi">◉ EMI Zone</a><a href="#exchange">♻ Exchange</a><a href="#gifts">🎁 Offers</a></nav>
