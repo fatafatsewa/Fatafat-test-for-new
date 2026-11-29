@@ -49,3 +49,48 @@
 .np-preview-details summary::-webkit-details-marker{display:none}
 .np-preview-details[open] summary{margin-bottom:7px}
 .np-preview-details p{position:absolute;z-index:5;right:0;bottom:calc(100% + 8px);width:230px;padding:12px;background:white;border:1px solid var(--np-line);border-radius:7px;box-shadow:0 8px 25px #17223b18;color:#748095;font-size:9px;line-height:1.6}
+
+
+/* Premium Nothing-inspired hero refresh */
+.np-hero{max-width:1220px;min-height:490px;padding:48px 5.5% 54px;grid-template-columns:1fr 1fr;gap:42px;position:relative;overflow:hidden;background:linear-gradient(115deg,#f7f8f8 0%,#fff 54%,#e8f4f3 100%);border:1px solid #edf0f0;border-radius:0 0 24px 24px}
+.np-hero:after{content:"";position:absolute;width:410px;height:410px;border:1px solid #d8e6e4;border-radius:50%;right:8%;top:8%;pointer-events:none}
+.np-brand-lockup{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.np-dotmark{width:30px;height:30px;display:grid;grid-template-columns:repeat(4,5px);grid-template-rows:repeat(4,5px);gap:3px;align-content:center;justify-content:center}
+.np-dotmark i{width:5px;height:5px;border-radius:50%;background:#101214;display:block}
+.np-wordmark{font:900 13px/1 Manrope,sans-serif;letter-spacing:3.2px;color:#101214}
+.np-eyebrow{color:#3e7774;letter-spacing:2px;font-size:9px}
+.np-eyebrow span{background:#3d9b95;box-shadow:0 0 0 4px #3d9b951b}
+.np-hero h1{font-size:clamp(48px,6vw,76px);line-height:.99;letter-spacing:-4.5px;color:#111719;margin:18px 0 22px}
+.np-hero h1 em{color:#247d78}
+.np-hero-copy>p{font-size:14px;line-height:1.8;color:#657373;max-width:420px;margin-bottom:28px}
+.np-primary{background:#111719;color:#fff;border-radius:5px;padding:14px 19px;box-shadow:0 8px 18px #1017191c}
+.np-primary:hover{background:#247d78}
+.np-secondary{border-bottom:1px solid #a8b9b7;padding:11px 0;color:#263b3a}
+.np-hero-meta{margin-top:27px;gap:17px;color:#71817f;font-size:9px;flex-wrap:wrap}
+.np-hero-meta svg{color:#247d78}
+.np-hero-visual{height:370px;border-radius:18px;background:linear-gradient(145deg,#e2efed,#f9fbfa 55%,#d7e8e5);z-index:1;overflow:hidden}
+.np-visual-orb{width:330px;height:330px;border:1px solid #bdd6d2;transform:rotate(35deg)}
+.np-glyph{top:23px;right:10%;font-size:42px;color:#397f7a}
+.np-hero-product{width:83%;height:340px;object-fit:contain;filter:drop-shadow(0 25px 25px #0b20202c);transform:scale(1.08)}
+.np-phone-art{width:178px;height:320px;border-radius:25px;border:7px solid #121719;background:linear-gradient(150deg,#111719 0 49%,#087e7b 50%,#064d4d 100%);box-shadow:0 25px 35px #0c20203d;transform:rotate(-7deg)}
+.np-phone-camera{left:15px;top:15px;width:65px;height:94px;border:2px solid #56615f;border-radius:16px;background:#202727}
+.np-phone-camera:before,.np-phone-camera:after{width:21px;height:21px;border:3px solid #899a96;left:19px}
+.np-phone-camera:before{top:12px}.np-phone-camera:after{top:53px}
+.np-phone-glyph{font-size:48px;color:#d7eeeb}
+.np-phone-art span{color:#d7eeeb;letter-spacing:3px}
+.np-float-card{right:3%;bottom:26px;border:1px solid #dce9e7;box-shadow:0 15px 35px #142b2b16}
+.np-float-card b{color:#247d78}
+.np-float-label{color:#64827f;left:3%;bottom:35px}
+@media(max-width:760px){
+ .np-hero{min-height:0;padding:28px 6% 25px;gap:12px;border-radius:0 0 16px 16px;grid-template-columns:1fr 0.8fr}
+ .np-brand-lockup{margin-bottom:20px;gap:9px}.np-dotmark{transform:scale(.85);transform-origin:left center}.np-wordmark{font-size:11px;letter-spacing:2.5px}
+ .np-eyebrow{font-size:7px;letter-spacing:1.2px}.np-hero h1{font-size:clamp(35px,9vw,48px);letter-spacing:-2.5px;margin:13px 0}
+ .np-hero-copy>p{font-size:11px;line-height:1.6;margin-bottom:17px}
+ .np-hero-actions{gap:13px;flex-wrap:wrap}.np-primary{padding:11px 12px;font-size:10px}.np-secondary{font-size:10px}
+ .np-hero-meta{display:none}.np-hero-visual{height:225px;border-radius:12px}.np-hero-product{height:215px;width:100%}
+ .np-phone-art{height:190px;width:108px;border-width:5px;border-radius:18px}.np-phone-camera{width:42px;height:62px;left:10px;top:10px}.np-phone-camera:before,.np-phone-camera:after{width:13px;height:13px;left:12px}.np-phone-camera:before{top:8px}.np-phone-camera:after{top:34px}
+ .np-phone-glyph{font-size:32px}.np-phone-art span{font-size:7px;bottom:10px}
+ .np-visual-orb{width:190px;height:190px}.np-glyph{font-size:28px;top:9px;right:7%}
+ .np-float-card{right:2%;bottom:12px;padding:7px 9px}.np-float-card b{font-size:17px}.np-float-card span{font-size:7px}.np-float-label{display:none}
+}
+@media(max-width:390px){.np-hero{grid-template-columns:1fr}.np-hero-visual{display:none}.np-hero h1{font-size:42px}}
