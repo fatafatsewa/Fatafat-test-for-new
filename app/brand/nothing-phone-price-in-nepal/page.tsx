@@ -5,14 +5,14 @@ import "./brand.css";
 export const metadata: Metadata = {
   title: "Nothing Phone Price in Nepal | EMI Offers – Fatafat Sewa",
   description:
-    "Explore Nothing and CMF phone prices in Nepal. Compare available models, check live prices and estimate monthly EMI at Fatafat Sewa.",
+    "Explore Nothing Phone prices in Nepal with a model comparison, CMF guide, buying tips, sample EMI calculator and shopping information from Fatafat Sewa.",
   alternates: {
     canonical: "https://fatafatsewa.com/brand/nothing-phone-price-in-nepal",
   },
   openGraph: {
     title: "Nothing Phone Price in Nepal | Fatafat Sewa",
     description:
-      "Compare Nothing and CMF smartphones, view live prices and explore eligible EMI options at Fatafat Sewa.",
+      "Compare Nothing and CMF phones, read the Nepal buying guide and estimate sample EMI payments with Fatafat Sewa.",
     url: "https://fatafatsewa.com/brand/nothing-phone-price-in-nepal",
     type: "website",
   },
