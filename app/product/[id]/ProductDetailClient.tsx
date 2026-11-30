@@ -91,8 +91,11 @@ export default function ProductDetailClient() {
   const rawImage = textValue(product?.products_image || product?.image);
   const image = rawImage ? (rawImage.startsWith("http") ? rawImage : (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "https://fatafatsewa.com/") + rawImage.replace(/^\//, "")) : (productId === "nothing-4a" ? "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/nothing/494743287/0/iP5WWr4pOU-mcz3JwCc2-NothingPhone4a-494743287-i-1.jpg" : "");
   const demo = demoContent[productId];
-  const financed = price * (1 - downPayment / 100);
-  const monthly = tenure > 0 ? financed / tenure : 0;
+  const bankFinanced = price;
+  const bankMonthly = tenure > 0 ? bankFinanced / tenure : 0;
+  const neofinDownPayment = price * 0.4;
+  const neofinFinanced = price * 0.6;
+  const neofinMonthly = neofinFinanced / 9;
   const description = textValue(product?.products_description || product?.description).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || demo?.description || "Product details will be updated when verified catalogue information is available.";
   const specs = demo?.specs || (product ? Object.entries(product).filter(([key, value]) => !["products_id","products_name","name","products_price","price","products_image","image","products_description","description","products_slug","slug"].includes(key) && value !== null && value !== "" && typeof value !== "object" && !key.startsWith("_")).slice(0, 12).map(([k,v]) => [k.replace(/^products_/, "").replace(/_/g," "), textValue(v)] as [string,string]) : []);
   const sku = textValue(product?.products_model || product?.sku || product?.products_id || productId);
@@ -473,14 +476,14 @@ export default function ProductDetailClient() {
             <h3>Bank Credit Card EMI</h3><p>Pay in monthly instalments using an eligible partner-bank credit card, with 0% down payment and up to 18 months tenure.</p>
             <div className="field"><b>Down payment</b><strong>0% · {money(0)}</strong></div>
             <div className="field"><b>Tenure</b><select value={tenure} onChange={e => setTenure(Number(e.target.value))}><option value={3}>3 months</option><option value={6}>6 months</option><option value={9}>9 months</option><option value={18}>18 months</option></select></div>
-            <div className="result"><small>Illustrative monthly payment · 0% interest</small><strong>{money(monthly)}</strong><small>Financed amount: {money(financed)}</small></div>
+            <div className="result"><small>Illustrative monthly payment · 0% interest</small><strong>{money(bankMonthly)}</strong><small>Product price / financed amount: {money(bankFinanced)}</small></div>
             <div className="disclaimer">0% interest and 0% down payment. Bank service charges may apply; confirm applicable charges, card eligibility and final repayment schedule with the bank.</div>
           </article>
           <article className="emi-option neofin-option">
             <div className="emi-option-head"><Zap size={20}/><span>HIRE PURCHASE</span></div>
             <h3>Neofin Hire Purchase</h3><p>Get this phone with 40% down payment and the balance over 9 months, subject to applicant and guarantor verification.</p>
             <ul className="neofin-points"><li><Check size={15}/> 40% down payment</li><li><Check size={15}/> 9-month instalment plan</li><li><Check size={15}/> No service charge</li><li><Check size={15}/> Approval process within 30 minutes</li><li><Check size={15}/> Applicant citizenship and guarantor citizenship required</li></ul>
-            <div className="neofin-quote"><small>Neofin plan · based on product price</small><strong>40% down payment</strong><span>Remaining 60% payable over 9 months · no service charge</span></div>
+            <div className="neofin-quote"><small>Neofin plan · calculated from this product price</small><strong>Down payment: {money(neofinDownPayment)} (40%)</strong><span>Remaining balance: {money(neofinFinanced)} · 9 monthly instalments of {money(neofinMonthly)} · no service charge</span></div>
             <a className="neofin-apply" href="https://fatafatsewa.com/contact-us">Enquire about Neofin EMI <ChevronRight size={16}/></a>
             <div className="disclaimer">Processing is typically within 30 minutes after the applicant’s and guarantor’s citizenship documents are submitted, subject to verification and approval.</div>
           </article>
