@@ -45,7 +45,7 @@ export default function ProductDetailClient() {
   const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [tenure, setTenure] = useState(9);
-  const [downPayment, setDownPayment] = useState(40);
+  const [downPayment, setDownPayment] = useState(0);
   const [added, setAdded] = useState(false);
   const [saved, setSaved] = useState(false);
   const [variantIndex, setVariantIndex] = useState(productId === "nothing-4a" ? 2 : 0);
@@ -470,20 +470,19 @@ export default function ProductDetailClient() {
         <div className="emi-option-grid">
           <article className="emi-option">
             <div className="emi-option-head"><CreditCard size={20}/><span>BANK EMI</span></div>
-            <h3>Bank Credit Card EMI</h3><p>Pay in monthly instalments using an eligible partner-bank credit card.</p>
-            <div className="field"><b>Down payment · {downPayment}%</b><strong>{money(price * downPayment / 100)}</strong></div>
-            <input aria-label="Bank EMI down payment" className="range" type="range" min="0" max="80" step="5" value={downPayment} onChange={e => setDownPayment(Number(e.target.value))}/>
+            <h3>Bank Credit Card EMI</h3><p>Pay in monthly instalments using an eligible partner-bank credit card, with 0% down payment and up to 18 months tenure.</p>
+            <div className="field"><b>Down payment</b><strong>0% · {money(0)}</strong></div>
             <div className="field"><b>Tenure</b><select value={tenure} onChange={e => setTenure(Number(e.target.value))}><option value={3}>3 months</option><option value={6}>6 months</option><option value={9}>9 months</option><option value={18}>18 months</option></select></div>
             <div className="result"><small>Illustrative monthly payment · 0% interest</small><strong>{money(monthly)}</strong><small>Financed amount: {money(financed)}</small></div>
-            <div className="disclaimer">Estimate only. Confirm participating banks, card eligibility, fees and final repayment schedule before purchase.</div>
+            <div className="disclaimer">0% interest and 0% down payment. Bank service charges may apply; confirm applicable charges, card eligibility and final repayment schedule with the bank.</div>
           </article>
           <article className="emi-option neofin-option">
             <div className="emi-option-head"><Zap size={20}/><span>HIRE PURCHASE</span></div>
-            <h3>Neofin Hire Purchase</h3><p>Get this phone through Neofin hire-purchase financing, subject to eligibility and approval.</p>
-            <ul className="neofin-points"><li><Check size={15}/> Separate from bank-card EMI</li><li><Check size={15}/> Down payment and instalment plan based on your application</li><li><Check size={15}/> Monthly amount confirmed after Neofin assessment</li></ul>
-            <div className="neofin-quote"><small>Monthly instalment</small><strong>Get a Neofin quote</strong><span>Neofin confirms down payment, tenure and applicable fees</span></div>
+            <h3>Neofin Hire Purchase</h3><p>Get this phone with 40% down payment and the balance over 9 months, subject to applicant and guarantor verification.</p>
+            <ul className="neofin-points"><li><Check size={15}/> 40% down payment</li><li><Check size={15}/> 9-month instalment plan</li><li><Check size={15}/> No service charge</li><li><Check size={15}/> Approval process within 30 minutes</li><li><Check size={15}/> Applicant citizenship and guarantor citizenship required</li></ul>
+            <div className="neofin-quote"><small>Neofin plan · based on product price</small><strong>40% down payment</strong><span>Remaining 60% payable over 9 months · no service charge</span></div>
             <a className="neofin-apply" href="https://fatafatsewa.com/contact-us">Enquire about Neofin EMI <ChevronRight size={16}/></a>
-            <div className="disclaimer">Approval and financing terms are subject to Neofin assessment. No rate or repayment amount is assumed.</div>
+            <div className="disclaimer">Processing is typically within 30 minutes after the applicant’s and guarantor’s citizenship documents are submitted, subject to verification and approval.</div>
           </article>
         </div>
       </section>
