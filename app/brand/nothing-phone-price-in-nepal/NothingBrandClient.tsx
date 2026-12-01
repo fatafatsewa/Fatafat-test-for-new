@@ -367,7 +367,7 @@ export default function NothingBrandClient() {
               <b>Bank partners to check</b>
               <p>Availability can vary by card, product and tenure.</p>
               <div className="np-bank-chips">
-                {[["Nabil Bank","nabilbank.com"],["Himalayan Bank","himalayanbank.com"],["Kumari Bank","kumaribank.com"],["Global IME Bank","globalimebank.com"],["NIC ASIA Bank","nicasiabank.com"],["NMB Bank","nmb.com.np"],["NIMB","nimb.com.np"],["Laxmi Sunrise Bank","laxmisunrise.com"],["Standard Chartered","sc.com"],["Prabhu Bank","prabhubank.com"],["Machhapuchchhre Bank","machbank.com"],["Citizens Bank","ctznbank.com"],["Prime Commercial Bank","primebank.com.np"]].map(([bank,domain]) => <div className="np-bank-logo" key={bank}><img src={"https://www.google.com/s2/favicons?domain="+domain+"&sz=128"} alt="" loading="lazy" onError={(e)=>{e.currentTarget.style.visibility="hidden";}}/><b>{bank}</b></div>)}
+                {[["Nabil Bank","nabilbank.com"],["Himalayan Bank","himalayanbank.com"],["Kumari Bank","kumaribank.com"],["Global IME Bank","globalimebank.com"],["NIC ASIA Bank","nicasiabank.com"],["NMB Bank","nmb.com.np"],["NIMB","nimb.com.np"],["Laxmi Sunrise Bank","laxmisunrise.com"],["Standard Chartered","sc.com"],["Prabhu Bank","prabhubank.com"],["Machhapuchchhre Bank","machbank.com"],["Citizens Bank","ctznbank.com"],["Prime Commercial Bank","primebank.com.np"]].map(([bank,domain]) => <a className="np-bank-logo" key={bank} href={"/bank-emi/"+bank.toLowerCase().replace(/[^a-z0-9]+/g,"-")}><img src={"https://www.google.com/s2/favicons?domain="+domain+"&sz=128"} alt="" loading="lazy" onError={(e)=>{e.currentTarget.style.visibility="hidden";}}/><b>{bank}</b></a>)}
               </div>
             </div>
           </article>
