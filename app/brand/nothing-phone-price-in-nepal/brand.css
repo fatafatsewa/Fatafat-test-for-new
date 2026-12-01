@@ -385,3 +385,5 @@
 .np-product-foot{margin-top:auto}
 @media(max-width:1000px){.np-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.np-hero,.np-section.np-products{width:calc(100% - 20px);max-width:none}.np-section.np-products{padding:10px;margin-top:10px}.np-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.np-product-image{height:auto;aspect-ratio:5 / 4;margin:5px 5px 0}.np-product-image img{padding:7px}.np-product-info{padding:9px}.np-product-info h3{font-size:13px}.np-product-card{border-radius:12px}}
+
+.np-product-image{aspect-ratio:1 / 1;height:auto;min-height:0}.np-bank-logo{min-height:44px;padding:5px 7px;gap:6px;flex-direction:row;text-decoration:none}.np-bank-logo img{width:22px;height:22px;aspect-ratio:1 / 1;flex-shrink:0;object-fit:contain}.np-bank-logo b{font-size:10px}.np-bank-logo:hover{border-color:#1557a6;box-shadow:0 3px 8px #1557a620}.np-bank-logo:focus-visible{outline:2px solid #1557a6}@media(max-width:760px){.np-product-image{aspect-ratio:1 / 1;height:auto}.np-bank-logo img{width:20px;height:20px}}
