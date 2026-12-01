@@ -63,7 +63,7 @@ const referenceProducts: Product[] = [
   { products_id: "nothing-3a-lite", products_name: "Nothing Phone 3a Lite", products_price: 54999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 54999 }] },
   { products_id: "nothing-4b", products_name: "Nothing Phone 4b", products_price: 64999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 64999 }] },
   { products_id: "nothing-4a", products_name: "Nothing Phone 4a", products_price: 69999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 69999 }, { label: "8GB / 256GB", price: 79999 }, { label: "12GB / 256GB", price: 83999 }] },
-  { products_id: "nothing-4a-pro", products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "12GB / 256GB", price: 109999 }] },
+  { products_id: "nothing-4a-pro", defaultStock: 1, products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "12GB / 256GB", price: 109999 }] },
   { products_id: "nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "16GB / 512GB", price: 109999 }] }
 ];
 
@@ -125,7 +125,7 @@ export default function NothingBrandClient() {
         if (!response.ok) throw new Error(data.message || "The product catalogue could not be loaded.");
         if (!active) return;
         const all = Array.isArray(data.products) ? (data.products as Product[]).filter(isBrandProduct) : [];
-        const merged = [...all.filter((p) => !referenceProducts.some((reference) => productName(p).toLowerCase() === productName(reference).toLowerCase())), ...referenceProducts];
+        const merged = [...all.filter((p) => !referenceProducts.some((reference) => productName(p).toLowerCase() === productName(reference).toLowerCase())), ...referenceProducts.map((reference) => { const live = all.find((p) => productName(p).toLowerCase() === productName(reference).toLowerCase()); return live ? { ...reference, ...live, variants: live.variants?.length ? live.variants : reference.variants } : reference; })];
         setProducts(merged);
         setApiMessage("");
       })
@@ -297,19 +297,19 @@ export default function NothingBrandClient() {
 
         <div className="np-price-table-wrap">
           <table className="np-price-table">
-            <thead><tr><th>Nothing Mobile</th><th>Price in Nepal</th><th>Monthly EMI</th></tr></thead>
+            <thead><tr><th>Nothing Mobile</th><th>Price in Nepal</th><th>Monthly EMI</th><th>Availability</th></tr></thead>
             <tbody>
-              {loading ? <tr><td colSpan={3} className="np-table-state">Loading Nothing phone prices…</td></tr> :
+              {loading ? <tr><td colSpan={4} className="np-table-state">Loading Nothing phone prices…</td></tr> :
                 visibleProducts.length ? visibleProducts.flatMap((p, i) => {
                   const variants = p.variants?.length ? p.variants : [{ label: String(p.products_model || "Standard variant"), price: productPrice(p) }];
                   return variants.map((variant, variantIndex) => (
                     <tr key={String(p.products_id || p.products_slug || i) + "-" + variantIndex}>
-                      <td><span className="np-model-cell"><span className="np-mini-device"><Smartphone size={19}/></span><span><b>{productName(p)}</b><small>{variant.label}</small></span></span></td>
+                      <td><a className="np-model-link np-model-cell" href={detailUrl(p)}><span className="np-mini-device">{productImage(p) ? <img src={productImage(p)} alt={productName(p)} loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }}/>: <Smartphone size={24}/>}</span><span><b>{productName(p)}</b><small>{variant.label}</small></span></a></td>
                       <td className="np-price-cell">{money(variant.price)}</td>
-                      <td className="np-price-cell">{money((variant.price * 0.6) / 9)}<small className="np-emi-table-note">/ month</small></td>
+                      <td className="np-price-cell">{variant.price > 0 ? "Rs. " + (Math.floor((variant.price * 0.6 / 9) * 100) / 100).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : "—"}<small className="np-emi-table-note">/ month</small></td><td><span className={"np-stock " + (p.defaultStock == null ? "unknown" : Number(p.defaultStock) > 0 ? "available" : "unavailable")}>{p.defaultStock == null ? "Check availability" : Number(p.defaultStock) > 0 ? "In Stock" : "Out of Stock"}</span></td>
                     </tr>
                   ));
-                }) : <tr><td colSpan={3} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
+                }) : <tr><td colSpan={4} className="np-table-state">{loading ? "Loading…" : "No Nothing or CMF models matched. Try clearing the search or check the catalogue connection."}</td></tr>}
             </tbody>
           </table>
         <p className="np-table-caption">Monthly EMI is an estimate based on 40% down payment and 9 months at 0% interest. Actual bank or finance terms may vary.</p>
