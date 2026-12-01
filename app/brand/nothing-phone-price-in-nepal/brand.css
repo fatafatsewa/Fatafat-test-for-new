@@ -280,3 +280,28 @@
   .np-last-cta p { font-size: 12px; }
   .np-footer>p, .np-footer>div { font-size: 11px; }
 }
+
+/* Accessible catalogue comparison */
+.np-page {color:#182437;}
+.np-section-head p,.np-seo-intro p,.np-seo-columns p,.np-model-guide-grid p,.np-exchange-steps p,.np-emi-option>p,.np-faq-list details p {color:#475569;font-size:16px;line-height:1.75}
+.np-product-info h3 {font-size:17px;line-height:1.45}
+.np-product-image {background:#f7f8fa;height:240px}
+.np-product-image img {width:90%;height:90%;object-fit:contain}
+.np-price-table-wrap {overflow-x:auto;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.np-price-table {width:100%;min-width:760px;border-collapse:collapse}
+.np-price-table th {background:#182437;color:#fff;font-size:14px;text-transform:none;letter-spacing:0;padding:18px;text-align:left}
+.np-price-table td {padding:16px 18px;border-bottom:1px solid #e2e8f0;color:#182437;font-size:15px}
+.np-price-table tbody tr:nth-child(even){background:#f8fafc}
+.np-price-table tbody tr:hover{background:#fff5ed}
+.np-price-table .np-model-link {display:flex;align-items:center;gap:14px}
+.np-mini-device {width:64px;height:72px;flex:0 0 64px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.np-mini-device img {width:100%;height:100%;object-fit:contain;padding:5px}
+.np-model-cell b {font-size:15px;color:#182437}
+.np-model-cell small,.np-emi-table-note {font-size:13px;color:#475569}
+.np-price-table .np-price-cell {font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.np-stock {display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap;background:#f1f5f9;color:#475569}
+.np-stock.available {background:#e8f7ee;color:#166534}
+.np-stock.unavailable {background:#fef2f2;color:#991b1b}
+.np-stock.available:before {content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+.np-table-caption {font-size:13px;color:#475569;padding:12px 18px;line-height:1.6}
+@media(max-width:600px){.np-hero-visual{display:flex;height:220px;margin-top:20px}.np-product-image{height:175px}.np-product-info h3{font-size:15px}.np-product-foot a,.np-product-foot span{font-size:12px}.np-section-head p,.np-seo-intro p,.np-seo-columns p,.np-model-guide-grid p,.np-exchange-steps p,.np-emi-option>p,.np-faq-list details p{font-size:15px}.np-price-table{min-width:690px}.np-price-table td,.np-price-table th{padding:12px}.np-mini-device{width:48px;height:58px;flex-basis:48px}}
