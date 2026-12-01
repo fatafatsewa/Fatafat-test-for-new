@@ -1,10 +1,17 @@
 "use client";
 import {useState,useEffect} from "react";
 import {Calculator, CreditCard, Smartphone, Laptop, Wallet, ArrowRight} from "lucide-react";
+const referenceProducts = [
+  { products_id: "nothing-3a-lite", products_name: "Nothing Phone 3a Lite", products_price: 54999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 54999 }] },
+  { products_id: "nothing-4b", products_name: "Nothing Phone 4b", products_price: 64999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 64999 }] },
+  { products_id: "nothing-4a", products_name: "Nothing Phone 4a", products_price: 69999, manufacturers_name: "Nothing", variants: [{ label: "8GB / 128GB", price: 69999 }, { label: "8GB / 256GB", price: 79999 }, { label: "12GB / 256GB", price: 83999 }] },
+  { products_id: "nothing-4a-pro", defaultStock: 1, products_name: "Nothing Phone 4a Pro", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "12GB / 256GB", price: 109999 }] },
+  { products_id: "nothing-3", products_name: "Nothing Phone 3", products_price: 109999, manufacturers_name: "Nothing", variants: [{ label: "16GB / 512GB", price: 109999 }] }
+];
 export default function BankCalculator({bank}:{bank:string}){
 const [price,P]=useState(150000),[limit,L]=useState(100000),[months,M]=useState(12),[category,C]=useState("other"),[up,U]=useState(false);
-const [catalog,setCatalog]=useState<any[]>([]),[status,setStatus]=useState("Loading catalogue…"),[query,Q]=useState(""),[selected,S]=useState<any>(null),[open,O]=useState(false);
-useEffect(()=>{let active=true;fetch("/api/catalog").then(r=>r.json()).then(data=>{if(!active)return;setCatalog(Array.isArray(data.products)?data.products:[]);setStatus(data.products?.length?"":"Live catalogue unavailable. Enter product price manually.");}).catch(()=>{if(active)setStatus("Live catalogue unavailable. Enter product price manually.");});return()=>{active=false}},[]);
+const [catalog,setCatalog]=useState<any[]>(referenceProducts),[status,setStatus]=useState("Loading catalogue…"),[query,Q]=useState(""),[selected,S]=useState<any>(null),[open,O]=useState(false);
+useEffect(()=>{let active=true;fetch("/api/catalog").then(r=>r.json()).then(data=>{if(!active)return;const live=Array.isArray(data.products)?data.products:[];setCatalog([...live,...referenceProducts.filter(ref=>!live.some((p:any)=>String(p.products_name||p.name||"").toLowerCase()===ref.products_name.toLowerCase()))]);setStatus(live.length?"":"Showing available Nothing reference products. Live catalogue unavailable.");}).catch(()=>{if(active)setStatus("Showing available Nothing reference products. Live catalogue unavailable.");});return()=>{active=false}},[]);
 const name=(p:any)=>String(p.products_name||p.name||"");const maker=(p:any)=>String(p.manufacturers_name||p.brand||"");const id=(p:any)=>String(p.products_id||p.id||name(p));const cost=(p:any)=>Math.max(0,Number(p.discount_price||p.products_price||p.price)||0);
 const matches=query.trim()?catalog.filter(p=>query.toLowerCase().trim().split(/\s+/).every(t=>(name(p)+" "+maker(p)+" "+String(p.products_model||"")).toLowerCase().includes(t))).slice(0,12):[];
 const pick=(p:any)=>{S(p);Q(name(p));O(false);P(cost(p));C(/iphone/i.test(name(p))?"iphone":/mobile|smartphone|phone/i.test(name(p)+" "+JSON.stringify(p.categories||p.category||p.categories_name||""))?"mobile":"other");M(12)};
