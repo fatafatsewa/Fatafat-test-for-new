@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight,
   CreditCard, Filter, Heart, Menu, PackageCheck, RefreshCw, Search,
-  ShieldCheck, Smartphone, Truck, Wallet, X
+  ShieldCheck, Smartphone, Truck, Wallet, X, ShoppingCart
 } from "lucide-react";
 
 type Product = {
@@ -247,17 +247,21 @@ export default function NothingBrandClient() {
             const id = String(p.products_id || p.products_slug || i);
             const image = productImage(p);
             const price = productPrice(p);
+            const original = Number(p.products_price || p.price || 0);
+            const discount = original > price && price > 0 ? Math.round((original-price)/original*100) : 0;
+            const stock = p.defaultStock == null ? null : Number(p.defaultStock)>0;
             return <article className="np-product-card" id={"product-" + encodeURIComponent(id)} key={id}>
-              <div className="np-product-image">
+              <a className="np-product-image" href={detailUrl(p)} aria-label={productName(p)}>
                 {image ? <img src={image} alt={productName(p)} loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }}/> : <div className="np-product-placeholder"><Smartphone size={42}/><span>NOTHING</span></div>}
-                <button className={saved.includes(id) ? "np-save saved" : "np-save"} onClick={() => toggleSaved(p)} aria-label="Save product"><Heart size={17} fill={saved.includes(id) ? "currentColor" : "none"}/></button>
-                <span className="np-product-badge">{/\bcmf\b/i.test(productName(p)) ? "CMF" : "NOTHING"}</span>
-              </div>
+                <span className="np-product-badge">{p.manufacturers_name || "Nothing"}</span>
+                {discount > 0 && <span className="np-discount-ribbon">{discount}%<small>OFF</small></span>}
+              </a>
               <div className="np-product-info">
-                <span className="np-product-brand">{p.manufacturers_name || "FATAFAT SEWA"}</span>
-                <h3>{productName(p)}</h3>
-                <div className="np-product-price">{p.variants?.map((v) => money(v.price) + " (" + v.label + ")").join(" · ") || money(price)}</div>
-                <div className="np-product-foot"><span>EMI eligibility varies</span><a href={detailUrl(p)}>View Full Details <ArrowRight size={14}/></a></div>
+                <h3><a href={detailUrl(p)}>{productName(p)}</a></h3>
+                <div className="np-product-variant">{p.variants?.map(v=>v.label).join(" · ") || p.products_model || "View specifications"}</div>
+                <div className="np-product-price">{money(price)} {discount>0 && <del>{money(original)}</del>}</div>
+                <span className={"np-stock "+(stock===true?"in":stock===false?"out":"unknown")}>{stock===true?"● In stock":stock===false?"Out of stock":"Check availability"}</span>
+                <div className="np-product-foot"><a className="np-cart-link" href={detailUrl(p)} aria-label="Open product to add to cart"><ShoppingCart size={19}/></a><a className="np-buy-link" href={detailUrl(p)}>Buy now</a></div>
               </div>
             </article>;
           })}</div> : <div className="np-empty"><Smartphone size={28}/><b>No matching phones found</b><span>Try another search or select “All phones”.</span><button onClick={() => {setQuery("");setFamily("all");}}>Clear filters</button></div>}
