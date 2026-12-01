@@ -375,14 +375,14 @@ export default function NothingBrandClient() {
             <div className="np-option-icon"><ShieldCheck size={23}/></div>
             <span className="np-option-kicker">OPTION 02 · FINANCING APPLICATION</span>
             <h3>EMI with citizenship</h3>
-            <p>Don't have a credit card? You can enquire about a citizenship-based financing option through Fatafat Sewa's Hulas Finserv arrangement.</p>
+            <p>Don't have a credit card? You can enquire about a citizenship-based financing option through Fatafat Sewa's Neo Fin Hire Purchase arrangement.</p>
             <ol>
               <li><b>Choose your phone</b><span>Tell us the model and price you want to finance.</span></li>
               <li><b>Submit your details</b><span>Provide applicant and guarantor citizenship copies and any additional documents requested by the finance provider.</span></li>
               <li><b>Complete verification</b><span>The provider reviews your application, eligibility and repayment terms.</span></li>
               <li><b>Confirm your plan</b><span>Proceed only after approval and reviewing the down payment, instalments and applicable charges.</span></li>
             </ol>
-            <div className="np-citizenship-docs">{["Applicant citizenship","Guarantor citizenship"].map(label => <div key={label}><div className="np-citizenship-art" role="img" aria-label="Illustrative citizenship document"><strong>नागरिकता</strong><div className="np-id-body"><svg width="35" height="39" viewBox="0 0 35 39" aria-hidden="true"><rect width="35" height="39" rx="4" fill="#e8d4b2"/><circle cx="17.5" cy="13" r="7" fill="#997d59"/><path d="M5 34 Q5 21 17.5 21 Q30 21 30 34" fill="#997d59"/></svg><div><i/><i/><i/></div></div><small>SAMPLE · नमुना</small></div><b>{label}</b></div>)}</div><div className="np-finance-note"><b>Hulas Finserv</b><span>Financing partner enquiry · Approval and terms depend on the provider's assessment.</span></div>
+            <div className="np-citizenship-docs">{["Applicant citizenship","Guarantor citizenship"].map(label => <div key={label}><div className="np-citizenship-art" role="img" aria-label="Illustrative citizenship document"><strong>नागरिकता</strong><div className="np-id-body"><svg width="35" height="39" viewBox="0 0 35 39" aria-hidden="true"><rect width="35" height="39" rx="4" fill="#e8d4b2"/><circle cx="17.5" cy="13" r="7" fill="#997d59"/><path d="M5 34 Q5 21 17.5 21 Q30 21 30 34" fill="#997d59"/></svg><div><i/><i/><i/></div></div><small>SAMPLE · नमुना</small></div><b>{label}</b></div>)}</div><div className="np-finance-note"><b>Neo Fin Hire Purchase</b><span>Financing partner enquiry · Approval and terms depend on the provider's assessment.</span></div>
             <a className="np-emi-contact" href="https://fatafatsewa.com/contact-us">Ask about citizenship EMI <ArrowRight size={15}/></a>
           </article>
         </div>
