@@ -353,3 +353,21 @@
 .np-phone-art{height:145px;width:82px}.np-phone-camera{transform:scale(.7);transform-origin:top left}.np-visual-orb{width:140px;height:140px}.np-glyph{font-size:21px}
 }
 @media(max-width:360px){.np-hero{gap:8px;padding:16px 3%;grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.np-hero h1{font-size:25px}.np-hero-visual{height:145px}.np-hero-product{height:130px}.np-hero-copy>p{font-size:12px}}
+
+/* Glassmorphism catalogue — restrained blue and orange accents */
+.np-products{background:radial-gradient(ellipse at 8% 5%,#e4efff 0%,transparent 48%),radial-gradient(ellipse at 96% 90%,#fff0e4 0%,transparent 42%),#f5f8fc;border:1px solid #e5ebf4;border-radius:22px;padding:26px;box-sizing:border-box}
+.np-product-grid{gap:20px;perspective:1200px}
+.np-product-card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.67));border:1px solid rgba(255,255,255,.98);border-radius:20px;box-shadow:0 12px 28px rgba(25,48,84,.10),0 3px 7px rgba(25,48,84,.06),inset 0 1px 0 #fff;backdrop-filter:blur(14px);transition:transform .25s ease,box-shadow .25s ease}
+.np-product-image{position:relative;isolation:isolate;overflow:hidden;margin:9px 9px 0;border-radius:15px;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#f0f4fa 70%,#e7edf5 100%);box-shadow:inset 0 1px 4px #253b6010}
+.np-product-image img{position:relative;z-index:1;object-fit:contain;filter:drop-shadow(5px 12px 9px rgba(21,35,60,.19));transition:transform .3s ease}
+.np-product-badge{z-index:2;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);color:#23334b;border:1px solid #fff;box-shadow:0 3px 10px #203c6012;border-radius:7px}
+.np-product-info{padding:16px}
+.np-product-info h3{color:#14243b;font-weight:750;line-height:1.35}
+.np-product-brand{color:#52647a}
+.np-product-price{color:#1557a6;font-weight:800;line-height:1.5}
+.np-product-foot{border-top:1px solid #dce5f0;padding-top:12px;gap:8px;flex-wrap:wrap}
+.np-product-foot a{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;background:#fff;color:#1557a6;border:1px solid #dbe6f5;border-radius:9px;box-shadow:0 3px 7px #24476b0d;text-decoration:none}
+.np-product-card:focus-within{outline:2px solid #1557a6;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.np-product-card:hover{transform:translateY(-6px);box-shadow:0 22px 38px #18365b24,0 6px 12px #18365b10,inset 0 1px 0 #fff}.np-product-card:hover .np-product-image img{transform:translateY(-4px) scale(1.035)}}
+@media(max-width:760px){.np-products{padding:12px;border-radius:16px}.np-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.np-product-card{border-radius:14px;min-width:0;box-shadow:0 6px 16px #19305416,0 2px 5px #1930540b}.np-product-image{margin:6px 6px 0;border-radius:10px;height:155px}.np-product-image img{max-height:100%;max-width:100%}.np-product-info{padding:10px}.np-product-info h3{font-size:14px;overflow-wrap:anywhere}.np-product-price{font-size:13px;overflow-wrap:anywhere}.np-product-foot a{font-size:10px;padding:7px}.np-product-foot span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.np-product-card,.np-product-image img{transition:none}.np-product-card:hover,.np-product-card:hover .np-product-image img{transform:none}}
