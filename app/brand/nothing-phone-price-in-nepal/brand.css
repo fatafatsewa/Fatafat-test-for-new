@@ -305,3 +305,19 @@
 .np-stock.available:before {content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
 .np-table-caption {font-size:13px;color:#475569;padding:12px 18px;line-height:1.6}
 @media(max-width:600px){.np-hero-visual{display:flex;height:220px;margin-top:20px}.np-product-image{height:175px}.np-product-info h3{font-size:15px}.np-product-foot a,.np-product-foot span{font-size:12px}.np-section-head p,.np-seo-intro p,.np-seo-columns p,.np-model-guide-grid p,.np-exchange-steps p,.np-emi-option>p,.np-faq-list details p{font-size:15px}.np-price-table{min-width:690px}.np-price-table td,.np-price-table th{padding:12px}.np-mini-device{width:48px;height:58px;flex-basis:48px}}
+
+.np-bank-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.np-bank-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:90px;padding:10px 5px;border:1px solid #e2e8f0;border-radius:9px;background:white;text-align:center}
+.np-bank-logo img{width:36px;height:36px;object-fit:contain}
+.np-bank-logo b{font-size:11px;line-height:1.4;color:#25344b}
+.np-citizenship-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.np-citizenship-docs>div{text-align:center}
+.np-citizenship-docs>div>b{display:block;font-size:12px;margin-top:9px;color:#25344b}
+.np-citizenship-art{background:#fff2d9;border:1px solid #c8ac7e;border-radius:8px;padding:12px;color:#774323;text-align:center;box-shadow:0 3px 8px #17223b0d}
+.np-citizenship-art strong{font-size:16px}
+.np-id-body{display:flex;align-items:center;gap:8px;margin:9px 0}
+.np-id-body>div{flex:1;display:grid;gap:6px}
+.np-id-body i{height:3px;background:#c7ae88;border-radius:2px}
+.np-id-body i:last-child{width:65%}
+.np-citizenship-art small{font-size:10px;font-weight:800;letter-spacing:1px}
+@media(max-width:420px){.np-bank-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
