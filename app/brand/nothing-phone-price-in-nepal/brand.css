@@ -321,3 +321,35 @@
 .np-id-body i:last-child{width:65%}
 .np-citizenship-art small{font-size:10px;font-weight:800;letter-spacing:1px}
 @media(max-width:420px){.np-bank-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Compact storefront hero */
+.np-hero{min-height:0;max-width:1220px;padding:24px 4.5%;gap:28px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;border-radius:0 0 16px 16px}
+.np-brand-lockup{margin-bottom:12px;gap:8px}
+.np-hero h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-1.8px;margin:10px 0 12px}
+.np-hero-copy>p{font-size:15px;line-height:1.55;margin:0 0 16px;max-width:490px;color:#475569}
+.np-hero-actions{gap:16px}
+.np-hero-actions .np-primary{padding:11px 16px;font-size:13px}
+.np-hero-actions .np-secondary{font-size:13px}
+.np-hero-meta{margin-top:14px;font-size:11px}
+.np-hero-visual{height:235px;display:flex;align-items:center;justify-content:center;margin:0;border-radius:14px}
+.np-hero-product{height:215px;width:85%;transform:none}
+.np-phone-art{height:195px;width:110px;border-width:5px;border-radius:17px}
+.np-phone-camera{width:43px;height:62px;left:9px;top:10px}
+.np-phone-camera:before,.np-phone-camera:after{width:13px;height:13px;left:12px}
+.np-phone-camera:before{top:8px}.np-phone-camera:after{top:34px}
+.np-phone-glyph{font-size:30px}.np-phone-art span{font-size:8px}
+.np-visual-orb{width:205px;height:205px}.np-glyph{font-size:30px;top:12px}
+.np-float-card{bottom:12px;right:3%;padding:8px 11px}.np-float-card b{font-size:20px}.np-float-label{bottom:20px;font-size:8px}
+.np-hero:after{width:260px;height:260px;top:0}
+@media(max-width:760px){
+.np-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:12px;padding:20px 4%;align-items:center}
+.np-brand-lockup{margin-bottom:8px}.np-eyebrow{font-size:9px;letter-spacing:.5px}
+.np-hero h1{font-size:clamp(27px,5.8vw,38px);letter-spacing:-.8px;margin:8px 0}
+.np-hero-copy>p{font-size:13px;line-height:1.5;margin-bottom:12px}
+.np-hero-visual{display:flex;height:175px;margin:0}
+.np-hero-product{height:155px;width:100%}
+.np-hero-actions{gap:8px;flex-wrap:wrap}.np-hero-actions .np-primary{font-size:11px;padding:9px 10px}.np-hero-actions .np-secondary{font-size:11px;padding:7px 0}
+.np-hero-meta{display:none}.np-float-label{display:none}.np-float-card{padding:5px 7px;bottom:6px}.np-float-card b{font-size:15px}
+.np-phone-art{height:145px;width:82px}.np-phone-camera{transform:scale(.7);transform-origin:top left}.np-visual-orb{width:140px;height:140px}.np-glyph{font-size:21px}
+}
+@media(max-width:360px){.np-hero{gap:8px;padding:16px 3%;grid-template-columns:minmax(0,1fr) minmax(0,.6fr)}.np-hero h1{font-size:25px}.np-hero-visual{height:145px}.np-hero-product{height:130px}.np-hero-copy>p{font-size:12px}}
