@@ -371,3 +371,17 @@
 @media(hover:hover) and (pointer:fine){.np-product-card:hover{transform:translateY(-6px);box-shadow:0 22px 38px #18365b24,0 6px 12px #18365b10,inset 0 1px 0 #fff}.np-product-card:hover .np-product-image img{transform:translateY(-4px) scale(1.035)}}
 @media(max-width:760px){.np-products{padding:12px;border-radius:16px}.np-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.np-product-card{border-radius:14px;min-width:0;box-shadow:0 6px 16px #19305416,0 2px 5px #1930540b}.np-product-image{margin:6px 6px 0;border-radius:10px;height:155px}.np-product-image img{max-height:100%;max-width:100%}.np-product-info{padding:10px}.np-product-info h3{font-size:14px;overflow-wrap:anywhere}.np-product-price{font-size:13px;overflow-wrap:anywhere}.np-product-foot a{font-size:10px;padding:7px}.np-product-foot span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.np-product-card,.np-product-image img{transition:none}.np-product-card:hover,.np-product-card:hover .np-product-image img{transform:none}}
+
+/* Consistent storefront alignment and compact catalogue proportions */
+.np-hero,.np-section.np-products{box-sizing:border-box;width:calc(100% - 20px);max-width:1440px;margin-left:auto;margin-right:auto}
+.np-section.np-products{margin-top:10px;padding:20px}
+.np-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.np-product-card{display:flex;flex-direction:column;min-width:0;height:100%;box-sizing:border-box;border-radius:16px}
+.np-product-image{width:auto;height:auto;min-height:0;aspect-ratio: 5 / 4;margin:8px 8px 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.np-product-image img{width:100%;height:100%;max-height:100%;object-fit:contain;padding:12px;box-sizing:border-box}
+.np-product-info{flex:1;display:flex;flex-direction:column;padding:12px;min-width:0}
+.np-product-info h3{min-height:2.7em;line-height:1.35;margin:6px 0;font-size:16px}
+.np-product-price{overflow-wrap:anywhere}
+.np-product-foot{margin-top:auto}
+@media(max-width:1000px){.np-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.np-hero,.np-section.np-products{width:calc(100% - 20px);max-width:none}.np-section.np-products{padding:10px;margin-top:10px}.np-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.np-product-image{height:auto;aspect-ratio:5 / 4;margin:5px 5px 0}.np-product-image img{padding:7px}.np-product-info{padding:9px}.np-product-info h3{font-size:13px}.np-product-card{border-radius:12px}}
