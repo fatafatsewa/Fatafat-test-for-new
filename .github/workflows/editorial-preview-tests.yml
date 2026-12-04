@@ -16,3 +16,8 @@ jobs:
         run: |
           python3 scripts/editorial_worker.py --self-test
           python3 scripts/editorial_hybrid.py --self-test
+      - name: Web Story eligibility and AMP validation
+        run: |
+          mkdir -p "$RUNNER_TEMP/story-fixtures"
+          node scripts/web-story-worker.mjs --self-test "$RUNNER_TEMP/story-fixtures"
+          npx --yes amphtml-validator@1.0.38 "$RUNNER_TEMP/story-fixtures/drop.html" "$RUNNER_TEMP/story-fixtures/hike.html"
