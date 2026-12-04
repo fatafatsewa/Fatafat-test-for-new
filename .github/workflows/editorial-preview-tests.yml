@@ -20,4 +20,9 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/story-fixtures"
           node scripts/web-story-worker.mjs --self-test "$RUNNER_TEMP/story-fixtures"
-          npx --yes amphtml-validator@1.0.38 "$RUNNER_TEMP/story-fixtures/drop.html" "$RUNNER_TEMP/story-fixtures/hike.html"
+          npx --yes amphtml-validator@1.0.38 "$RUNNER_TEMP/story-fixtures/drop.html" "$RUNNER_TEMP/story-fixtures/hike.html" "$RUNNER_TEMP/story-fixtures/laptop.html" "$RUNNER_TEMP/story-fixtures/camera.html"
+      - name: Conservative image processing self-tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/story-images-venv"
+          "$RUNNER_TEMP/story-images-venv/bin/python" -m pip install 'Pillow>=12,<13'
+          "$RUNNER_TEMP/story-images-venv/bin/python" scripts/story-image-preprocess.py --self-test
