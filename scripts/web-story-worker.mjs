@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync,renameSync} from "node:fs";
-import {priceStory,fixture,renderAmp} from "../lib/web-stories.mjs";
+import {priceStory,fixture,renderAmp,chooseVisual} from "../lib/web-stories.mjs";
 import assert from "node:assert/strict";
 const args=process.argv.slice(2);
 if(args[0]==="--self-test"){
@@ -11,8 +11,14 @@ if(args[0]==="--self-test"){
  assert.equal(priceStory(e,{...p,image_rights_verified:false}).eligible,false);
  assert.equal(priceStory({...e,kind:"price_hike"},p).eligible,false);
  assert.equal(priceStory(e,p,{percent:30,amount:15000}).eligible,false);
+ assert.equal(chooseVisual({category:"laptop",image_width:1000,image_height:1000}).stage,"wide");
+ assert.equal(chooseVisual({category:"phone",image_width:1000,image_height:1000}).stage,"square");
+ assert.equal(chooseVisual({image_width:700,image_height:1300}).stage,"tall");
+ assert.equal(chooseVisual({image_width:400,image_height:400}).needs_image_review,true);
+ assert.equal(chooseVisual({brand:"Samsung",image_width:1000,image_height:1000}).palette,"blue");
  for(const direction of ["drop","hike"]){const f=fixture(direction);assert.equal(f.eligible,true);const html=renderAmp(f.story,"https://example.com","demo");assert.equal((html.match(/<amp-story-page /g)||[]).length,6);assert.match(html,/noindex,nofollow/);if(args[1])writeFileSync(args[1]+"/"+direction+".html",html);}
- console.log("Web Story eligibility and rendering self-tests passed.");process.exit(0);
+ for(const category of ["laptop","camera"]){const f=fixture("drop",category);assert.equal(f.eligible,true);const html=renderAmp(f.story,"https://example.com",category+"-price-drop-demo");assert.match(html,/product-stage wide/);assert.ok(html.includes(category+"-square.svg"));assert.equal((html.match(/<amp-story-page /g)||[]).length,6);if(args[1])writeFileSync(args[1]+"/"+category+".html",html);}
+ console.log("Web Story eligibility, adaptive stages and rendering self-tests passed.");process.exit(0);
 }
 if(args.length!==3)throw Error("Usage: node scripts/web-story-worker.mjs private-review-queue.json private-approved-products.json private-story-drafts.json");
 const [queuePath,catalogPath,out]=args;
